@@ -1,0 +1,39 @@
+.page-tools { display: inline-flex; align-items: center; gap: 2px; }
+.page-tools a, .page-tools button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.page-tools [hidden] { display: none; }
+.page-tools button { font: 18px/1 "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.page-tools img { display: block; width: 18px; height: 18px; border-radius: 0; }
+.page-tools :is(a, button):hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.page-tools :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media screen {
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #182020;
+    --ink: #e7eeea;
+    --sub: #c0ccc9;
+    --muted: #b6c3bf;
+    --line: #465450;
+    --rule: var(--line);
+    --accent: #93d5c1;
+    --green: var(--accent);
+  }
+  [data-theme="dark"] strong { color: var(--ink); }
+  [data-theme="dark"] .skip { background: var(--paper); }
+  [data-theme="dark"] .page-tools img,
+  [data-theme="dark"] .contact-links img[src$="x.svg"],
+  [data-theme="dark"] .contact-links img[src$="mail.svg"] { filter: brightness(0) invert(.88); }
+  [data-theme="dark"] .contact-links a:hover { background: #2c3936; }
+}
+@media print { .page-tools { display: none; } }

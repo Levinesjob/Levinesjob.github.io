@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">  <script src="../../assets/appearance.js"></script>
+  <meta name="author" content="再拆一层">
+<meta name="description" content="从车机实拍和八路相机重投影实验出发，推演特斯拉 FSD V15 的驾驶与显示架构，再对照特斯拉、小米和小鹏的两组世界模型演示。">
+  <title>拆开 FSD V15，再看中美差距 · 再拆一层</title>
+  <style>
+    :root{--paper:#faf9f6;--ink:#17252b;--sub:#46575c;--muted:#516367;--line:#cbd0cd;--accent:#155b53;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--sans:"Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:1.3rem;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 var(--sans);overflow-wrap:break-word}
+    a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:3px solid #0f796c;outline-offset:4px}
+    .skip{position:absolute;top:-5rem;left:1rem;background:white;padding:.6rem 1rem;z-index:3}
+    .skip:focus{top:.5rem}
+    .wrap{max-width:1160px;margin:auto;padding:0 44px}
+    .mast{display:flex;align-items:center;justify-content:space-between;padding:18px 0 15px;border-bottom:2px solid var(--ink)}
+    .brand{display:inline-flex;align-items:center;gap:10px;font:700 22px/1.2 var(--serif);color:var(--ink);letter-spacing:.06em;text-decoration:none}
+    .brand img{width:36px;height:36px;border-radius:50%}
+    .mast>a:last-child{font:14px var(--sans)}
+    .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.78fr);align-items:center;gap:clamp(30px,5vw,78px);padding:42px 0 36px;border-bottom:1px solid var(--line)}
+    .kicker{font:600 13px/1.6 var(--mono);letter-spacing:.11em;color:var(--accent);margin:0 0 17px}
+    h1,h2,h3{font-family:var(--serif);text-wrap:pretty}
+    h1{font-size:clamp(40px,4.5vw,64px);line-height:1.24;letter-spacing:-.04em;margin:0}
+    .lede{font:20px/1.8 var(--serif);margin:22px 0 18px;max-width:29em}
+    .byline{margin:0;color:var(--muted);font-size:14px}
+    time{font-family:var(--mono);font-size:.95em}
+    .hero figure{margin:0;justify-self:end;width:min(100%,330px)}
+    .hero figcaption{font-size:12px;margin-top:6px}
+    .hero img{border:1px solid #283434}
+    .body-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:40px 0 60px;align-items:start}
+    .toc{position:sticky;top:26px;padding:4px 0 18px}
+    .toc h2,.mobile-toc summary{font:700 15px/1.5 var(--sans);margin:0 0 13px}
+    .toc ul,.mobile-toc ul{list-style:none;padding:0;margin:0}
+    .toc li+li,.mobile-toc li+li{margin-top:11px}
+    .toc a,.mobile-toc a{display:block;color:var(--sub);font:14px/1.5 var(--sans);text-decoration:none}
+    .toc a:hover,.mobile-toc a:hover{text-decoration:underline}
+    .toc a[aria-current="location"]{color:var(--accent);font-weight:700}
+    .mobile-toc{display:none}
+    article{min-width:0;max-width:790px}
+    article section{padding:0 0 34px;scroll-margin-top:18px}
+    article section+section{padding-top:34px;border-top:1px solid var(--line)}
+    h2{font-size:clamp(25px,2.5vw,35px);line-height:1.45;letter-spacing:-.025em;margin:0 0 20px}
+    h3{font-size:22px;line-height:1.5;margin:30px 0 8px}
+    article p{margin:14px 0;max-width:39em}
+    strong{font-weight:700;color:#152d30}
+    figure{margin:23px 0}
+    figure img,video{display:block;width:100%;height:auto}
+    video{background:#101819}
+    .image-btn{display:block;cursor:zoom-in;border:0;background:transparent;padding:0;width:100%;color:inherit}
+    figcaption,.caption{margin:8px 0 0;font:14px/1.65 var(--sans);color:var(--muted)}
+    figcaption b{font-weight:650;color:var(--ink)}
+    .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:21px 0}
+    .pair figure{margin:0}
+    .ephemera{max-width:540px}
+    .source{font:13px/1.65 var(--sans);white-space:normal;margin-left:.4em}
+    .source a{text-decoration-color:#82a39e;display:inline}
+    .sources{margin:12px 0 20px;font-size:14px}
+    details.sources summary,details.mobile-toc summary{cursor:pointer;color:var(--accent);width:fit-content}
+    .sources ol{padding-left:1.8em;line-height:1.85}
+    blockquote{margin:26px 0 20px;padding:3px 0 3px 22px;border-left:3px solid var(--accent);font:23px/1.7 var(--serif)}
+    blockquote p{margin:0}
+    blockquote cite{display:block;font:14px/1.6 var(--sans);color:var(--muted);margin-top:8px}
+    .end{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:2px solid var(--ink);padding:20px 0 32px;font-size:14px}
+    .end b{font-family:var(--serif);font-size:18px}
+    dialog{max-width:96vw;max-height:94vh;border:1px solid #a1aba9;padding:0;background:var(--paper);color:var(--ink)}
+    dialog::backdrop{background:rgb(9 20 24 / .8)}
+    .viewer-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:12px;font-size:14px;border-bottom:1px solid var(--line)}
+    .viewer-bar button{font:inherit;padding:4px 10px;background:var(--paper);color:var(--accent);border:1px solid var(--line);cursor:pointer}
+    .viewer-controls{display:flex;flex-shrink:0;gap:6px}
+    .viewer-scroll{overflow:auto;max-width:92vw;max-height:77vh}
+    .viewer-scroll img{display:block;max-width:100%;max-height:75vh;width:auto;height:auto;margin:auto}
+    .viewer-scroll.zoomed img{max-width:none;max-height:none}
+    @media(max-width:820px){
+      .wrap{padding:0 24px}.hero{gap:25px;grid-template-columns:1.4fr minmax(175px,.65fr)}.body-grid{display:block;padding:22px 0 38px}
+      .toc{display:none}.mobile-toc{display:block;border-bottom:1px solid var(--line);margin-bottom:26px;padding:0 0 15px}
+      .mobile-toc summary{margin:0}.mobile-toc ul{margin-top:14px}
+    }
+    @media(max-width:580px){
+      body{font-size:17px;line-height:1.85}.wrap{padding:0 17px}.mast{padding:12px 0}
+      .brand{font-size:20px}.brand img{width:31px;height:31px}.hero{display:block;padding:28px 0 20px}
+      h1{font-size:clamp(32px,8.5vw,46px)}.kicker{font-size:12px;margin-bottom:12px}.lede{font-size:18px;margin:15px 0}.byline{font-size:13px}
+      .hero figure{width:min(75%,265px);margin:20px auto 0}.hero figcaption{text-align:center}
+      h2{font-size:25px}h3{font-size:21px}.pair{gap:8px}.pair.stack{grid-template-columns:1fr;gap:16px}
+      figcaption,.caption{font-size:13px}.source{font-size:12px}
+      article section{padding-bottom:24px}article section+section{padding-top:25px}
+      blockquote{font-size:20px;padding-left:15px}.end{padding-bottom:24px}
+    }
+    @media print{
+      .wrap{max-width:none;padding:0}.toc,.mobile-toc,.skip,.mast>a:last-child,.end>a,dialog{display:none}
+      .body-grid{display:block}.hero{padding:16px 0;grid-template-columns:2fr 1fr}.hero figure{max-width:140px}
+      body{background:white;font-size:11pt}.lede{font-size:14pt}h1{font-size:28pt}h2{font-size:20pt}article{max-width:none}article p{max-width:none}
+      figure,blockquote{break-inside:avoid}h2,h3{break-after:avoid}
+    }
+
+    .hero{display:block;padding:34px 0 24px}
+    .cover-intro{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(32px,5vw,75px);align-items:end}
+    .hero h1{font-size:clamp(35px,3.7vw,55px);line-height:1.25}
+    .hero .byline{margin-top:12px}
+    .hero .lede{font-size:clamp(17px,1.45vw,21px);line-height:1.78;margin:0 0 2px}
+    .hero .cover-graph{width:min(100%,936px);margin:22px auto 0}
+    .cover-graph figcaption{display:flex;justify-content:space-between;gap:12px;align-items:baseline;text-align:left;font-size:13px}
+    .cover-graph figcaption a{white-space:nowrap}
+    .opening-pair{display:grid;grid-template-columns:minmax(0,.48fr) minmax(0,1fr);gap:18px;align-items:start;margin:20px 0}
+    .opening-pair figure{margin:0}
+    .toc{padding-right:3px}.toc a{line-height:1.55}
+    .evidence{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+    .evidence>summary{font-weight:600}.evidence .pair{margin-bottom:8px}
+    @media(max-width:820px){
+      .cover-intro{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px}
+      .hero{padding-top:25px}.hero .cover-graph{margin-top:18px}
+      .hero .lede{font-size:17px}
+    }
+    @media(max-width:620px){
+      .cover-intro{display:block}.hero .lede{margin-top:15px}.hero h1{font-size:clamp(29px,7.6vw,42px)}
+      .hero .kicker{margin-bottom:9px}.hero .cover-graph{width:100%}
+      .cover-graph figcaption{display:block}.cover-graph figcaption a{display:inline-block;margin-left:.5em}
+      .opening-pair{gap:9px}.opening-pair figcaption{font-size:12px}
+    }
+    @media print{
+      .hero .cover-graph{width:65%}.cover-graph figcaption a{display:none}.cover-intro{display:block}.hero .lede{margin-top:10px}
+    }
+    article .meme{width:min(100%,390px)}
+    .toc a{font-size:14px}.toc li+li{margin-top:14px}
+    @media print{article .meme{width:170px}}
+    .hero .cover-intro{display:block}
+    @media(min-width:1050px){.hero .cover-intro h1 br{display:none}}
+    .pipeline-live iframe{display:block;width:100%;height:650px;height:clamp(580px,76svh,760px);border:1px solid var(--line);background:#080d0c}
+    .pipeline-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+    .pipeline-live figcaption span{flex:1 1 28em}
+    #pipeline-open{white-space:nowrap}
+    @media(max-width:600px){.pipeline-live iframe{height:650px;height:clamp(580px,82svh,720px)}}
+    .framework-questions{max-width:39em;margin:7px 0 22px;padding-left:1.7em}
+    .framework-questions li+li{margin-top:.28em}
+        .view-clips{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center}
+    .view-clips h4{margin:0 0 .45rem;font-weight:650;font-size:1rem}
+    .view-clips .mi-stream{display:block;width:100%;height:auto;aspect-ratio:540/840;border:0;background:#151918}
+    .delay-clip{max-width:430px;margin-inline:auto}
+    @media(max-width:580px){.view-clips{grid-template-columns:1fr}.view-clips .mi-stream{max-height:490px}}
+    .quote-source{color:inherit;text-decoration:none}.quote-source:hover,.quote-source:focus-visible{text-decoration:underline}
+      #wet-road-motion{display:block}
+    @media screen{
+      article section+section{content-visibility:auto;contain-intrinsic-block-size:auto var(--section-height,2800px)}
+      #reproduction{--section-height:4900px}
+      #framework{--section-height:3000px}
+      #realtime{--section-height:1750px}
+      #safety{--section-height:1850px}
+      #comparison{--section-height:2650px}
+    }
+    @media screen and (max-width:580px){
+      #framework{--section-height:3250px}
+      #realtime{--section-height:2000px}
+      #comparison{--section-height:4050px}
+    }
+
+    .mast-actions{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font:14px/1.3 var(--sans)}
+    .article-language{display:inline-flex;gap:8px;align-items:center}.article-language a[aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+    @media(max-width:400px){.mast{gap:8px;flex-wrap:wrap}.mast-actions{margin-left:auto}}
+</style>
+<link rel="stylesheet" href="../../assets/article-reading.css"><link rel="alternate" hreflang="zh-CN" href="https://levinesjob.github.io/articles/tesla-fsd-v15/zh.html"><link rel="alternate" hreflang="en" href="https://levinesjob.github.io/articles/tesla-fsd-v15/">
+  <link rel="stylesheet" href="../../assets/appearance.css"></head>
+<body id="top">
+<a class="skip" href="#release">跳到正文</a>
+<div class="wrap">
+  <header class="mast">
+    <a href="../../zh.html" class="brand" aria-label="再拆一层，返回博客首页"><img src="data:image/jpeg;base64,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" width="36" height="36" alt="">再拆一层</a>
+    <div class="mast-actions">      <div class="page-tools">        <a href="index.html" hreflang="en" lang="en" title="Switch to English"><img src="../../assets/language.svg" alt="Switch to English" width="18" height="18"></a>        <button type="button" data-theme-switch data-light="切换到浅色主题" data-dark="切换到深色主题" hidden></button>      </div>    </div>  </header>
+  <main>
+    <header class="hero">
+  <div class="cover-intro">
+    <div><p class="kicker" lang="en">TESLA FSD V15 &nbsp;/&nbsp; REALITY VIEW</p>
+      <h1>拆开 FSD V15，再看中美差距</h1>
+      <p class="byline"><time datetime="2026-11-27">2026.11.27</time></p>
+    </div>
+  </div>
+</header>
+    <div class="body-grid" id="contents">
+<nav class="toc" aria-label="文章目录"><ul><li><a href="#release">一、从 FSD V15 刷屏说起</a></li><li><a href="#reproduction">二、八路相机拼起来，还缺什么？</a></li><li><a href="#framework">三、我怎样反推 FSD V15 的车端架构</a></li><li><a href="#realtime">四、这套架构怎样在车上实时运行？</a></li><li><a href="#safety">五、关键干预率改善 25 倍</a></li><li><a href="#comparison">六、中美智驾，差的真是这一年吗？</a></li></ul></nav>
+<details class="mobile-toc"><summary aria-label="文章目录" title="文章目录"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg></summary><nav aria-label="文章目录"><ul><li><a href="#release">一、从 FSD V15 刷屏说起</a></li><li><a href="#reproduction">二、八路相机拼起来，还缺什么？</a></li><li><a href="#framework">三、我怎样反推 FSD V15 的车端架构</a></li><li><a href="#realtime">四、这套架构怎样在车上实时运行？</a></li><li><a href="#safety">五、关键干预率改善 25 倍</a></li><li><a href="#comparison">六、中美智驾，差的真是这一年吗？</a></li></ul></nav></details>
+      <article aria-label="拆开 FSD V15，再看中美差距">
+<section id="release">
+<h2>一、从 FSD V15 刷屏说起</h2>
+  <p>11 月 19 日，《侠盗猎车手 VI》（GTA 6）发售。两天后，特斯拉开始向部分车主推送监督式驾驶辅助系统（Full Self-Driving (Supervised)，FSD）V15。网友 Devin Olsen 刷到车主驶过多层停车场的视频，第一眼真以为是 GTA 的游戏片段。下面这张梗图，正好画出了他的第一反应。<span class="source"><a href="https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available">游戏发售公告</a> · <a href="https://www.youtube.com/watch?v=eNBqkc7V1nU">V15 发布片</a> · <a href="https://x.com/DevinOlsenn/status/2124656989431312761">Olsen 原帖</a></span></p>
+  <figure class="meme"><img decoding="async" loading="lazy" width="600" height="600" alt="仿 GTA 游戏封面的网络梗图，中间写着 FSD V15" src="assets-v0.0.11/media/gta-cover.jpg" data-original="梗图.jfif"><figcaption>GTA 封面风格的 FSD V15 梗图。</figcaption></figure>
+  <p>雨夜里，信号灯映在湿路上，车机连斑马线上的高光都画了出来。这套车外视图叫 Reality View。乘员可以拖着它绕车看一圈，车身上的镜头却一个也没动。</p>
+  <figure><picture id="wet-road-motion"><source media="(scripting: enabled)" srcset="assets-v0.0.11/media/wet-road-first-frame.webp"><img decoding="async" loading="lazy" width="640" height="360" data-original="02-湿路-路口标线与高光.gif" alt="雨天路口，车机显示斑马线、信号灯与湿路反光" src="assets-v0.0.11/media/wet-road.webp"></picture><figcaption>湿路上的标线与高光。<a href="https://x.com/SawyerMerritt/status/2124695680350306614">Sawyer Merritt 实拍</a></figcaption></figure>
+  <p>地平线首席架构师苏箐在朋友圈写道，“V15 的到来很及时”，又在评论区补了一句“研发已经越来越进入地狱级难度”。有网友问“这不是 360 全景吗？”何小鹏说自己看过视频、还没体验。他更看重这类界面在研发评测中的价值，上车还得算一笔算力和电耗的账。<span class="source"><a href="https://www.huxiu.com/article/4908225.html">评论区同期引述</a> · <a href="https://www.douyin.com/video/7711549392959884594">网友留言</a> · <a href="https://finance.sina.com.cn/tech/it/2026-11-25/doc-inizxxyi4256881.shtml">何小鹏现场答问</a></span></p>
+  <figure class="ephemera"><img decoding="async" loading="lazy" width="1078" height="482" alt="苏箐朋友圈正文，谈 V15、技术投入和自动驾驶仍有的提升空间" src="assets-v0.0.11/media/su-qing.jpg" data-original="苏箐-朋友圈同期转载.jpg"><figcaption>苏箐朋友圈正文，“芝能-烟烟”同期转载。</figcaption></figure>
+<p>看完实拍，我想顺着这幅车机画面往回找。<strong>驾驶系统在哪一步分出这些信息，供屏幕画出另一个机位的街景？</strong>网友问的那句“这不是 360 全景吗”，正好给了我一个可以动手试的起点。</p>
+</section>
+<section id="reproduction">
+<h2>二、八路相机拼起来，还缺什么？</h2>
+<h3 id="views">车道线、占用格子和车外街景</h3>
+  <p>拿雨夜路口的前车来说，车机可以标出前车，占用网络可以估计它占了哪片空间。到了 Reality View，乘员还能把视角移到车外，看见前车、路面和灯光构成的连续街景。要判断相机能拼出多少街景，先得看清这三种表示各自保留了什么。</p><p><strong>结构化显示先回答“有哪些对象，它们在哪里”。</strong>2021 年，特斯拉在人工智能日（AI Day）展示了怎样把相机观测整理成车辆、车道线和交通信号等对象，再把其中一部分画到车机上。早期 Model 3 的屏幕就是这样读的。看前车的图标和两侧的线，驾驶员就知道系统把前车放在哪条车道里。<span class="source"><a href="https://www.youtube.com/watch?v=j0z4FweCy4M&amp;t=2957s">2021 年技术演示，49:17</a> · <a href="https://www.tesla.com/ownersmanual/2017_2023_model3/en_gb/GUID-80B80D48-E3A9-4857-864B-F4CC9B56FD7E.html">Model 3 行车界面</a></span></p>
+  <p><strong>体素占用再问“哪些空间被占了”。</strong>2022 年，特斯拉展示了占用网络（Occupancy Network）。把车周围的三维空间分成小格，预测各处被占据的概率和运动，即使一件障碍物叫不出名字，也能估计它占了多大地方。这项网络服务于驾驶感知。下面两段是我用同一个模拟路口做的对照。左边只画对象和车道，右边把占用表示画成了彩色格子。<span class="source"><a href="https://www.youtube.com/watch?v=ODSJsviD_SU&amp;t=4331s">2022 年占用网络演示，1:12:11</a></span></p>
+  <div class="pair"><figure><video loading="lazy" controls playsinline muted preload="none" width="1024" height="576" aria-label="同一路口的结构化鸟瞰表示" poster="assets-v0.0.11/media/structured-view-poster.jpg" data-original="结构化.mp4"><source src="assets-v0.0.11/media/structured-view.mp4" type="video/mp4">此处为无声演示，内容见图注。请在支持 MP4 的浏览器中播放。</source></video><figcaption>结构化表示。前车和车道线是不同类型的对象。</figcaption></figure><figure><video loading="lazy" controls playsinline muted preload="none" width="1024" height="576" aria-label="同一路口的三维体素占用表示" poster="assets-v0.0.11/media/occupancy-poster.jpg" data-original="体素化.mp4"><source src="assets-v0.0.11/media/occupancy.mp4" type="video/mp4">此处为无声演示，内容见图注。请在支持 MP4 的浏览器中播放。</source></video><figcaption>体素占用。格子的大小决定了轮廓能有多细。</figcaption></figure></div>
+  <p><strong>V15 的 Reality View 要回答“此刻从这个位置看，街景是什么样”。</strong>在 V15 之前，车机按模型给出的车辆、车道等信号逐项绘制。V15 的显示分支读取与驾驶模型共享的近期视觉特征，结合上一段生成结果，连续画出指定机位下的街景。乘员还能从画面中的路线和转向提示，看出 FSD 接下来打算怎么走。手指从车尾拖到车侧，改变的是<strong>虚拟相机的位置和朝向</strong>，车身上的镜头仍然固定。<span class="source"><a href="https://x.com/TeslaSI/status/2124229673056113100">V15 版本说明</a> · <a href="https://x.com/elonmusk/status/2124458557525397780">生成分支说明</a> · <a href="https://www.youtube.com/watch?v=eNBqkc7V1nU">实车演示</a></span></p><figure><video loading="lazy" controls playsinline muted preload="none" width="1024" height="576" aria-label="青色视锥绕车移动，演示虚拟相机与目标画面" poster="assets-v0.0.11/media/virtual-camera-poster.jpg" data-original="虚拟相机.mp4"><source src="assets-v0.0.11/media/virtual-camera.mp4" type="video/mp4">此处为无声演示，内容见图注。请在支持 MP4 的浏览器中播放。</source></video><figcaption>虚拟机位示意。青色视锥绕车移动，车身上的相机保持固定。</figcaption></figure>
+<h3 id="recorded-drive">先用行车录像重建一趟路</h3>
+  <p>Reality View 要在行驶中生成车外视角。网友复现时，可以先从一趟录好的行程入手，把多路录像重建成一段能从车后方回看的街景。同一时刻的画面可以用来对照生成修补的效果，换个机位、再往后看几帧，才看得出几何和运动还原得有多准。</p>
+  <p>Ryan Vogel 用自己 Model 3 的六路录像重建了一段行程。下面两张是第 112 秒、同一机位的回放。左图直接渲染三维高斯。可以把它们理解成一簇有颜色、大小和朝向的椭球，换个位置就能从另一个角度渲染这条路。留意天空，那里有成片条纹。右图经过生成修补，天空干净了，远处一部分树影也被抹淡了。<span class="source"><a href="https://github.com/R44VC0RP/dashsplat#dashsplat">dashsplat 项目与原图</a></span></p>
+  <div class="pair">
+    <figure><img decoding="async" loading="lazy" width="1440" height="900" alt="dashsplat 第 112 秒，仅用三维高斯渲染的车后视角，天空中可见条纹。" src="assets-v0.0.11/media/dashsplat-direct.jpg"><figcaption><b>三维高斯直接渲染</b> · Ryan Vogel / dashsplat</figcaption></figure>
+    <figure><img decoding="async" loading="lazy" width="1440" height="900" alt="同一时刻同一机位，生成修补使天空平滑，部分远处树线也变淡。" src="assets-v0.0.11/media/dashsplat-repaired.jpg"><figcaption><b>同一画面经过生成修补</b> · Ryan Vogel / dashsplat</figcaption></figure>
+  </div>
+  <p>Vogel 记录了修补的边界。偏离追车机位约 <strong>2.3°</strong>，查看器就逐渐切回三维高斯渲染。在他的 Mac Studio（M5 Ultra）上，按短片段测试折算，修补 <strong>1 分钟</strong>追车视频需要约 <strong>86～102 分钟</strong>。<span class="source"><a href="https://github.com/R44VC0RP/dashsplat#what-it-does-not-do">生成视角的限制</a> · <a href="https://github.com/R44VC0RP/dashsplat#how-long-it-takes">短片段实测耗时</a></span></p>
+  <p>这两张图共用同一套场景几何，修补改变的是外观。要检验<strong>三维重建</strong>，还得移到另一个有实拍可核对的机位，看物体的位置、轮廓和遮挡关系能否对齐。</p>
+  <p>街上的车辆和行人也在动，几何对齐只是第一步。<strong>四维建模</strong>还要把同一物体在前后帧里的位置和姿态接成连续的运动。单帧看着合理，连起来仍可能漏掉物体或接错轨迹。</p>
+  <figure><img decoding="async" loading="lazy" width="1920" height="768" alt="四项实验分别比较车辆剪枝、遮挡后的身份跟踪、行人姿态配准和 StreetForward 的中间帧插值" src="assets-v0.0.11/media/street-research.png" data-original="近一年真实街景的四维建模问题 1.png"><figcaption>四格来自四项实验。<br>左上，SparseStreet 的全局剪枝把行驶中的车也剪掉了，改为只裁剪背景，车身得以保留。<a href="https://arxiv.org/html/2606.03909v1#S5.F4">图 4</a><br>右上，JMM3DDT 做多目标跟踪，检验白车被货车完全挡住后，能否找回原来的编号。<a href="https://www.mdpi.com/2075-1702/14/5/472">图 3</a><br>左下，URL-Sim 用激光雷达实测点云核对行人姿态，对比优化前后的人体模型。<a href="https://arxiv.org/html/2611.12932v1">图 4</a><br>右下，中间帧的缺口出现在对照方法 <strong>StreetForward</strong> 的插值结果中。原图还给出了 S2D-Splat 在同一时刻的结果。<a href="https://arxiv.org/html/2611.27003v1#A4.F6">图 6</a></figcaption></figure>
+<h3 id="difficulty">再把八路相机放进同一个模拟路口</h3>
+  <p>离线重建可以回看整趟录像。要知道行驶中换一个机位会缺什么，先只取同一时刻的相机观测。我参照 <strong>2017～2023 款 Model 3 车主手册的八摄布局</strong>，在同一条模拟街道里摆了八台相机。前挡风玻璃后三路，左右 B 柱和左右前翼子板各一路，车尾一路。手册给出安装位置，这里用的具体位姿和视场角取自公开仿真预设。较新款手册列出的是前挡风玻璃后两路，部分配置还在前保险杠上方设有相机。下面的覆盖范围对应这套旧款布局。<span class="source"><a href="https://www.tesla.com/ownersmanual/2017_2023_model3/en_gb/GUID-682FF4A7-D083-4C95-925A-5EE3752F4865.html">2017～2023 款手册</a> · <a href="https://www.tesla.com/ownersmanual/model3/en_us/GUID-682FF4A7-D083-4C95-925A-5EE3752F4865.html">较新款手册</a> · <a href="https://github.com/HajiyevH/3d-sensing-class-camera-layout-task/blob/d925c550235cc06d2f5a4c4e71451883749fe26b/configs/tesla_model3_vision.json">模拟机位参数</a></span></p>
+  <figure><video loading="lazy" controls playsinline muted preload="none" width="1536" height="864" aria-label="同一模拟路口八个相机的不同视野" poster="assets-v0.0.11/media/eight-cameras-poster.jpg" data-original="8视角展示.mp4"><source src="assets-v0.0.11/media/eight-cameras.mp4" type="video/mp4">此处为无声演示，内容见图注。请在支持 MP4 的浏览器中播放。</source></video><figcaption>八个机位同时看同一个路口。前方镜头拍到前车，侧方镜头能看到它旁边的店面和人行道。</figcaption></figure>
+  <p>这次我直接取用模拟器给出的<strong>相机位姿和场景几何</strong>。每个镜头装在哪里、朝向哪里，它拍到的表面在什么位置，都已经知道了。把某路相机拍到的颜色按这些位置投到目标机位的画面上，就是<strong>重投影</strong>。八路全用上，扣除叠加的自车模型，目标画面里只有 <strong>91.3%</strong> 的区域能从这一帧的源图里取到颜色。</p>
+  <figure><video loading="lazy" controls playsinline muted preload="none" width="1344" height="540" aria-label="模拟相机依次加入，已观测纹理逐渐覆盖目标画面" poster="assets-v0.0.11/media/reprojection-poster.jpg" data-original="重投影.mp4"><source src="assets-v0.0.11/media/reprojection.mp4" type="video/mp4">此处为无声演示，内容见图注。请在支持 MP4 的浏览器中播放。</source></video><figcaption>右侧逐路加入相机，左侧显示相应的取色范围。91.3% 是这个模拟视图的覆盖率。</figcaption></figure>
+  <p>把拼好的视图绕车转一圈，原先被挡住的地方露出来，车旁出现暗区，斜着看路面时纹理也被拉长。<strong>91.3% 算的是能取到颜色的面积。</strong>即使取到了颜色，湿路上的高光也会随观察角度改变，投过去的那一点亮光未必还该在那里。反过来，这一帧被挡住的表面，车驶来时可能拍到过。要用上前几帧的观测，还得弄清车往哪儿走了、路上的物体又各自移到了哪儿。深度估错，换机位时同一物体就可能出现重影。遮挡前后认错对象，接错的就是整段运动轨迹。</p>
+  <figure><video loading="lazy" controls playsinline muted preload="none" width="960" height="540" aria-label="绕模拟车辆查看纹理拼接，车旁出现黑区和被拉长的地面纹理" poster="assets-v0.0.11/media/orbit-poster.jpg" data-original="完美拼接.mp4"><source src="assets-v0.0.11/media/orbit.mp4" type="video/mp4">此处为无声演示，内容见图注。请在支持 MP4 的浏览器中播放。</source></video><figcaption>转动拼接视图，观察车身附近的黑区与拉伸。</figcaption></figure>
+</section>
+<section id="framework">
+<h2>三、我怎样反推 FSD V15 的车端架构</h2>
+<p>在刚才的模拟路口里，每台相机装在哪里、每一块路面离镜头多远，我都预先知道。即便如此，转到车侧时，画面上还是留了空。要知道 V15 怎么补上这一步，光看成片很难猜准。我画这张架构图时，先定下特斯拉公开讲过的两条连接，再去推相邻两批画面怎样接起来。</p>
+<h3 id="shared-branches">驾驶和显示共用哪一组信息？</h3>
+  <p>车上的<strong>通用视觉编码器</strong>（Universal Vision Encoder，UVE）把近期相机观测变成视觉特征。马斯克提到的驾驶分支里，约 <strong>30 亿参数</strong>的网络读取这些特征，输出驾驶动作。约 <strong>10 亿参数</strong>的显示分支（图中标作 Video）读同一组特征，还会利用加过噪声的上一次生成结果，通过条件平均流模型（Mean Flow）画出乘员选定视角下的街景。乘员把视角拖到车侧，改变的是显示分支要画的画面。<span class="source"><a href="https://x.com/elonmusk/status/2124458557525397780">马斯克的架构说明</a> · <a href="https://x.com/TeslaSI/status/2124229673056113100">团队发布说明</a></span></p>
+  <figure class="framework-overview"><img decoding="async" loading="lazy" width="3784" height="1127" alt="八路相机经视觉编码器接入驾驶与视频分支的动态推演" src="assets-v0.0.11/media/architecture-overview.webp"><figcaption>车端管线推演。图中输入沿用第二章实验中的旧款八摄布局，组包和末帧回传是本文假设。</figcaption></figure>
+<h3 id="timing">我怎样串起相机输入、特征更新与视角反馈</h3>
+<p>特斯拉公开的时序给了我画图的依据。视觉编码器每秒更新 18 次，显示分支用四个更新周期生成八帧。要让图跑起来，还得回答三个问题。</p>
+  <p><strong>相机如何组包？</strong>我沿用第二章的八摄仿真布局，假定相机每秒同步采样 36 次。每个镜头取相邻两拍，八台相机合计 <strong>16 张图</strong>，一起编码。这样既保留同一时刻的跨机位观测，也能看到前车在两拍之间移动了多少。采样频率和组包方式均为本文推演。</p>
+  <p><strong>新的路况何时进入正在计算的一批画面？</strong>马斯克把向生成网络的后续层穿插更新的视觉特征列为缩短响应时间的办法。我把这个想法画成一种具体接法，浅层读前一组特征，深层读刚到的一组。点“下一拍”可以看见两次特征更新分别进了哪一层。<span class="source"><a href="https://x.com/elonmusk/status/2124458557525397780">输出节拍与延迟说明</a></span></p>
+  <p><strong>拖动视角以后，下一批怎样接上？</strong>特斯拉公开说明会给上一次生成结果加噪，再结合近期特征生成新画面。我的图只回传上一批末帧，让新的视角指令从下一批生效，为八帧分别指定机位和朝向。末帧选择和排队规则都属于推演。</p>
+  <figure class="pipeline-live" id="framework-motion">
+    <iframe id="pipeline-app" title="八路视觉管线交互图" sandbox="allow-scripts"></iframe>
+    <figcaption><span><b>我的框架推演。</b>驾驶与显示共用视觉特征、四个编码周期交付八帧有公开依据。相机布局沿用第二章的重投影实验，组包、分层接入、末帧回传和指令排队均按图中假设演示。</span><a id="pipeline-open" href="assets-v0.0.11/fsd-v15-responsive.html" target="_blank" rel="noopener">新窗口查看交互图 ↗</a></figcaption>
+  </figure>
+<h3 id="shared-vision">车和机器人可以共用哪些视觉经验？</h3>
+  <p>特斯拉披露，升级后的 UVE 用<strong>数百万段互联网视频</strong>训练，FSD、无人出租车 Robotaxi 和人形机器人 Optimus 共享这一编码器。互联网视频里，镜头会移动，人也会被遮挡。跨设备有可能复用的，是从这些观测里分辨物体运动、认出同一个人的能力。<span class="source"><a href="https://x.com/TeslaSI/status/2124229673056113100">特斯拉关于训练数据和编码器共享的说明</a></span></p>
+  <figure id="shared-uve-training"><img decoding="async" loading="lazy" width="1536" height="1024" src="assets-v0.0.11/media/shared-uve.png" alt="互联网、仿真、驾驶与机器人视角数据汇入共享视觉编码器，连接乘用车 FSD、Robotaxi 和 Optimus"><figcaption>共享视觉编码器与三个下游平台。上方四类输入为示意，特斯拉公开说明提及了互联网视频训练和三端共享。</figcaption></figure>
+  <p>货车挡住行人，手臂挡住要拿的物件，两种设备都得在遮挡解除后找回目标。共享编码器可以为两种设备提供目标的空间与运动线索。下一步该减速还是伸手，交给各自的动作策略。</p>
+</section>
+<section id="realtime">
+<h2>四、这套架构怎样在车上实时运行？</h2>
+<h3 id="compute-budget">半个推理引擎，每秒 36 帧</h3>
+  <p>何小鹏提到车端的算力账，放回这张图里就有了具体含义。驾驶分支还在开车，显示分支能分到多少算力？据马斯克介绍，B 芯片上有三个神经网络推理引擎，分给 Reality View 的算力相当于半个引擎。特斯拉称，换掉逐项绘制车辆、车道等信号的旧界面后，可视化的总计算量反而降低了。实际电耗仍需同工况测量。<span class="source"><a href="https://x.com/elonmusk/status/2124459444620628193">车端芯片预算</a> · <a href="https://x.com/TeslaSI/status/2124229673056113100">新旧可视化的计算量比较</a></span></p>
+  <p>按公开的节拍算，UVE 每秒更新 18 次，四个周期交付一批八帧，相邻两批间隔约 <strong>222 毫秒</strong>。屏幕按每秒 36 帧播放，上一批八帧也恰好能播这么久。只要下一批按时送到，屏幕就可以接着播。<span class="source"><a href="https://x.com/elonmusk/status/2124458557525397780">八帧、四个周期与时延</a></span></p>
+<h3 id="delay-comparison">视角晚 220 毫秒，手上是什么感觉？</h3>
+<p>如果把相近的时长直接加到手指与画面之间，会是什么感觉？下面三行用的是同一段滑动手势，每秒更新 50 帧。自上而下分别给视角额外加了 <strong>0、220、500 毫秒</strong>延迟。先只看街景，再盯住白色手指停下的那一刻。</p>
+  <figure class="delay-clip"><video loading="lazy" class="" controls muted playsinline preload="none" width="768" height="1200" aria-label="同一手势下 0、220、500 毫秒额外响应延迟，上中下三行同步播放" poster="assets-v0.0.11/media/touch-delay-poster.jpg"><source type="video/mp4" src="assets-v0.0.11/media/touch-delay.mp4"></video>
+  <figcaption>同一时间轴，三行一起播放。画面左上标出延迟，顶部显示手指与视角的角度。第一次滑动在 1.84 秒停止。</figcaption></figure>
+  <p>只看连续转动的街景，<strong>0.22 秒</strong>这一档可能不显眼。对着手指看，可以看出区别。手指在 <strong>1.84 秒</strong>停住时，上行的视角也停住了，中行到 <strong>2.06 秒</strong>才追上，下行则一直转到 <strong>2.34 秒</strong>。三行都保持相同帧率，500 毫秒那一行仍然流畅，迟的是跟手反馈。</p>
+  <p>能否感觉到拖滞，和动作速度、是否亲手操作都有关系。直接触控实验中，参与者在拖动物体时能分辨远短于 220 毫秒的延迟。这里超过 0.3 秒的一档是 0.5 秒，停手后的滞后很明显。从这三档对照推不出人人都适用的卡顿分界。<span class="source"><a href="https://doi.org/10.1145/2380116.2380174">直接触控延迟感知实验</a></span></p>
+<p>回到车机，<strong>222 毫秒</strong>是按生成节拍算出的一批画面的时长。要知道乘员拖动以后等了多久，得从手指开始移动量到第一帧新视角出现。这是另一次测量。<span class="source"><a href="https://x.com/elonmusk/status/2124458557525397780">特斯拉的输出节拍</a></span></p>
+</section>
+<section id="safety">
+<h2>五、关键干预率改善 25 倍</h2>
+  <p>同一组视觉特征也送进驾驶分支。屏幕跟不跟手，可以盯着手指看。驾驶动作有没有改善，要看原来需要人接手的路况，现在能不能开过去。特斯拉报告，V15 相较 V14 的<strong>关键干预率改善了 25 倍</strong>，并将这项改善与视觉编码器升级联系起来。工程师 Phil Duan 说，这个差别要汇总数百万英里的车队行驶才能看出来。仅凭这个倍数，还算不出平均多少英里需要一次关键干预。<span class="source"><a href="https://x.com/TeslaSI/status/2124229673056113100">指标原文</a> · <a href="https://x.com/pduan/status/2124265867336966182">Phil Duan 的比较口径</a></span></p>
+  <p>特斯拉在 2022 年公开过用服务器大模型给车载网络提供训练标签，后来也披露过用世界模型生成合成数据。前一种办法让车上的网络学习大模型给出的判断，后一种办法让训练多看到一些场景。具体到 V15，要分辨哪些驾驶能力来自云端蒸馏、视觉编码器升级对这次改善贡献了多少，还得把其余条件固定下来做训练对照。<span class="source"><a href="https://www.youtube.com/watch?v=ODSJsviD_SU&amp;t=9946s">Tesla AI Day 的教师与学生模型说明</a> · <a href="https://x.com/elonmusk/status/2124458557525397780">云端大模型与车端版本</a></span></p>
+<h3 id="policy-evaluation">把新策略放回同一段路</h3>
+  <p>在驾驶模拟器里，人可以打方向看街景怎么变，工程师也可以把方向盘交给待测策略。策略先选动作，模拟器生成新的相机画面，再交回策略决定下一步。这样就能检验同一段路换一种开法会发生什么。</p>
+  <figure><img decoding="async" loading="lazy" width="1920" height="1080" alt="特斯拉的闭环仿真图，世界模拟网络生成下一状态，策略网络读取观测作出下一动作，再反馈给模拟器" src="assets-v0.0.11/media/closed-loop.jpg" data-original="ICCV2025-神经网络闭环-报告原图.jpg"><figcaption>策略选动作，模拟器生成下一刻的观测，再交回策略。图 / Ashok Elluswamy，ICCV 2025 工作坊。</figcaption></figure>
+  <p>特斯拉的这段夜间演示，左边是历史录像，右边是把新策略放回同一个起点。新策略选了不同的动作，模拟器随后给出的路况也随之改变。</p>
+<figure><video loading="lazy" controls playsinline muted preload="none" aria-label="左为历史行程，右为在相同起点采用新策略后的模拟观测" width="1712" height="720" poster="assets-v0.0.11/media/policy-comparison-poster.jpg"><source type="video/mp4" src="assets-v0.0.11/media/policy-comparison.mp4">此处为无声演示，内容见图注。</source></video><figcaption>同一起点，历史行程与新策略的后续观测分开。</figcaption></figure>
+  <p>到 <strong>2026 年 11 月</strong>，小米也公开了驾驶策略和生成环境之间的闭环。策略给出下一段行驶轨迹，仿真器据此更新车的位置并生成后续观测，交回策略继续开。小米还把六个版本的驾驶策略放进模拟器，比较哪些版本更容易危险变道、哪些版本减速过晚。团队报告，这两项测试排出的优劣顺序与实车测试一致。<span class="source"><a href="https://arxiv.org/html/2611.01677v1#S5.SS2.SSS3">小米的六版策略对照</a> · <a href="https://arxiv.org/html/2611.01677v1#S5.SS3">闭环训练方法</a></span></p>
+  <p>模拟器能否复现一次干预，可以回到原始行程核对。要算车队关键干预率改善了多少，得在可比的路况下，用一致的标准统计真实道路上的干预次数和行驶里程。</p>
+</section>
+<section id="comparison">
+<h2>六、中美智驾，差的真是这一年吗？</h2>
+<p>现在把小米和小鹏的演示放到特斯拉旁边。要比的是两种能力。一种让人从新机位回看同一趟行程，另一种允许驾驶者改变路线，让模拟器随之生成新的街景。特斯拉在 2025 年的同一场研究演讲里分别展示过这两种效果。</p>
+<h3 id="xiaomi-world-model">同样从车后看路，小米与特斯拉的十三个月</h3>
+  <p><strong>2025 年 10 月</strong>，特斯拉已经展示过类似的车外视角。研究团队用量产车的多路相机画面生成三维高斯，再从车后高处渲染车辆和街道。小米在 <strong>2026 年 11 月 27 日</strong>发布了世界模型 2.0 的跟车视角短片，两段研发演示公开时间相隔约 <strong>13 个月</strong>。小米在当年 5 月就发表了结合三维重建与视频生成的研究。特斯拉把可拖动的 Reality View 推给部分车主，则是 2026 年 11 月的事。<span class="source"><a href="https://x.com/aelluswamy/article/1981644831790379245">特斯拉 2025 年报告</a> · <a href="https://video.twimg.com/amplify_video/1981606514503602176/vid/avc1/1412x720/CWWBtGV8qaRnqIUb.mp4?tag=21">当年的车外视角原片</a> · <a href="https://weibo.com/ttarticle/p/show?id=2309405369910959407174">小米发布说明</a> · <a href="https://www.youtube.com/watch?v=eNBqkc7V1nU">特斯拉 V15 发布片</a> · <a href="https://www.youtube.com/watch?v=IRu-cPkpiFk">工作坊演讲录像</a> · <a href="https://arxiv.org/abs/2605.18137">小米 5 月技术报告</a></span></p>
+  <p>下面并排的两段<strong>都来自 2026 年 11 月</strong>，都能从车后上方看见自车、前车和规划线。小米这段属于<strong>云端研发演示</strong>，输入来自测试车采集的数据。小米原片分三栏，中间是世界模型 2.0 生成的画面，上栏是路面感知渲染，下栏是前摄实拍。特斯拉这段拍的是<strong>量产车机</strong>，Reality View 在行驶中用车端算力持续生成乘员看到的街景。</p>
+  <div class="pair stack view-clips">
+    <figure>
+      <h4>小米 · 2026 年 11 月 · 云端研发</h4>
+      <iframe class="mi-stream" loading="lazy" title="小米汽车世界模型 2.0《道路行驶中》，合辑 00:19 起" src="https://player.bilibili.com/player.html?bvid=BV1Hk1tz7Esb&amp;page=1&amp;t=19&amp;autoplay=0&amp;danmaku=0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <figcaption>《道路行驶中》，约 9 秒。从合辑 00:19 起播放。小米技术原片，KO正本转载。<a href="https://card.weibo.com/article/m/show/id/2309405369910959407174#:~:text=%E9%81%93%E8%B7%AF%E8%A1%8C%E9%A9%B6%E4%B8%AD">小米官方原片</a> · <a href="https://www.bilibili.com/video/BV1Hk1tz7Esb/?t=19">打开转载播放器</a></figcaption>
+    </figure>
+    <figure>
+      <h4>特斯拉 · 2026 年 11 月 · 车端显示</h4>
+      <video loading="lazy" class="" controls muted playsinline preload="none" width="960" height="540" aria-label="FSD V15 的 Reality View，湿路路口的车机实拍" poster="assets-v0.0.11/media/reality-view-poster.jpg"><source type="video/mp4" src="assets-v0.0.11/media/reality-view.mp4"></video>
+      <figcaption>FSD V15 车机实拍，无声节选约 9 秒。留意车后视角下的车道线和积水反光。<a href="https://x.com/SawyerMerritt/status/2124695680350306614">Sawyer Merritt 原片</a></figcaption>
+    </figure>
+  </div>
+  <p>小米披露的架构里，WorldRec 2.0 用多个时刻、多个相机的观测重建静态和动态三维高斯，再把指定机位的渲染结果送回生成网络。这样镜头移位时，道路和车辆的位置都有三维参照。特斯拉对 Reality View 的公开说明则从共享视觉特征处分叉，用近期观测和上一批画面生成新视角。<span class="source"><a href="https://arxiv.org/html/2611.01677v1#S3.SS5">小米技术报告</a> · <a href="https://xiaomiautoworldmodel.github.io/CausalWorldModel/">小米项目主页</a> · <a href="https://x.com/elonmusk/status/2124458557525397780">特斯拉显示分支说明</a></span></p>
+<h3 id="x-world-drive">同样握住方向盘，小鹏与特斯拉的十二个月</h3>
+  <p>特斯拉和小鹏都让测试员用方向盘操控生成的街景。转向或制动改变自车轨迹，模型据此生成下一刻的多路相机画面，测试员再根据新画面继续开。</p>
+  <div class="pair stack wheel-clips">
+    <figure><video loading="lazy" controls playsinline muted preload="none" aria-label="演讲现场用方向盘操纵神经模拟器，屏幕随输入更新" width="960" height="540" poster="assets-v0.0.11/media/tesla-simulator-poster.jpg"><source type="video/mp4" src="assets-v0.0.11/media/tesla-simulator.mp4">此处为无声演示，内容见图注。</source></video><figcaption><b>特斯拉 · 2025 年 10 月</b>　驾驶者转动方向盘，模拟器持续生成八路相机画面，每路每秒 24 帧。 <a href="https://x.com/aelluswamy/article/1981644831790379245">演讲者原文</a></figcaption></figure>
+    <figure><video loading="lazy" width="1920" height="1080" controls playsinline preload="none" poster="https://x-world-drive.github.io/media/b2d8090081102ec1d28a-poster.jpg" aria-label="实机演示 1（Live demo 1）"><source src="https://x-world-drive.github.io/media/b2d8090081102ec1d28a.mp4" type="video/mp4"></video><figcaption><b>小鹏 · 2026 年 10 月</b>　方向盘和踏板控制自车轨迹，X-World 1.5 每秒生成 12 组七路画面。橙色虚线是当前输入，绿色实线对应屏幕上的这一帧。 <a href="https://x-world-drive.github.io/zh/">官方实机演示</a></figcaption></figure>
+  </div>
+  <p>特斯拉在国际计算机视觉大会（ICCV）工作坊展示了连续六分多钟的模拟驾驶，演讲录像在 <strong>2025 年 10 月 24 日</strong>上线。小鹏在 <strong>2026 年 3 月</strong>的论文里已公开可控多视角世界模型的闭环测试，展示这套方向盘实机操作的工程报告则更新于 <strong>2026 年 10 月 28 日</strong>。按两份方向盘演示材料的公开日期计算，相隔约 <strong>12 个月</strong>。从录像里可以对照一次转向怎样改变画面。要比较响应快慢，还得对齐计时口径。<span class="source"><a href="https://x.com/aelluswamy/article/1981644831790379245">特斯拉演讲报告</a> · <a href="https://www.xiaopeng.com/tech_research/5612.html">小鹏 3 月报告</a> · <a href="https://x-world-drive.github.io/zh/">小鹏 10 月工程报告</a> · <a href="https://www.youtube.com/watch?v=IRu-cPkpiFk">特斯拉演讲录像</a> · <a href="https://arxiv.org/abs/2603.19979">小鹏 3 月论文</a></span></p>
+<p>小鹏报告的 <strong>426 毫秒</strong>是四块图形处理器上从操控输入到首组对应画面的中位延迟，扣除了网络传输与浏览器解码。第四章算出的 222 毫秒属于特斯拉车机的显示分支。要比较两家的方向盘模拟器，特斯拉这边也要从打方向开始计时，到第一组反映这次转向的画面出现为止。<span class="source"><a href="https://x-world-drive.github.io/zh/">小鹏的测量口径</a> · <a href="https://x-world-drive.github.io/">小鹏工程报告原文</a></span></p>
+<h3 id="comparison-verdict">这两组演示，能把差距量到哪一步？</h3>
+<p>小米能从测试车数据生成一个车外视角，小鹏能让七路街景随测试员的方向盘一起变化。就这两项能力而言，国内团队已经拿出了可以与特斯拉逐项对照的演示。<strong>“一年”量得出这几段演示公开的先后。</strong>比较量产体验，还要把同一类任务放到车上，量响应时间和算力开销。比较驾驶表现，则要看换了策略以后，车在真实路口怎样行动。</p>
+<p>再往下，我更想看三家各自拿出一段<strong>减速过晚的真实行程</strong>。把新旧策略放回刹车前的那个路口，看它们各自从哪一刻开始减速，再拿相似路况下的车队记录核对。模拟器里排在前面的策略，上路后每万公里究竟少了几次同类接管？如果这个结果也能公开比较，我们就能说清楚，两边各自解决了哪些驾驶难题，还有哪一步值得继续往深处做。</p>
+</section>
+<blockquote id="outlook" cite="https://www.youtube.com/watch?v=DY8clym2-jQ&amp;t=511s" aria-label="埃隆·马斯克，中文意译"><p><a class="quote-source" href="https://www.youtube.com/watch?v=DY8clym2-jQ&amp;t=511s" title="马斯克访谈原声，08:32 起，中文意译">“生活不能只顾着解决一个又一个难题，也要有让人期待未来的事；走向群星就是其中之一。”</a></p><cite>——Elon Musk</cite></blockquote>
+</article>
+    </div>
+  </main>
+  <footer class="end"><a href="../../zh.html">再拆一层</a><a href="#top">回到文章开头 ↑</a></footer>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><span id="viewer-title">查看配图</span><div class="viewer-controls"><button type="button" id="size-toggle" aria-pressed="false">原大查看</button><button type="button" id="viewer-close" autofocus>关闭</button></div></div>
+  <div class="viewer-scroll"><img alt="" id="viewer-image"></div>
+</dialog>
+<script>
+  
+  const pipelineFrame = document.getElementById('pipeline-app');
+  const pipelineLink = document.getElementById('pipeline-open');
+  // The packaged viewer reads adjacent calibration PNGs when opened from disk.
+  if (location.protocol === 'file:') pipelineFrame.sandbox.add('allow-same-origin');
+  if ('IntersectionObserver' in window) {
+    const pipelineObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      pipelineObserver.disconnect();
+      pipelineFrame.src = pipelineLink.href;
+    }, {rootMargin: '480px 0px'});
+    pipelineObserver.observe(pipelineFrame);
+  } else {
+    pipelineFrame.src = pipelineLink.href;
+  }
+
+  const roadMotion = document.getElementById('wet-road-motion');
+  const motionPreview = roadMotion.querySelector('source');
+  if ('IntersectionObserver' in window) {
+    const motionObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      motionObserver.disconnect();
+      motionPreview.remove();
+    }, {rootMargin: '80px 0px'});
+    motionObserver.observe(roadMotion);
+  } else {
+    motionPreview.remove();
+  }
+
+  const dialog = document.getElementById('viewer');
+  const displayed = document.getElementById('viewer-image');
+  const pane = document.querySelector('.viewer-scroll');
+  const sizeToggle = document.getElementById('size-toggle');
+  function setZoom(on) {
+    pane.classList.toggle('zoomed', on);
+    sizeToggle.setAttribute('aria-pressed', String(on));
+    sizeToggle.textContent = on ? '适合屏幕' : '原大查看';
+  }
+  if (typeof dialog.showModal === 'function') {
+    for (const figureImage of document.querySelectorAll('figure img')) {
+      if (figureImage.closest('a')) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'image-btn';
+      btn.setAttribute('aria-label', '放大图片：' + figureImage.alt);
+      const content = figureImage.closest('picture') || figureImage;
+      content.replaceWith(btn);
+      btn.append(content);
+      btn.addEventListener('click', () => {
+        displayed.alt = figureImage.alt;
+        displayed.src = figureImage.src;
+        setZoom(false);
+        pane.scrollTo(0, 0);
+        dialog.showModal();
+      });
+    }
+    sizeToggle.addEventListener('click', () => setZoom(!pane.classList.contains('zoomed')));
+    document.getElementById('viewer-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  }
+  const mobileMenu = document.querySelector('.mobile-toc');
+  mobileMenu.querySelector('nav').addEventListener('click', e => {
+    if (e.target.closest('a')) mobileMenu.open = false;
+  });
+  if ('IntersectionObserver' in window) {
+    const links = new Map(Array.from(document.querySelectorAll('.toc a'), a => [a.hash.slice(1), a]));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links.values()) link.removeAttribute('aria-current');
+        links.get(entry.target.id)?.setAttribute('aria-current', 'location');
+      }
+    }, {rootMargin:'-4% 0px -65% 0px'});
+    document.querySelectorAll('article section').forEach(section => observer.observe(section));
+  }
+</script>
+</body>
+</html>

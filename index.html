@@ -1,74 +1,55 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="再拆一层的个人技术博客。读人工智能论文，写代码、做产品，记录技术判断背后的证据。">
-  <meta property="og:title" content="再拆一层 · 个人技术博客">
-  <meta property="og:description" content="读人工智能论文，写代码、做产品，记录技术判断背后的证据。">
-  <meta property="og:image" content="https://levinesjob.github.io/assets/tesla-fsd-street.webp">
-  <title>再拆一层 · 个人技术博客</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="assets/appearance.js"></script>
+  <meta name="description" content="One Layer Deeper is a personal tech blog about AI research, engineering, and the evidence behind technical decisions.">
+  <meta property="og:title" content="One Layer Deeper · Personal Tech Blog">
+  <meta property="og:description" content="Notes on AI research, writing code, building products, and the evidence behind technical decisions.">
+  <meta property="og:image" content="https://levinesjob.github.io/assets/reality-view-cover-en.webp">
+  <meta property="og:image:alt" content="Cover reading “Tesla FSD V15 · Reality View · How it is rendered,” with an eight-camera diagram on the left and cars on a rain-soaked street on the right.">
+  <link rel="alternate" hreflang="zh-CN" href="https://levinesjob.github.io/zh.html">
+  <link rel="alternate" hreflang="en" href="https://levinesjob.github.io/">
+  <title>One Layer Deeper · Personal Tech Blog</title>
   <link rel="icon" href="assets/mark.webp" type="image/webp">
-  <style>
-    :root{--paper:#faf9f6;--ink:#17252b;--muted:#46575c;--rule:#cbd0cd;--green:#155b53;--sans:"Source Sans 3","Microsoft YaHei","PingFang SC",sans-serif;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,serif}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--sans)}
-    .page{width:min(1200px,100%);margin:auto;padding:0 clamp(1.25rem,5vw,4.5rem)}
-    header{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:92px;border-bottom:2px solid var(--green)}
-    .identity{display:flex;align-items:center;gap:.8rem}
-    header img{display:block;width:42px;height:42px;border-radius:50%}
-    h1,h2,p,figure{margin:0}
-    h1{font:700 clamp(1.38rem,3vw,1.7rem)/1.3 var(--serif);letter-spacing:.05em}
-    .descriptor,.date,figcaption{font: .85rem/1.5 var(--sans);color:var(--muted)}
-    article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding:clamp(3rem,8vw,7rem) 0}
-    .date{font-variant-numeric:tabular-nums;letter-spacing:.065em}
-    h2{font:700 clamp(2.3rem,3.5vw,3.55rem)/1.25 var(--serif);letter-spacing:-.055em;margin:.8rem 0 1.15rem;text-wrap:balance}
-    h2 span{display:block}
-    .article-link{color:inherit;text-decoration:none}
-    .article-link:hover{color:var(--green)}
-    a:focus-visible{outline:3px solid var(--green);outline-offset:5px}
-    .intro{max-width:28em;color:var(--muted)}
-    .read{display:inline-flex;align-items:center;gap:1rem;min-height:44px;margin-top:1.35rem;color:var(--green);font-weight:700;text-decoration:none;border-bottom:1px solid var(--green)}
-    .read span{transition:transform .18s ease}
-    .read:hover span{transform:translateX(.25rem)}
-    figure img{width:100%;height:auto;display:block}
-    figcaption{margin-top:.65rem}
-    aside{display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,3.5fr);align-items:baseline;gap:1rem;border-top:1px solid var(--rule);padding:2rem 0 3rem}
-    aside h2{font-size:1.1rem;letter-spacing:0;margin:0}
-    aside p{color:var(--muted);max-width:44em}
-    @media(max-width:760px){
-      header{min-height:75px}header img{width:36px;height:36px}.descriptor{font-size:.77rem}
-      article{grid-template-columns:1fr;gap:1.75rem;padding:2.5rem 0 2rem}
-      h2{font-size:clamp(1.95rem,7.7vw,3rem);letter-spacing:-.045em}
-      .intro{font-size:1rem}.read{margin-top:.75rem}
-      aside{grid-template-columns:1fr;gap:.5rem;padding-top:1.4rem}
-    }
-    @media(prefers-reduced-motion:reduce){.read span{transition:none}}
-  </style>
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/appearance.css">
 </head>
 <body>
   <div class="page">
     <header>
-      <div class="identity"><img src="assets/mark.webp" width="96" height="96" alt=""><h1>再拆一层</h1></div>
-      <p class="descriptor">个人技术博客</p>
+      <div class="identity">
+        <img src="assets/mark.webp" width="96" height="96" alt="">
+        <div><h1>One Layer Deeper</h1><p class="descriptor">Personal tech blog</p></div>
+      </div>
+      <div class="page-tools">
+        <a href="zh.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文"><img src="assets/language.svg" alt="切换到中文" width="18" height="18"></a>
+        <button type="button" data-theme-switch data-light="Switch to light theme" data-dark="Switch to dark theme" hidden></button>
+      </div>
     </header>
     <main>
       <article aria-labelledby="fsd-title">
         <div>
-          <time class="date" datetime="2026-11-28">2026.11.28 修订</time>
-          <h2 id="fsd-title"><a class="article-link" href="articles/tesla-fsd-v15/"><span>拆开 FSD V15，</span><span>再看中美差距</span></a></h2>
-          <p class="intro">从车机画面和八路相机的重投影实验出发，反推 FSD V15 怎样一边开车、一边生成街景，再看小米与小鹏的两组演示里，“相隔一年”究竟量的是什么。</p>
-          <a class="read" href="articles/tesla-fsd-v15/" aria-label="阅读全文，拆开 FSD V15，再看中美差距">阅读全文 <span aria-hidden="true">→</span></a>
+          <h2 id="fsd-title"><a class="article-link" hreflang="en" href="articles/tesla-fsd-v15/index.html"><span>What FSD V15 Reveals</span> <span>About the US–China Gap</span></a></h2>
+          <time class="date" datetime="2026-11-27">November 27, 2026</time>
+          <p class="intro">I use in-car footage and an eight-camera reprojection experiment to trace how FSD V15 drives the car while rendering the street. Then I look at demos from Xiaomi and XPeng to see what the one-year gap actually measures.</p>
         </div>
         <figure>
-          <a class="article-link" href="articles/tesla-fsd-v15/" aria-label="打开文章《拆开 FSD V15，再看中美差距》"><img src="assets/tesla-fsd-street.webp" width="960" height="540" alt="模拟街道中，从车外回看八路相机纹理拼接后的湿路和反光"></a>
-          <figcaption>八路相机纹理拼接后的模拟街口。图 / 再拆一层</figcaption>
+          <a class="article-link" hreflang="en" href="articles/tesla-fsd-v15/index.html" aria-label="Open What FSD V15 Reveals About the US–China Gap"><img src="assets/reality-view-cover-en.webp" width="1880" height="800" alt="Cover reading “Tesla FSD V15 · Reality View · How it is rendered,” with an eight-camera diagram on the left and cars on a rain-soaked street on the right."></a>
         </figure>
       </article>
       <aside aria-labelledby="about-title">
-        <h2 id="about-title">关于作者</h2>
-        <p>我读人工智能论文，也写代码、做产品。一个方法为什么有效，换个场景还管用吗？一个原型跑通了，离别人愿意用还差什么？这里记下我怎么找答案，也记下哪些证据让我改了主意。</p>
+        <h2 id="about-title">About the author</h2>
+        <div>
+          <p>Big-tech engineer with 10+ years in autonomous driving, deep AI and production experience, and a love of hard questions.</p>
+          <div class="contact-links">
+            <a href="assets/wechat-qr.jpg" title="View the WeChat QR code for One Layer Deeper"><img src="assets/wechat.svg" width="26" height="26" alt="View the WeChat QR code for One Layer Deeper"></a>
+            <a href="mailto:weelishu@163.com" title="Email weelishu@163.com"><img src="assets/mail.svg" width="26" height="26" alt="Email weelishu@163.com"></a>
+            <a href="https://x.com/levine_chn" rel="me" title="@levine_chn on X"><img src="assets/x.svg" width="22" height="22" alt="@levine_chn on X"></a>
+          </div>
+        </div>
       </aside>
     </main>
   </div>
