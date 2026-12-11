@@ -49,3 +49,4 @@ aside p:lang(en){font-family:"Source Sans 3","Segoe UI",sans-serif}
   header { gap: .5rem; }
   .identity { gap: .45rem; }
 }
+article + article { border-top: 1px solid var(--rule); }
