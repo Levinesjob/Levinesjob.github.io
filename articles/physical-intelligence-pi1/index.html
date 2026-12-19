@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../../favicon.ico?v=fold" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../../assets/appearance.js"></script>
+  <meta name="author" content="One Layer Deeper">
+  <meta name="description" content="From a $400M seed to $20.6B—up 51× in 34 months. Breaking down Physical Intelligence from π0 to π1, two detours, global peers, and four live interactive 3D diagrams.">
+  <meta property="og:title" content="From $400M to $20.6B: Up 51× in 34 Months, What Did PI Build?">
+  <meta property="og:description" content="Six generations from π0 to π1, experience self-improvement, action-native pre-training, and two detours—with four live interactive 3D diagrams.">
+  <meta property="og:image" content="https://levinesjob.github.io/assets/pi1-cover-en.webp">
+  <meta property="og:image:alt" content="Cover reading “From $400M to $20.6B · Up 51× in 34 Months · What Did PI Build?” alongside the π ARM-4077 bimanual robot in a kitchen.">
+  <link rel="alternate" hreflang="zh-CN" href="https://levinesjob.github.io/articles/physical-intelligence-pi1/zh.html">
+  <link rel="alternate" hreflang="en" href="https://levinesjob.github.io/articles/physical-intelligence-pi1/">
+  <title>From $400M to $20.6B: Up 51× in 34 Months, What Did PI Build? · One Layer Deeper</title>
+  <style>
+    :root{--paper:#faf9f6;--ink:#17252b;--sub:#46575c;--muted:#516367;--line:#cbd0cd;--accent:#155b53;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--sans:"Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:1.3rem;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 var(--sans);overflow-wrap:break-word}
+    a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:3px solid #0f796c;outline-offset:4px}
+    .skip{position:absolute;top:-5rem;left:1rem;background:white;padding:.6rem 1rem;z-index:3}
+    .skip:focus{top:.5rem}
+    .wrap{max-width:1160px;margin:auto;padding:0 44px}
+    .mast{display:flex;align-items:center;justify-content:space-between;padding:18px 0 15px;border-bottom:2px solid var(--ink)}
+    .brand{display:inline-flex;align-items:center;gap:10px;font:700 22px/1.2 var(--serif);color:var(--ink);letter-spacing:.06em;text-decoration:none}
+    .brand img{width:36px;height:36px;border-radius:50%}
+    .mast-actions{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font:14px/1.3 var(--sans)}
+    .hero{display:block;padding:34px 0 24px;border-bottom:1px solid var(--line)}
+    .cover-intro{display:block}
+    .kicker{font:600 13px/1.6 var(--mono);letter-spacing:.11em;color:var(--accent);margin:0 0 12px}
+    h1,h2,h3{font-family:var(--serif);text-wrap:pretty}
+    h1{font-size:clamp(35px,3.7vw,52px);line-height:1.25;letter-spacing:-.035em;margin:0}
+    .byline{margin:12px 0 0;color:var(--muted);font-size:14px}
+    time{font-family:var(--mono);font-size:.95em}
+    .body-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:40px 0 60px;align-items:start}
+    .toc{position:sticky;top:26px;padding:4px 3px 18px 0;max-height:calc(100vh - 52px);overflow-y:auto}
+    .toc ul,.mobile-toc ul{list-style:none;padding:0;margin:0}
+    .toc li+li{margin-top:14px}
+    .mobile-toc li+li{margin-top:11px}
+    .toc a,.mobile-toc a{display:block;color:var(--sub);font:14px/1.55 var(--sans);text-decoration:none}
+    .toc a:hover,.mobile-toc a:hover{text-decoration:underline}
+    .toc a[aria-current="location"]{color:var(--accent);font-weight:700}
+    .mobile-toc{display:none}
+    .mobile-toc summary{font:700 15px/1.5 var(--sans);margin:0;cursor:pointer;color:var(--accent);width:fit-content}
+    article{min-width:0;max-width:790px}
+    article section{padding:0 0 34px;scroll-margin-top:18px}
+    article section+section{padding-top:34px;border-top:1px solid var(--line)}
+    .lead-block{padding-bottom:26px}
+    .lead-block p{font-size:1.1em;line-height:1.8}
+    h2{font-size:clamp(25px,2.5vw,35px);line-height:1.45;letter-spacing:-.025em;margin:0 0 20px}
+    h3{font-size:21px;line-height:1.45;margin:30px 0 10px}
+    article p{margin:14px 0;max-width:39em}
+    article ol,article ul{padding-left:1.4em;margin:14px 0 18px}
+    article li+li{margin-top:.55em}
+    strong{font-weight:700;color:#152d30}
+    figure{margin:23px 0}
+    figure img{display:block;width:100%;height:auto;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:4px}
+    .image-btn{display:block;cursor:zoom-in;border:0;background:transparent;padding:0;width:100%;color:inherit}
+    figcaption{margin:8px 0 0;font:14px/1.65 var(--sans);color:var(--muted)}
+    .interactive-live{margin:24px 0}
+    .interactive-live iframe{display:block;width:100%;height:420px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:6px;background:var(--paper)}
+    .interactive-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+    .interactive-live figcaption span{flex:1 1 24em}
+    .interactive-open{white-space:nowrap;font-weight:600}
+    @media(min-width:1160px){
+      .interactive-live{width:min(840px,calc(100vw - 440px));margin-left:0;margin-right:0}
+    }
+    sup.cite{font-size:.78em;line-height:0;margin-left:.15em;font-family:var(--mono)}
+    sup.cite a{text-decoration:none}
+    sup.cite a:hover{text-decoration:underline}
+    .ref-list{padding-left:1.5em;font-size:.9375rem;line-height:1.75}
+    .ref-list li{scroll-margin-top:24px;padding:3px 6px;border-radius:4px}
+    .ref-list li:target{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+    blockquote{margin:28px 0 20px;padding:4px 0 4px 22px;border-left:3px solid var(--accent);font:20px/1.75 var(--serif)}
+    blockquote p{margin:0}
+    blockquote cite{display:block;font:14px/1.6 var(--sans);color:var(--muted);margin-top:10px}
+    .end{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:2px solid var(--ink);padding:20px 0 32px;font-size:14px}
+    dialog{max-width:96vw;max-height:94vh;border:1px solid #a1aba9;padding:0;background:var(--paper);color:var(--ink)}
+    dialog::backdrop{background:rgb(9 20 24 / .8)}
+    .viewer-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:12px;font-size:14px;border-bottom:1px solid var(--line)}
+    .viewer-bar button{font:inherit;padding:4px 10px;background:var(--paper);color:var(--accent);border:1px solid var(--line);cursor:pointer}
+    .viewer-controls{display:flex;flex-shrink:0;gap:6px}
+    .viewer-scroll{overflow:auto;max-width:92vw;max-height:77vh}
+    .viewer-scroll img{display:block;max-width:100%;max-height:75vh;width:auto;height:auto;margin:auto}
+    .viewer-scroll.zoomed img{max-width:none;max-height:none}
+    @media(max-width:820px){
+      .wrap{padding:0 24px}.body-grid{display:block;padding:22px 0 38px}
+      .toc{display:none}.mobile-toc{display:block;border-bottom:1px solid var(--line);margin-bottom:26px;padding:0 0 15px}
+      .mobile-toc ul{margin-top:14px}
+      .interactive-live{width:100%;margin-inline:0}
+    }
+    @media(max-width:580px){
+      body{font-size:17px;line-height:1.85}.wrap{padding:0 17px}.mast{padding:12px 0}
+      .brand{font-size:20px}.brand img{width:31px;height:31px}.hero{padding:25px 0 18px}
+      h1{font-size:clamp(28px,7.6vw,42px)}.kicker{font-size:12px;margin-bottom:9px}.byline{font-size:13px}
+      h2{font-size:24px}h3{font-size:19px}figcaption{font-size:13px}
+      article section{padding-bottom:24px}article section+section{padding-top:25px}
+      blockquote{font-size:17px;padding-left:15px}.end{padding-bottom:24px}
+    }
+    @media(max-width:400px){.mast{gap:8px;flex-wrap:wrap}.mast-actions{margin-left:auto}}
+    @media print{
+      .wrap{max-width:none;padding:0}.toc,.mobile-toc,.skip,.end>a,dialog{display:none}
+      .body-grid{display:block}body{background:white;font-size:11pt}article{max-width:none}article p{max-width:none}
+      figure,blockquote{break-inside:avoid}h2,h3{break-after:avoid}
+    }
+</style>
+  <link rel="stylesheet" href="../../assets/article-reading.css">
+  <style>@media(max-width:680px){.hero .cover-intro>div{display:block}.hero .byline{max-inline-size:none;text-align:left;margin-top:10px}}</style>
+  <link rel="stylesheet" href="../../assets/appearance.css">
+</head>
+<body id="top">
+<a class="skip" href="#seed-bet">Skip to article</a>
+<div class="wrap">
+  <header class="mast">
+    <a href="../../index.html" class="brand" aria-label="One Layer Deeper"><img src="../../assets/mark.webp" width="36" height="36" alt="">One Layer Deeper</a>
+    <div class="mast-actions">
+      <div class="page-tools">
+        <a href="zh.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文"><img src="../../assets/language.svg" alt="切换到中文" width="18" height="18"></a>
+        <button type="button" data-theme-switch data-light="Switch to light theme" data-dark="Switch to dark theme" hidden></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <header class="hero">
+      <div class="cover-intro">
+        <div>
+          <p class="kicker" lang="en">PHYSICAL INTELLIGENCE &nbsp;/&nbsp; π0 TO π1</p>
+          <h1>From $400M to $20.6B: Up 51× in 34 Months, What Did PI Build?</h1>
+          <p class="byline"><time datetime="2026-12-19">December 19, 2026</time> · ~11 min read</p>
+        </div>
+      </div>
+    </header>
+    <div class="body-grid" id="contents">
+      <nav class="toc" aria-label="Contents"><ul><li><a href="#seed-bet">Behind the $400M Seed: Betting Against the Crowd</a></li><li><a href="#five-leaps">34 Months, Five Valuation and Capability Leaps</a></li><li><a href="#architecture">PI’s Core Architecture Across 34 Months</a></li><li><a href="#generalization">Cross-Embodiment & Open-World Generalization</a></li><li><a href="#self-improvement">Failure Recovery & Self-Improvement</a></li><li><a href="#action-native">Action-Native Pre-training & Long-Horizon Memory</a></li><li><a href="#detours">Two Detours Along the Way</a></li><li><a href="#landscape">Where PI Sits Among Four Competing Camps</a></li><li><a href="#outlook-2027">Three Things to Watch in 2027</a></li><li><a href="#references">References</a></li></ul></nav>
+      <details class="mobile-toc"><summary aria-label="Contents" title="Contents"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg></summary><nav aria-label="Contents"><ul><li><a href="#seed-bet">Behind the $400M Seed: Betting Against the Crowd</a></li><li><a href="#five-leaps">34 Months, Five Valuation and Capability Leaps</a></li><li><a href="#architecture">PI’s Core Architecture Across 34 Months</a></li><li><a href="#generalization">Cross-Embodiment & Open-World Generalization</a></li><li><a href="#self-improvement">Failure Recovery & Self-Improvement</a></li><li><a href="#action-native">Action-Native Pre-training & Long-Horizon Memory</a></li><li><a href="#detours">Two Detours Along the Way</a></li><li><a href="#landscape">Where PI Sits Among Four Competing Camps</a></li><li><a href="#outlook-2027">Three Things to Watch in 2027</a></li><li><a href="#references">References</a></li></ul></nav></details>
+      <article aria-label="From $400M to $20.6B: Up 51× in 34 Months, What Did PI Build?">
+<div class="lead-block">
+<p>With zero public products, how did a startup land a <strong>$400 million</strong> valuation on day one—and climb to <strong>$20.6 billion</strong> just <strong>34 months</strong> later?</p>
+<p>Take Physical Intelligence’s six generations of models apart down to the wiring, and the answer sits in two curves that both surged <strong>51×</strong> in lockstep.</p>
+</div>
+
+<section id="seed-bet">
+<h2>Behind the $400M Seed: Betting Against the Crowd</h2>
+<p>When Physical Intelligence launched in San Francisco in February–March 2024 without a single shipped product, Thrive Capital led a <strong>$70 million</strong> seed round valuing the company at roughly <strong>$400 million</strong> post-money<sup class="cite">[<a href="#ref-1">1</a>]</sup>.</p>
+<p>Investors were underwriting two assets that were extraordinarily scarce at the time.</p>
+<p>First, an <strong>all-star founding lineup</strong>: Karol Hausman, Brian Ichter, and Quan Vuong helped pioneer the RT-1, RT-2, and Open X-Embodiment cross-embodiment lineage, while Sergey Levine and Chelsea Finn led Stanford’s ALOHA and DROID bimanual dexterity stacks.</p>
+<p>Second, a <strong>contrarian positioning</strong>: while early-2024 capital piled into vertically integrated humanoid hardware, Physical Intelligence refused to build its own robot body, focusing instead on a single generalist brain capable of driving many different arms—claiming an early option on robotics’ software platform layer.</p>
+</section>
+
+<section id="five-leaps">
+<h2>34 Months, Five Valuation and Capability Leaps</h2>
+<figure><img decoding="async" loading="lazy" width="1120" height="560" src="media/01-valuation-timeline.gif" alt="Timeline of five funding rounds and six model generations from $400M to $20.6B over 34 months."><figcaption>Five funding leaps and six model generations over 34 months, from seed founding to π1 (Chinese labels in the source timeline mirror the dates and figures in the text).</figcaption></figure>
+<p>In year one, Physical Intelligence used the open-source <strong>openpi</strong> baseline to capture the default interface standard across academia and hardware makers<sup class="cite">[<a href="#ref-3">3</a>, <a href="#ref-4">4</a>, <a href="#ref-8">8</a>]</sup>.</p>
+<p>Once real-robot self-improvement from failure clicked in late 2025, the company immediately closed its weights, shifting its moat from public architecture to an unreplicable physical data flywheel<sup class="cite">[<a href="#ref-5">5</a>]</sup>.</p>
+<p>By late 2026, pairing the waitlist-based <strong>Pi API beta</strong> with an action-native rewrite converted over <strong>$3.5 billion</strong> in cumulative funding into a cross-hardware platform premium<sup class="cite">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>, <a href="#ref-7">7</a>]</sup>.</p>
+<p>Rising alongside valuation is <strong>physical autonomous horizon</strong>: line up tasks by normal human completion time from tens of seconds to over twenty minutes, and find the duration at which a robot still has a 50% chance of finishing at least half the steps on its own<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<figure><img decoding="async" loading="lazy" width="1600" height="620" src="media/02-physical-horizon.png" alt="50% task-progress autonomous horizon jumping from 8 seconds (π0.5) to 39 seconds (π0.7) and 6 minutes 53 seconds (π1), alongside hourly task throughput."><figcaption>50% task-progress autonomous horizon and hourly throughput: π0.5 (8 s) → π0.7 (39 s) → π1 (413 s, 30.6 tasks/h) vs. GPT-6.2 Astra (32 s) and Fable 5.2 (20 s).</figcaption></figure>
+<p>Climbing from <strong>8 seconds</strong> (π0.5) and <strong>39 seconds</strong> (π0.7) to <strong>6 minutes 53 seconds (413 seconds)</strong> on π1, autonomous horizon jumped <strong>51.6×</strong>—and π1’s <strong>30.6 tasks/hour</strong> puts it an order of magnitude ahead of frontier generalist backbones like GPT-6.2 Astra and Fable 5.2<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<p>That leap rests on three compounding technical capabilities:</p>
+<p><strong>Cross-embodiment &amp; open-world generalization:</strong> without building a single proprietary body, one shared set of weights enters unseen homes and controls brand-new robots.</p>
+<p><strong>Failure recovery &amp; self-improvement:</strong> breaking the compounding-error ceiling of pure imitation learning by improving from autonomous mistakes and human corrections.</p>
+<p><strong>Action-native representation &amp; long-horizon memory:</strong> weaving perception, memory, reasoning, and continuous control into one native mother tongue.</p>
+</section>
+
+<section id="architecture">
+<h2>PI’s Core Architecture Across 34 Months</h2>
+<p>Backing all three capabilities is a single architectural spine that Physical Intelligence carried from π0 all the way through π1.</p>
+<figure class="interactive-live"><iframe class="interactive-app" title="Interactive 3D overview of PI's 34-month core architecture" data-base-src="media/03-pi-five-pillars-3d.html?lang=en" sandbox="allow-scripts"></iframe><figcaption><span><strong>Interactive 3D diagram:</strong> Drag to orbit the multi-robot stage, step through the data pyramid, unified 18D projection, stop-grad wall, and flow-matching matrix, or switch between 7D, 14D, and 18D robots.</span> <a class="interactive-open" data-base-src="media/03-pi-five-pillars-3d.html?lang=en" href="media/03-pi-five-pillars-3d.html?lang=en" target="_blank" rel="noopener">Fullscreen ↗</a></figcaption></figure>
+<p>It merges real robot teleoperation, egocentric human video, and web multimodal data into one <strong>cross-embodiment pre-training</strong> base, sharing a unified action projection across single-arm, bimanual tabletop, and mobile bimanual platforms—with zero simulated trajectories inside training<sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-3">3</a>, <a href="#ref-4">4</a>]</sup>.</p>
+<p>Inside the model, the shared multimodal trunk exports read-only KV cache to a continuous action expert while <strong>knowledge insulation (stop-grad)</strong> blocks high-frequency motor gradients from corrupting semantic representations. An outer task-planning loop ticks every second or two while a 10-step flow-matching inner loop outputs <strong>50 Hz</strong> continuous chunks asynchronously<sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-5">5</a>]</sup>.</p>
+<p>Following this blueprint layer by layer makes clear how each of the three capabilities came together.</p>
+</section>
+
+<section id="generalization">
+<h2>Cross-Embodiment &amp; Open-World Generalization</h2>
+<figure><img decoding="async" loading="lazy" width="1600" height="620" src="media/03b-cross-embodiment.png" alt="Seven heterogeneous real robot training platforms alongside zero-shot transfer bars on unseen Dexmate Vega-1P (94% vs 42%) and FANUC CRX-30iA (96% vs 20%)."><figcaption>Seven heterogeneous real-robot training platforms (left) and zero-shot transfer to unseen bodies (right): Dexmate Vega-1P 94% vs. 42%, FANUC CRX-30iA 96% vs. 20%, and 8 simulated unseen platforms 70% vs. 5%.</figcaption></figure>
+<p><strong>Entering unseen homes comes from co-training on diverse real data.</strong></p>
+<p>In π0.5’s 100-home ablation, removing multi-environment data, cross-embodiment data, or web multimodal data caused sharp drops in unseen-scene success—from roughly <strong>94%</strong> full performance down to <strong>31%</strong> without multi-environment coverage<sup class="cite">[<a href="#ref-4">4</a>]</sup>.</p>
+<p>From π0 to π1, training never relies on simulator-generated trajectories; high-fidelity simulation is reserved strictly for zero-shot evaluation across eight unseen robot embodiments<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<p><strong>Controlling new bodies comes from the shared cross-embodiment base.</strong></p>
+<p>Whereas π0.7 largely broke down when moved onto unseen hardware, action-native π1 can drop straight onto an unseen bimanual humanoid (Dexmate Vega-1P) or a large industrial arm (FANUC CRX-30iA) with zero new data collection and complete over 90% of task progress out of the box<sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-3">3</a>]</sup>.</p>
+<p>Every new robot arm hitting the market stops being an integration liability for this generalist brain and becomes another body it can immediately inhabit.</p>
+</section>
+
+<section id="self-improvement">
+<h2>Failure Recovery &amp; Self-Improvement</h2>
+<p>Moving from pure imitation to self-correction unfolded in three distinct steps:</p>
+<figure class="interactive-live"><iframe class="interactive-app" title="Interactive 3D topology of three-step self-improvement from failure" data-base-src="media/04-pi-evolution-3jumps-3d.html?lang=en" sandbox="allow-scripts"></iframe><figcaption><span><strong>Interactive 3D walkthrough:</strong> Drag the bimanual folding table to orbit and step across π0/π0.5 imitation, π*0.6 Recap binary offline RL, and π0.7 → π1 inline V/Q with quantile q = p90.</span> <a class="interactive-open" data-base-src="media/04-pi-evolution-3jumps-3d.html?lang=en" href="media/04-pi-evolution-3jumps-3d.html?lang=en" target="_blank" rel="noopener">Fullscreen ↗</a></figcaption></figure>
+<p><strong>First, build near-miss failure coverage on real robots through imitation learning.</strong></p>
+<p>After π0 and π0.5 proved out behavior cloning, their real contribution was generating massive real-world rollouts full of “almost worked” jitters, slips, and recoveries—without those near-misses, a value network cannot learn which actions rescue a trajectory and which drift off course<sup class="cite">[<a href="#ref-3">3</a>, <a href="#ref-4">4</a>]</sup>.</p>
+<p><strong>Second, turn failures and human interventions into offline RL signal using a separate value network.</strong></p>
+<p>π*0.6 (Recap) lets robots act autonomously to expose errors, adds targeted human corrective interventions, and hands both to a standalone <strong>670M</strong> distributional value network (<strong>201</strong> bins) that scores every frame before advantage-conditioned retraining upweights high-value behaviors<sup class="cite">[<a href="#ref-5">5</a>]</sup>.</p>
+<p>That setup also validated knowledge insulation—skipping the standalone critic and folding value losses straight into a smaller early trunk risks collapsing multimodal semantics. And precisely because the moat shifted to closed-loop correction data, Physical Intelligence stopped releasing new weights to openpi starting with this generation<sup class="cite">[<a href="#ref-5">5</a>, <a href="#ref-8">8</a>]</sup>.</p>
+<p><strong>Third, distill siloed specialists back into one generalist and inline value estimation.</strong></p>
+<p>In April 2026, π0.7 introduced multimodal prompt conditioning: attaching visual subgoal images to <strong>25%</strong> of each training batch alongside speed and quality metadata with random component dropout, distilling single-task RL specialists back into one steerable generalist<sup class="cite">[<a href="#ref-6">6</a>]</sup>.</p>
+<p>With π1, the separate value network disappears entirely, replaced by an inline joint <strong>V/Q value expert</strong> attached to the shared trunk—upgrading binary good/bad labels to a <strong>continuous advantage quantile q between 0 and 1</strong>. At inference, locking <strong>q</strong> near the top percentile guides better actions without running a separate critic pass<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+</section>
+
+<section id="action-native">
+<h2>Action-Native Pre-training &amp; Long-Horizon Memory</h2>
+<p>Once data and recovery loops clicked, π1 performed open-heart surgery on its representations: abandoning off-the-shelf pretrained VLM fine-tuning in favor of a <strong>text-only Qwen3 8B initialization</strong> paired with a <strong>ViT-g/16 visual encoder trained jointly from scratch</strong><sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<figure class="interactive-live"><iframe class="interactive-app" title="Interactive 3D prototype of π1 action-native network and whole-body 18D control" data-base-src="media/05-pi1-network-flow-3d.html?lang=en" sandbox="allow-scripts"></iframe><figcaption><span><strong>Interactive 3D prototype:</strong> Bimanual roasting scene coupled 1:1 to 18D whole-body control. Drag to orbit, toggle Inference (zero video cost) vs. Training (video VAE + inline V/Q + ViT supervision heads), or inspect all 4 live camera feeds against official footage.</span> <a class="interactive-open" data-base-src="media/05-pi1-network-flow-3d.html?lang=en" href="media/05-pi1-network-flow-3d.html?lang=en" target="_blank" rel="noopener">Fullscreen ↗</a></figcaption></figure>
+<p>During pre-training, action prediction runs alongside bounding-box/keypoint grounding and dense depth, normal, and segmentation targets—mixing web data, egocentric human video, and real robot trajectories to shape the base representations<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<p>Around that 8B trunk, π1 attaches two “full-on in training, zero-cost at inference” auxiliary designs.</p>
+<p>One is the <strong>FAST discrete action auxiliary loss (DCT + BPE)</strong>: a 1-second bimanual chunk holds <strong>700 continuous samples (14 dimensions × 50 Hz)</strong>. Because real trajectories are smooth, <strong>DCT (Discrete Cosine Transform, akin to JPEG compression)</strong> concentrates energy in a few low-frequency coefficients while discarding tiny jitter.</p>
+<p><strong>BPE (Byte-Pair Encoding)</strong> then packs frequent coefficient patterns into <strong>53 discrete action tokens</strong><sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-9">9</a>]</sup>—helping align action semantics rapidly during training before switching off completely at inference.</p>
+<p>The other is an <strong>asymmetric attention mask</strong> on the future-video branch: future video tokens attend one-way to action features while actions never depend back on video, giving training full physical-contact dynamics while pruning the entire video branch at inference for <strong>zero video-generation overhead</strong><sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<p>For long-horizon execution, π1 maintains a sliding window of the current frame plus the past <strong>5 seconds (1 Hz)</strong> across cameras alongside textual <strong>plan and memory state blocks</strong>. Slow <strong>task-level reasoning (every 1–2 s)</strong> runs asynchronously from fast <strong>motion-level reasoning (~250 ms)</strong>, accelerated by <strong>DFlash parallel draft decoding</strong>—a lightweight head proposes multiple candidate tokens in parallel for single-pass trunk verification<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<figure><img decoding="async" loading="lazy" width="720" height="270" src="media/06-dual-reasoning.gif" alt="Side-by-side official footage showing task-level reasoning (opening the fridge door for the apple) and motion-level reasoning (sliding a flat calculator to the desk edge before grasping)."><figcaption>Official side-by-side footage: task-level reasoning opens the fridge door before stowing the apple (left); motion-level reasoning slides a flat calculator to the table edge to pinch it cleanly (right).</figcaption></figure>
+<p>On the left is <strong>task-level reasoning</strong>: holding an apple in front of a closed fridge, the robot directs its left gripper to open the door before placing the apple inside.</p>
+<p>On the right is <strong>motion-level reasoning</strong>: unable to pinch a flat calculator flush on the desk, the right fingertips slide it toward the edge to expose a lip before lifting.</p>
+</section>
+
+<section id="detours">
+<h2>Two Detours Along the Way</h2>
+<p>Reading across six technical reports, Physical Intelligence also walked down two unmistakable detours during those 34 months.</p>
+<p><strong>Spending 20 months fine-tuning off-the-shelf VLMs.</strong></p>
+<p>From π0 (PaliGemma 3B) in October 2024 through π0.5, π*0.6 (Gemma 3 4B), and π0.7 in April 2026, four straight generations patched action heads onto pretrained web vision-language models.</p>
+<p>That inertia traced straight back to the founders’ early success with RT-2: borrowing web semantics accelerated prototypes, yet matched-scale ablations exposed a stark gap<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<figure><img decoding="async" loading="lazy" width="1600" height="600" src="media/06b-vlm-ablation.png" alt="Matched-scale backbone ablation comparing off-the-shelf Qwen3-VL base fine-tuning against action-native π1 (9.8 vs 3.4 tasks/h, 78.7% vs 58.8% progress) and frozen visual probes."><figcaption>Matched-scale ablation (π1 report Figs. 16–17): replacing action-native initialization with Qwen3-VL base drops long-horizon throughput from 9.8 to 3.4 tasks/h; frozen scratch ViT-g/16 probes also outperform web encoders.</figcaption></figure>
+<p>Swapping π1’s backbone back to matched-scale <strong>Qwen3-VL base</strong> collapses long-horizon throughput from <strong>9.8 tasks/hour</strong> down to <strong>3.4 tasks/hour</strong>. Freezing visual encoders to probe wrist-camera gripper state and scene depth shows the jointly trained ViT-g/16 far ahead of web-pretrained encoders—visual features trained without physical action never learn grasp and contact out of the box<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<p><strong>Trying to put FAST autoregressive decoding on the live inference path.</strong></p>
+<p>On paper, January 2025’s π0-FAST looked irresistible: DCT + BPE compression cut action tokens by <strong>13.2×</strong>, slashing 10,000-hour pre-training compute by up to <strong>5×</strong> while nearly tying continuous flow matching on five zero-shot tasks<sup class="cite">[<a href="#ref-9">9</a>]</sup>.</p>
+<figure class="interactive-live"><iframe class="interactive-app" title="Interactive 3D comparison of FAST frequency compression and RTX 4090 decoding race" data-base-src="media/07-pi-fast-vs-flow-3d.html?lang=en" sandbox="allow-scripts"></iframe><figcaption><span><strong>Interactive 3D lab:</strong> Drag either viewport to orbit, walk through 14×50 waveform compression to 53 tokens, compare 750 ms serial blocking vs. 100 ms parallel flow matching on an RTX 4090, and see the π0.6 → π1 train/infer split.</span> <a class="interactive-open" data-base-src="media/07-pi-fast-vs-flow-3d.html?lang=en" href="media/07-pi-fast-vs-flow-3d.html?lang=en" target="_blank" rel="noopener">Fullscreen ↗</a></figcaption></figure>
+<p>Yet on a single <strong>RTX 4090</strong>, serially decoding one 1-second chunk takes roughly <strong>750 ms</strong> (consuming <strong>75%</strong> of the 1,000 ms real-time window), versus just <strong>~100 ms (10%)</strong> for continuous flow matching—making the full pipeline <strong>4–5× slower</strong><sup class="cite">[<a href="#ref-9">9</a>]</sup>.</p>
+<p>Starting with π0.6, Physical Intelligence pulled FAST out of the inference path and demoted it strictly to a training-time auxiliary loss, handing live execution entirely back to continuous flow matching.</p>
+</section>
+
+<section id="landscape">
+<h2>Where PI Sits Among Four Competing Camps</h2>
+<p>Classified by hardware strategy and primary data source, <strong>Physical Intelligence belongs to the “cross-embodiment real-data action-native” camp</strong>: zero proprietary hardware body, obsessive focus on real robot trajectories and egocentric human video, action baked straight into base representations, and a snowballing failure-correction loop.</p>
+<p>Across the global market, here is where major overseas and Chinese peers pursuing cross-embodiment / generalist VLA brains stand on disclosed valuation:</p>
+<figure><img decoding="async" loading="lazy" width="1600" height="830" src="media/08-peer-valuations.png" alt="Valuation landscape comparing overseas cross-embodiment foundation model companies ($0–$22B scale) and Chinese generalist VLA peers (RMB 0–65B scale, as of Dec 2026)."><figcaption>Overseas (left, $0–$22B scale) vs. Chinese (right, RMB 0–65B scale; RMB 60B ≈ $8.3B) generalist VLA &amp; cross-embodiment peers as of December 2026 public disclosures.</figcaption></figure>
+<p>Most Chinese peers pair in-house generalist models with proprietary robot or data-collection hardware to close the loop: AgiBot surpassed <strong>RMB 60 billion (~$8.3B)</strong> after its December 2026 round, Tars crossed <strong>RMB 24 billion (~$3.4B)</strong> after share reform, and six peers—Galbot, X Square Robot, Spirit AI, Galaxea AI, AI² Robotics, and DexForce—cluster above <strong>RMB 20 billion</strong> (~one-fifth to one-seventh of Physical Intelligence’s valuation). Competition is shifting rapidly from benchmark demos to real-world data density and repeat commercial deployments<sup class="cite">[<a href="#ref-11">11</a>]</sup>.</p>
+<p>Beyond cross-embodiment action-native models, four other distinct approaches compete globally.</p>
+
+<h3 id="frontier-vlm">Frontier Generalist VLM Direct Control (Gemini 4 Carbon / GPT-6.2 Astra / Fable 5.2)</h3>
+<figure><img decoding="async" loading="lazy" width="1120" height="560" src="media/08a-frontier-vlm.jpg" alt="Official real-robot photograph representing frontier generalist VLM direct control."><figcaption>Frontier generalist VLM direct-control demonstration.</figcaption></figure>
+<p>This camp wins on static cognitive depth from hundred-billion-plus parameters—outperforming on general visual understanding, broad commonsense reasoning, and open-vocabulary fine-grained pointing<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<p>Put them inside a physical closed loop, however, and missing action-native pre-training plus high-frequency recovery immediately shows: second-scale pauses per thought leave autonomous control drifting off course within under a minute, stalling on complex cooking or kitting<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
+<p>For fairness, OpenAI released GPT-6.3 Astra on December 11, 2026, introducing a brief version gap against the benchmark snapshot<sup class="cite">[<a href="#ref-10">10</a>]</sup>.</p>
+
+<h3 id="sim-brain">Simulation-Heavy Generalist Brains (Skild AI)</h3>
+<figure><img decoding="async" loading="lazy" width="1120" height="560" src="media/08b-sim-brain.jpg" alt="Official robot photograph representing simulation-heavy generalist brain approaches (Skild AI)."><figcaption>Simulation-heavy generalist brain deployment (Skild AI).</figcaption></figure>
+<p>Skild AI (reportedly valued at roughly <strong>$14 billion</strong>) also skips building hardware to pursue a hardware-agnostic brain, leaning heavily on massive rigid-body physics simulation and in-context video learning—excelling at robust quadruped/biped locomotion and low-cost noisy hardware.</p>
+<p>Rigid walking and pushing accelerate effortlessly in simulators, yet <strong>deformable, contact-rich manipulation</strong>—folding garments, pouring liquids, slicing vegetables, or stripping and soldering wire harnesses—still faces a stubborn sim-to-real fidelity gap.</p>
+
+<h3 id="vertical-humanoid">Vertically Integrated Humanoid Makers (Figure AI / 1X Technologies)</h3>
+<figure><img decoding="async" loading="lazy" width="1120" height="560" src="media/08c-vertical-humanoid.jpg" alt="Official humanoid kitchen photograph representing vertically integrated humanoid builders (Figure AI / 1X)."><figcaption>Vertically integrated humanoid deployment (Figure AI / 1X).</figcaption></figure>
+<p>Figure AI (reported <strong>$39 billion</strong>) and 1X Technologies (reported <strong>~$6 billion</strong>) co-design full humanoids, making actuator-sensor integration intuitive for factory buyers.</p>
+<p>Yet heavy hardware ownership imposes a double drag: huge capital and engineering bandwidth get tied up in manufacturing yield, actuators, and supply chains—while <strong>every deployed hour of data and failure recovery stays locked inside one proprietary body</strong>, limiting cross-embodiment software network effects.</p>
+
+<h3 id="few-shot-video">Few-Shot Video Imitation (Generalist AI)</h3>
+<p><strong>Generalist AI</strong> (reported <strong>~$3 billion</strong>) focuses on lightweight few-shot video imitation for general manipulation. Fast to start, it had not publicly demonstrated a scaled real-robot correction flywheel akin to Recap or crossed the threshold of jointly pre-training an action-native backbone from scratch by late 2026.</p>
+</section>
+
+<section id="outlook-2027">
+<h2>Three Things to Watch in 2027</h2>
+<p>With the main trunk, detours, and competitive map laid out, three testable questions define the next twelve months.</p>
+<p><strong>Will the future-video branch evolve into a runtime process reward?</strong></p>
+<p>Turning training-time video dynamics into execution-time expectation-error detection and automatic process rewards, paired with self-recovery sub-policies, would steadily remove human babysitting<sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-5">5</a>]</sup>.</p>
+<p><strong>Can backbone scaling and few-shot adaptation unlock recurring commercial revenue?</strong></p>
+<p>Shrinking customer station onboarding from “4 days of fine-tuning”<sup class="cite">[<a href="#ref-7">7</a>]</sup> down to “a few hours of demos for 90%+ reliable completion” will decide whether a $20.6 billion valuation turns into self-sustaining recurring revenue.</p>
+<p><strong>Will benchmarks tighten to full-completion rates—and will open source replicate action-native recipes?</strong></p>
+<p>In 2027, open-source labs and rival teams will race to reproduce action-native pre-training, while industry evaluations tighten from “50% task-progress duration” to “90%+ end-to-end completion,” cracking open single-vendor closed benchmarks.</p>
+<p>Across 34 months and a 51× valuation surge, investors were never just buying clips of roasted vegetables or folded laundry. They were buying a generalist physical-evolution flywheel built by sticking to pure cross-embodiment software and pruning old habits early. Once action returns to the center of perception and learning, physical intelligence stands at a genuine new starting line.</p>
+<blockquote>
+<p><strong>“Encoded in the large, highly evolved sensory and motor portions of the human brain is a billion years of experience about the nature of the world and how to survive in it. The deliberate process we call reasoning is, I believe, the thinnest veneer of human thought, effective only because it is supported by this much older and much more powerful, though usually unconscious, sensorimotor knowledge.”</strong></p>
+<cite>—— Hans Moravec, <em>Mind Children</em>, 1988</cite>
+</blockquote>
+</section>
+
+<section id="references">
+<h2>References</h2>
+<ol class="ref-list">
+<li id="ref-1"><a href="https://www.pi.website/" target="_blank" rel="noopener">Physical Intelligence | Official site &amp; 2024–2026 disclosed financing timeline</a> · <a href="https://www.pi.website/blog" target="_blank" rel="noopener">Official blog index</a></li>
+<li id="ref-2"><a href="https://www.pi.website/download/pi1.pdf" target="_blank" rel="noopener">Physical Intelligence | π1: Action-native pre-training for long-horizon reasoning and dexterous control (Dec 16, 2026 PDF)</a> · <a href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener">Release blog</a></li>
+<li id="ref-3"><a href="https://www.pi.website/download/pi0.pdf" target="_blank" rel="noopener">Physical Intelligence | π0: A Vision-Language-Action Flow Model for General Robot Control (Oct 31, 2024 PDF)</a> · <a href="https://www.pi.website/blog/pi0" target="_blank" rel="noopener">Blog</a></li>
+<li id="ref-4"><a href="https://www.pi.website/download/pi05.pdf" target="_blank" rel="noopener">Physical Intelligence | π0.5: a Vision-Language-Action Model with Open-World Generalization (Apr 22, 2025 PDF)</a> · <a href="https://www.pi.website/blog/pi05" target="_blank" rel="noopener">Blog</a></li>
+<li id="ref-5"><a href="https://arxiv.org/pdf/2511.14759v2" target="_blank" rel="noopener">Physical Intelligence | π*0.6: a VLA That Learns From Experience (arXiv:2511.14759v2, Nov 17, 2025)</a> · <a href="https://www.pi.website/blog/pistar06" target="_blank" rel="noopener">Blog</a></li>
+<li id="ref-6"><a href="https://www.pi.website/download/pi07.pdf" target="_blank" rel="noopener">Physical Intelligence | π0.7: a Steerable Model with Emergent Capabilities (Apr 16, 2026 PDF)</a> · <a href="https://www.pi.website/blog/pi07" target="_blank" rel="noopener">Blog</a></li>
+<li id="ref-7"><a href="https://www.pi.website/blog/api-beta" target="_blank" rel="noopener">Physical Intelligence | Pi API beta announcement (Actor / Almond / Ultra cases, Oct 13, 2026)</a></li>
+<li id="ref-8"><a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener">Physical Intelligence | openpi repository (Apache-2.0)</a> · <a href="https://www.pi.website/blog/openpi" target="_blank" rel="noopener">Announcement</a></li>
+<li id="ref-9"><a href="https://arxiv.org/pdf/2501.09747" target="_blank" rel="noopener">Physical Intelligence | FAST: Efficient Action Tokenization for Vision-Language-Action Models (arXiv:2501.09747)</a></li>
+<li id="ref-10"><a href="https://www.humanoidsdaily.com/news/physical-intelligence-pi1-physical-task-horizon" target="_blank" rel="noopener">Humanoids Daily | Physical Intelligence π1 and GPT-6.3 Astra release timing context (Dec 16, 2026)</a></li>
+<li id="ref-11">Cross-embodiment generalist VLA peer websites &amp; public disclosures through Dec 2026: <a href="https://www.agibot.com/" target="_blank" rel="noopener">AgiBot</a> · <a href="https://x2robot.com/" target="_blank" rel="noopener">X Square Robot</a> · <a href="https://www.spirit-ai.com/" target="_blank" rel="noopener">Spirit AI</a> · <a href="https://galaxea-ai.com/" target="_blank" rel="noopener">Galaxea AI</a> · <a href="https://noematrix.ai/" target="_blank" rel="noopener">Noematrix</a> (plus Tars, Galbot, AI² Robotics, DexForce, Stardust Intelligence, PsiBot, Field AI, Genesis AI, Generalist AI, and Dyna Robotics public reporting)</li>
+</ol>
+</section>
+</article>
+    </div>
+  </main>
+  <footer class="end"><a href="../../index.html">One Layer Deeper</a><a href="#top">Back to top ↑</a></footer>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><span id="viewer-title">View illustration</span><div class="viewer-controls"><button type="button" id="size-toggle" aria-pressed="false">Actual size</button><button type="button" id="viewer-close" autofocus>Close</button></div></div>
+  <div class="viewer-scroll"><img alt="" id="viewer-image"></div>
+</dialog>
+<script>
+  const isPaperTheme = () => document.documentElement.dataset.theme !== 'dark';
+  const liveFrames = Array.from(document.querySelectorAll('iframe.interactive-app'));
+  const openLinks = Array.from(document.querySelectorAll('a.interactive-open'));
+
+  function buildEmbedUrl(base, embed) {
+    const u = new URL(base, location.href);
+    if (embed) u.searchParams.set('embed', '1');
+    if (isPaperTheme()) u.searchParams.set('paper', '1');
+    else u.searchParams.delete('paper');
+    return u.href;
+  }
+
+  function syncThemeToEmbeds() {
+    const paper = isPaperTheme();
+    for (const a of openLinks) {
+      if (a.dataset.baseSrc) a.href = buildEmbedUrl(a.dataset.baseSrc, false);
+    }
+    for (const fr of liveFrames) {
+      if (fr.contentWindow && fr.dataset.loaded === '1') {
+        fr.contentWindow.postMessage({ type: 'pi-theme', paper }, '*');
+      }
+    }
+  }
+
+  function mountFrame(fr) {
+    if (fr.dataset.loaded === '1') return;
+    fr.dataset.loaded = '1';
+    if (location.protocol === 'file:') fr.sandbox.add('allow-same-origin');
+    fr.src = buildEmbedUrl(fr.dataset.baseSrc, true);
+  }
+
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || ev.data.type !== 'pi-embed-resize') return;
+    const h = Number(ev.data.height);
+    if (!Number.isFinite(h) || h < 120 || h > 2400) return;
+    for (const fr of liveFrames) {
+      if (ev.source === fr.contentWindow) {
+        fr.style.height = Math.ceil(h) + 'px';
+        break;
+      }
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        mountFrame(entry.target);
+      }
+    }, { rootMargin: '650px 0px' });
+    liveFrames.forEach((fr) => io.observe(fr));
+  } else {
+    liveFrames.forEach(mountFrame);
+  }
+
+  if ('MutationObserver' in window) {
+    new MutationObserver(syncThemeToEmbeds).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+  }
+  syncThemeToEmbeds();
+
+  const dialog = document.getElementById('viewer');
+  const displayed = document.getElementById('viewer-image');
+  const pane = document.querySelector('.viewer-scroll');
+  const sizeToggle = document.getElementById('size-toggle');
+  const zoomLabels = document.documentElement.lang === 'zh-CN'
+    ? { actual: '原大查看', fit: '适合屏幕', aria: '放大图片：' }
+    : { actual: 'Actual size', fit: 'Fit screen', aria: 'Zoom image: ' };
+  function setZoom(on) {
+    pane.classList.toggle('zoomed', on);
+    sizeToggle.setAttribute('aria-pressed', String(on));
+    sizeToggle.textContent = on ? zoomLabels.fit : zoomLabels.actual;
+  }
+  if (typeof dialog.showModal === 'function') {
+    for (const figureImage of document.querySelectorAll('figure img')) {
+      if (figureImage.closest('a')) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'image-btn';
+      btn.setAttribute('aria-label', zoomLabels.aria + figureImage.alt);
+      figureImage.replaceWith(btn);
+      btn.append(figureImage);
+      btn.addEventListener('click', () => {
+        displayed.alt = figureImage.alt;
+        displayed.src = figureImage.src;
+        setZoom(false);
+        pane.scrollTo(0, 0);
+        dialog.showModal();
+      });
+    }
+    sizeToggle.addEventListener('click', () => setZoom(!pane.classList.contains('zoomed')));
+    document.getElementById('viewer-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  }
+  const mobileMenu = document.querySelector('.mobile-toc');
+  mobileMenu.querySelector('nav').addEventListener('click', e => {
+    if (e.target.closest('a')) mobileMenu.open = false;
+  });
+  if ('IntersectionObserver' in window) {
+    const links = new Map(Array.from(document.querySelectorAll('.toc a'), a => [a.hash.slice(1), a]));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links.values()) link.removeAttribute('aria-current');
+        links.get(entry.target.id)?.setAttribute('aria-current', 'location');
+      }
+    }, { rootMargin: '-4% 0px -65% 0px' });
+    document.querySelectorAll('article section').forEach(section => observer.observe(section));
+  }
+</script>
+</body>
+</html>

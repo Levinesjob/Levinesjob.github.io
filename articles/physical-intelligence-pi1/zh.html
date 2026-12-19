@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../../favicon.ico?v=fold" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../../assets/appearance.js"></script>
+  <meta name="author" content="再拆一层">
+  <meta name="description" content="从 4 亿美元起步到 206 亿美元估值，34 个月暴涨 51 倍。拆解 Physical Intelligence 从 π0 到 π1 的六代架构演进、两段弯路与四类具身同行格局，附 4 组可拖拽三维交互原型。">
+  <meta property="og:title" content="从 4 亿美元到 206 亿美元：34 个月暴涨 51 倍，PI 做了什么？">
+  <meta property="og:description" content="从 π0 到 π1 的六代架构演进、经验自进化飞轮、动作原生重构与两段弯路，附 4 组实时三维交互图解。">
+  <meta property="og:image" content="https://levinesjob.github.io/assets/pi1-cover.webp">
+  <meta property="og:image:alt" content="“从 4 亿美元到 206 亿美元，34 个月暴涨 51 倍，PI 做了什么？”封面，右侧为 π ARM-4077 双臂厨房实拍。">
+  <link rel="alternate" hreflang="zh-CN" href="https://levinesjob.github.io/articles/physical-intelligence-pi1/zh.html">
+  <link rel="alternate" hreflang="en" href="https://levinesjob.github.io/articles/physical-intelligence-pi1/">
+  <title>从 4 亿美元到 206 亿美元：34 个月暴涨 51 倍，PI 做了什么？ · 再拆一层</title>
+  <style>
+    :root{--paper:#faf9f6;--ink:#17252b;--sub:#46575c;--muted:#516367;--line:#cbd0cd;--accent:#155b53;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--sans:"Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:1.3rem;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 var(--sans);overflow-wrap:break-word}
+    a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:3px solid #0f796c;outline-offset:4px}
+    .skip{position:absolute;top:-5rem;left:1rem;background:white;padding:.6rem 1rem;z-index:3}
+    .skip:focus{top:.5rem}
+    .wrap{max-width:1160px;margin:auto;padding:0 44px}
+    .mast{display:flex;align-items:center;justify-content:space-between;padding:18px 0 15px;border-bottom:2px solid var(--ink)}
+    .brand{display:inline-flex;align-items:center;gap:10px;font:700 22px/1.2 var(--serif);color:var(--ink);letter-spacing:.06em;text-decoration:none}
+    .brand img{width:36px;height:36px;border-radius:50%}
+    .mast-actions{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font:14px/1.3 var(--sans)}
+    .hero{display:block;padding:34px 0 24px;border-bottom:1px solid var(--line)}
+    .cover-intro{display:block}
+    .kicker{font:600 13px/1.6 var(--mono);letter-spacing:.11em;color:var(--accent);margin:0 0 12px}
+    h1,h2,h3{font-family:var(--serif);text-wrap:pretty}
+    h1{font-size:clamp(35px,3.7vw,52px);line-height:1.25;letter-spacing:-.035em;margin:0}
+    .byline{margin:12px 0 0;color:var(--muted);font-size:14px}
+    time{font-family:var(--mono);font-size:.95em}
+    .body-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:40px 0 60px;align-items:start}
+    .toc{position:sticky;top:26px;padding:4px 3px 18px 0;max-height:calc(100vh - 52px);overflow-y:auto}
+    .toc ul,.mobile-toc ul{list-style:none;padding:0;margin:0}
+    .toc li+li{margin-top:14px}
+    .mobile-toc li+li{margin-top:11px}
+    .toc a,.mobile-toc a{display:block;color:var(--sub);font:14px/1.55 var(--sans);text-decoration:none}
+    .toc a:hover,.mobile-toc a:hover{text-decoration:underline}
+    .toc a[aria-current="location"]{color:var(--accent);font-weight:700}
+    .mobile-toc{display:none}
+    .mobile-toc summary{font:700 15px/1.5 var(--sans);margin:0;cursor:pointer;color:var(--accent);width:fit-content}
+    article{min-width:0;max-width:790px}
+    article section{padding:0 0 34px;scroll-margin-top:18px}
+    article section+section{padding-top:34px;border-top:1px solid var(--line)}
+    .lead-block{padding-bottom:26px}
+    .lead-block p{font-size:1.1em;line-height:1.8}
+    h2{font-size:clamp(25px,2.5vw,35px);line-height:1.45;letter-spacing:-.025em;margin:0 0 20px}
+    h3{font-size:21px;line-height:1.45;margin:30px 0 10px}
+    article p{margin:14px 0;max-width:39em}
+    article ol,article ul{padding-left:1.4em;margin:14px 0 18px}
+    article li+li{margin-top:.55em}
+    strong{font-weight:700;color:#152d30}
+    figure{margin:23px 0}
+    figure img{display:block;width:100%;height:auto;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:4px}
+    .image-btn{display:block;cursor:zoom-in;border:0;background:transparent;padding:0;width:100%;color:inherit}
+    figcaption{margin:8px 0 0;font:14px/1.65 var(--sans);color:var(--muted)}
+    .interactive-live{margin:24px 0}
+    .interactive-live iframe{display:block;width:100%;height:420px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:6px;background:var(--paper)}
+    .interactive-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+    .interactive-live figcaption span{flex:1 1 24em}
+    .interactive-open{white-space:nowrap;font-weight:600}
+    @media(min-width:1160px){
+      .interactive-live{width:min(840px,calc(100vw - 440px));margin-left:0;margin-right:0}
+    }
+    sup.cite{font-size:.78em;line-height:0;margin-left:.15em;font-family:var(--mono)}
+    sup.cite a{text-decoration:none}
+    sup.cite a:hover{text-decoration:underline}
+    .ref-list{padding-left:1.5em;font-size:.9375rem;line-height:1.75}
+    .ref-list li{scroll-margin-top:24px;padding:3px 6px;border-radius:4px}
+    .ref-list li:target{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+    blockquote{margin:28px 0 20px;padding:4px 0 4px 22px;border-left:3px solid var(--accent);font:20px/1.75 var(--serif)}
+    blockquote p{margin:0}
+    blockquote cite{display:block;font:14px/1.6 var(--sans);color:var(--muted);margin-top:10px}
+    .end{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:2px solid var(--ink);padding:20px 0 32px;font-size:14px}
+    dialog{max-width:96vw;max-height:94vh;border:1px solid #a1aba9;padding:0;background:var(--paper);color:var(--ink)}
+    dialog::backdrop{background:rgb(9 20 24 / .8)}
+    .viewer-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:12px;font-size:14px;border-bottom:1px solid var(--line)}
+    .viewer-bar button{font:inherit;padding:4px 10px;background:var(--paper);color:var(--accent);border:1px solid var(--line);cursor:pointer}
+    .viewer-controls{display:flex;flex-shrink:0;gap:6px}
+    .viewer-scroll{overflow:auto;max-width:92vw;max-height:77vh}
+    .viewer-scroll img{display:block;max-width:100%;max-height:75vh;width:auto;height:auto;margin:auto}
+    .viewer-scroll.zoomed img{max-width:none;max-height:none}
+    @media(max-width:820px){
+      .wrap{padding:0 24px}.body-grid{display:block;padding:22px 0 38px}
+      .toc{display:none}.mobile-toc{display:block;border-bottom:1px solid var(--line);margin-bottom:26px;padding:0 0 15px}
+      .mobile-toc ul{margin-top:14px}
+      .interactive-live{width:100%;margin-inline:0}
+    }
+    @media(max-width:580px){
+      body{font-size:17px;line-height:1.85}.wrap{padding:0 17px}.mast{padding:12px 0}
+      .brand{font-size:20px}.brand img{width:31px;height:31px}.hero{padding:25px 0 18px}
+      h1{font-size:clamp(28px,7.6vw,42px)}.kicker{font-size:12px;margin-bottom:9px}.byline{font-size:13px}
+      h2{font-size:24px}h3{font-size:19px}figcaption{font-size:13px}
+      article section{padding-bottom:24px}article section+section{padding-top:25px}
+      blockquote{font-size:17px;padding-left:15px}.end{padding-bottom:24px}
+    }
+    @media(max-width:400px){.mast{gap:8px;flex-wrap:wrap}.mast-actions{margin-left:auto}}
+    @media print{
+      .wrap{max-width:none;padding:0}.toc,.mobile-toc,.skip,.end>a,dialog{display:none}
+      .body-grid{display:block}body{background:white;font-size:11pt}article{max-width:none}article p{max-width:none}
+      figure,blockquote{break-inside:avoid}h2,h3{break-after:avoid}
+    }
+</style>
+  <link rel="stylesheet" href="../../assets/article-reading.css">
+  <style>@media(max-width:680px){.hero .cover-intro>div{display:block}.hero .byline{max-inline-size:none;text-align:left;margin-top:10px}}</style>
+  <link rel="stylesheet" href="../../assets/appearance.css">
+</head>
+<body id="top">
+<a class="skip" href="#seed-bet">跳到正文</a>
+<div class="wrap">
+  <header class="mast">
+    <a href="../../zh.html" class="brand" aria-label="再拆一层"><img src="../../assets/mark.webp" width="36" height="36" alt="">再拆一层</a>
+    <div class="mast-actions">
+      <div class="page-tools">
+        <a href="index.html" hreflang="en" lang="en" title="Switch to English"><img src="../../assets/language.svg" alt="Switch to English" width="18" height="18"></a>
+        <button type="button" data-theme-switch data-light="切换到浅色主题" data-dark="切换到深色主题" hidden></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <header class="hero">
+      <div class="cover-intro">
+        <div>
+          <p class="kicker" lang="en">PHYSICAL INTELLIGENCE &nbsp;/&nbsp; π0 TO π1</p>
+          <h1>从 4 亿美元到 206 亿美元：34 个月暴涨 51 倍，PI 做了什么？</h1>
+          <p class="byline"><time datetime="2026-12-19">2026.12.19</time> · 全文约 4,300 字 · 预计阅读 11 分钟</p>
+        </div>
+      </div>
+    </header>
+    <div class="body-grid" id="contents">
+      <nav class="toc" aria-label="文章目录"><ul><li><a href="#seed-bet">4 亿估值背后：逆商业热潮的站位</a></li><li><a href="#five-leaps">34 个月，估值和技术的 5 轮跃迁</a></li><li><a href="#architecture">PI 的技术主线：贯穿 34 个月的演进架构</a></li><li><a href="#generalization">跨构型和开放世界泛化</a></li><li><a href="#self-improvement">失败纠偏和经验自进化</a></li><li><a href="#action-native">动作原生表征和长程记忆</a></li><li><a href="#detours">期间走过的两段弯路</a></li><li><a href="#landscape">PI 属于哪一派，还有哪些技术流派？</a></li><li><a href="#outlook-2027">2027 年，接下来看哪三件事？</a></li><li><a href="#references">参考文献</a></li></ul></nav>
+      <details class="mobile-toc"><summary aria-label="文章目录" title="文章目录"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg></summary><nav aria-label="文章目录"><ul><li><a href="#seed-bet">4 亿估值背后：逆商业热潮的站位</a></li><li><a href="#five-leaps">34 个月，估值和技术的 5 轮跃迁</a></li><li><a href="#architecture">PI 的技术主线：贯穿 34 个月的演进架构</a></li><li><a href="#generalization">跨构型和开放世界泛化</a></li><li><a href="#self-improvement">失败纠偏和经验自进化</a></li><li><a href="#action-native">动作原生表征和长程记忆</a></li><li><a href="#detours">期间走过的两段弯路</a></li><li><a href="#landscape">PI 属于哪一派，还有哪些技术流派？</a></li><li><a href="#outlook-2027">2027 年，接下来看哪三件事？</a></li><li><a href="#references">参考文献</a></li></ul></nav></details>
+      <article aria-label="从 4 亿美元到 206 亿美元：34 个月暴涨 51 倍，PI 做了什么？">
+<div class="lead-block">
+<p>没有任何公开产品，一家初创公司凭什么在创立当天拿到 <strong>4 亿美元</strong> 估值，又在 <strong>34 个月</strong> 里一路冲上 <strong>206 亿美元</strong>？</p>
+<p>把 Physical Intelligence 过去六代模型拆到底层，答案藏在两条同步暴涨 <strong>51 倍</strong> 的曲线里。</p>
+</div>
+
+<section id="seed-bet">
+<h2>4 亿估值背后：逆商业热潮的站位</h2>
+<p>2024 年 2 月至 3 月，Physical Intelligence 在旧金山创立时没有任何公开产品，就拿到了 Thrive Capital 领投的 <strong>7,000 万美元</strong> 种子轮，投后估值定在 <strong>约 4 亿美元</strong><sup class="cite">[<a href="#ref-1">1</a>]</sup>。</p>
+<p>投资人投的是两项当时极度稀缺的资产。</p>
+<p>一边是 <strong>明星创始成员</strong>：Karol Hausman、Brian Ichter、Quan Vuong 出自 RT-1、RT-2 与 Open X-Embodiment 跨构型路线，Sergey Levine 与 Chelsea Finn 则主导了斯坦福 ALOHA 与 DROID 双臂灵巧操作体系。</p>
+<p>另一边是 <strong>逆着行业热潮的商业站位</strong>——在 2024 年初资本扎堆押注自研人形硬件整机时，Physical Intelligence 选择不造硬件本体，专攻一套能直接跨多种机械臂运行的通用机器人大脑，抢占了机器人软件平台层的早期期权。</p>
+</section>
+
+<section id="five-leaps">
+<h2>34 个月，估值和技术的 5 轮跃迁</h2>
+<figure><img decoding="async" loading="lazy" width="1120" height="560" src="media/01-valuation-timeline.gif" alt="34个月五轮估值跃迁与六代技术演进真机时间线"><figcaption>34 个月五轮估值跃迁与六代技术演进真机时间线</figcaption></figure>
+<p>Physical Intelligence 创立首年，先借 <strong>openpi</strong> 开源基座抢下学术界与本体厂的默认接口标准<sup class="cite">[<a href="#ref-3">3</a>、<a href="#ref-4">4</a>、<a href="#ref-8">8</a>]</sup>。</p>
+<p>2025 年底跑通真机失败纠偏闭环后，这家公司立刻关上权重开源大门，把壁垒切换为不可复制的真机数据飞轮<sup class="cite">[<a href="#ref-5">5</a>]</sup>。</p>
+<p>到了 2026 年底，再凭候补制 <strong>Pi API beta</strong> 与动作原生重构，把累计超过 <strong>35 亿美元</strong> 融资转化为跨硬件平台溢价<sup class="cite">[<a href="#ref-1">1</a>、<a href="#ref-2">2</a>、<a href="#ref-7">7</a>]</sup>。</p>
+<p>与估值同步飙升的，是机器人的 <strong>物理自主时长</strong>：把任务按人类正常完成所需时间从十几秒排到二十多分钟，当任务拉长到某个临界点，机器人仍有五成把握独立推进完过半步骤——这个临界点，就是模型的物理自主时长<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<figure><img decoding="async" loading="lazy" width="1600" height="620" src="media/02-physical-horizon.png" alt="50%任务进度连续自主时长跃迁与每小时成功吞吐对照"><figcaption>50% 任务进度连续自主时长跃迁与每小时成功吞吐对照</figcaption></figure>
+<p>从 π0.5 的 <strong>8 秒</strong>、π0.7 的 <strong>39 秒</strong> 一路拉升至 π1 的 <strong>6 分 53 秒（413 秒）</strong>，物理自主时长同样跃升了 <strong>51.6 倍</strong>；π1 每小时完成 <strong>30.6</strong> 次任务，把千亿级通用基座 GPT-6.2 Astra 与 Fable 5.2 甩开了一个量级<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<p>物理自主时长的这场跃迁，归功于三项底层能力的持续演进：</p>
+<p><strong>跨构型与开放世界泛化：</strong> 不靠自研单一本体，让一套共享权重直接进入陌生家庭、操控新的身体。</p>
+<p><strong>失败纠偏与经验自进化：</strong> 打破纯模仿学习的误差累积上限，从自身失误和人工纠偏中自我纠偏和演进。</p>
+<p><strong>动作原生表征与长程记忆：</strong> 把感知、记忆、推理与连续动作织进同一套底层母语。</p>
+</section>
+
+<section id="architecture">
+<h2>PI 的技术主线：贯穿 34 个月的演进架构</h2>
+<p>支撑这三项能力持续演进的，是 Physical Intelligence 从 π0 到 π1 一脉相承的主线架构。</p>
+<figure class="interactive-live"><iframe class="interactive-app" title="PI 34 个月技术演进主线架构三维交互图" data-base-src="media/03-pi-five-pillars-3d.html" sandbox="allow-scripts"></iframe><figcaption><span><strong>三维交互架构图：</strong>可拖拽旋转左侧多构型舞台，点击步骤切换数据金字塔、统一投影、梯度阻断与流匹配矩阵，或切换 7D / 14D / 18D 构型观察激活通道。</span> <a class="interactive-open" data-base-src="media/03-pi-five-pillars-3d.html" href="media/03-pi-five-pillars-3d.html" target="_blank" rel="noopener">全屏交互 ↗</a></figcaption></figure>
+<p>它把真机遥操作、第一视角人类视频与互联网图文放进同一套 <strong>跨构型统一预训练</strong> 底座，让单臂、桌面双臂与移动双臂共用一套动作投影，训练主干不依赖仿真器合成轨迹<sup class="cite">[<a href="#ref-2">2</a>、<a href="#ref-3">3</a>、<a href="#ref-4">4</a>]</sup>。</p>
+<p>模型内部，共享多模态语义主干只向连续动作专家单向输出 KV 缓存，用 <strong>梯度绝缘（KI）</strong> 挡住高频动作回归梯度反向冲垮语义表征；外环按秒级做高层规划，内环经 10 步去噪做 <strong>50 Hz</strong> 连续动作块流匹配，两条回路各自按自身频率异步运转<sup class="cite">[<a href="#ref-2">2</a>、<a href="#ref-5">5</a>]</sup>。</p>
+<p>顺着这套架构往下拆，前面提到的三项能力是怎么一步步落地的，脉络就很清晰了。</p>
+</section>
+
+<section id="generalization">
+<h2>跨构型和开放世界泛化</h2>
+<figure><img decoding="async" loading="lazy" width="1600" height="620" src="media/03b-cross-embodiment.png" alt="七种异构真机训练平台与未见机械臂零样本迁移对照"><figcaption>七种异构真机训练平台与未见机械臂零样本迁移对照</figcaption></figure>
+<p><strong>进入陌生家庭，靠的是多源真实数据共训。</strong></p>
+<p>π0.5 在百户陌生家庭的消融实验里验证过，只要拿掉多环境数据、跨构型数据或互联网多模态数据中的任意一类，未见场景成功率就会大幅跳水——完整模型约 <strong>94%</strong>，抽掉多环境数据后跌至 <strong>31%</strong><sup class="cite">[<a href="#ref-4">4</a>]</sup>。</p>
+<p>而且从 π0 到 π1 的训练主干都不靠仿真合成轨迹，仿真仅用于统一评测 8 种未见机械臂的零样本迁移<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<p><strong>操控新的身体，靠的是跨构型共享底座。</strong></p>
+<p>上一代 π0.7 一换到没练过的新硬件就基本失灵；到了动作原生的 π1，哪怕直接装进从未见过的双臂人形机器人 Dexmate Vega-1P 或大型工业机械臂 FANUC CRX-30iA，不补采任何新数据，开箱就能推进完九成以上的操作步骤<sup class="cite">[<a href="#ref-2">2</a>、<a href="#ref-3">3</a>]</sup>。</p>
+<p>这意味着市面上每多出一种新机械臂，都不是这套通用大脑的适配负担，反而成了它现成可接管的新身体。</p>
+</section>
+
+<section id="self-improvement">
+<h2>失败纠偏和经验自进化</h2>
+<p>从纯模仿学习走到自我纠偏，Physical Intelligence 的经验自进化分三步走完：</p>
+<figure class="interactive-live"><iframe class="interactive-app" title="经验自进化三步演进三维交互图" data-base-src="media/04-pi-evolution-3jumps-3d.html" sandbox="allow-scripts"></iframe><figcaption><span><strong>三维交互推演图：</strong>可拖拽旋转左侧双臂折衣台，分步切换 π0/π0.5 纯模仿、π*0.6 Recap 二值离线 RL 与 π0.7 → π1 内联 V/Q 连续分位数 q = p90。</span> <a class="interactive-open" data-base-src="media/04-pi-evolution-3jumps-3d.html" href="media/04-pi-evolution-3jumps-3d.html" target="_blank" rel="noopener">全屏交互 ↗</a></figcaption></figure>
+<p><strong>先靠模仿学习在真机上攒出边缘失误分布。</strong></p>
+<p>早期 π0 与 π0.5 跑通纯行为克隆后，真正铺路的是在真机上攒出海量“差一点就成功”却带着抖动与掉落的回放轨迹——只有覆盖了这些边缘失误，后续的价值网络才学得出哪些动作在挽救、哪些在走偏<sup class="cite">[<a href="#ref-3">3</a>、<a href="#ref-4">4</a>]</sup>。</p>
+<p><strong>接着用独立价值网把失败与人工纠偏转成强化学习信号。</strong></p>
+<p>π*0.6（Recap）让机器人先自主执行暴露失误，再叠加针对性人工干预纠偏，把两类轨迹交给一个独立于主干的 <strong>670M</strong> 分布式价值网络（<strong>201</strong> 分箱）逐帧打分，随后用优势条件化的离线策略重训拉高高分动作权重<sup class="cite">[<a href="#ref-5">5</a>]</sup>。</p>
+<p>这套流程同时跑稳了梯度绝缘——若跳过独立价值网、在早期小数据下直接把价值损失并进主干，很容易训崩多模态语义表征；也正因为壁垒转向了闭环纠偏数据，Physical Intelligence 从这一代起停止向 openpi 放出新权重<sup class="cite">[<a href="#ref-5">5</a>、<a href="#ref-8">8</a>]</sup>。</p>
+<p><strong>最后把多路专才蒸馏回单一通才，并把价值评估内联进主干。</strong></p>
+<p>2026 年 4 月的 π0.7 采用多模态提示条件化：给每个训练批次里 <strong>25%</strong> 的样本附带视觉子目标图像，并同步输入速度与质量元数据配合组件随机丢弃，把分散在单任务上的强化学习专才经验重新蒸馏进同一套可操控通才模型<sup class="cite">[<a href="#ref-6">6</a>]</sup>。</p>
+<p>到了 π1，独立价值网络被移除，改为内联进共享主干的联合 <strong>V/Q 价值专家</strong>，同时把二值好坏标签升级为 <strong>0 到 1 之间的连续优势分位数 q</strong>——推理时直接将 <strong>q</strong> 锚定在高分位近最优档，无需额外跑一遍价值网络即可引导出更优动作<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+</section>
+
+<section id="action-native">
+<h2>动作原生表征和长程记忆</h2>
+<p>理顺数据与纠偏闭环后，π1 又对底层表征动了大手术：弃用现成预训练图文大模型微调，改用 <strong>纯文本 Qwen3 8B 初始化</strong> 加上 <strong>从零开始联合训练的 ViT-g/16</strong><sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<figure class="interactive-live"><iframe class="interactive-app" title="π1 动作原生三维网络流交互原型" data-base-src="media/05-pi1-network-flow-3d.html" sandbox="allow-scripts"></iframe><figcaption><span><strong>三维交互原型：</strong>烤菜台面还原与 18 维全身控制耦合。可拖拽环绕机械臂、点击顶部按钮实时对比“推理期（零视频开销）”与“训练期（四路视频 + 内联 V/Q + ViT 监督头）”，或打开四路机位对照官方实拍。</span> <a class="interactive-open" data-base-src="media/05-pi1-network-flow-3d.html" href="media/05-pi1-network-flow-3d.html" target="_blank" rel="noopener">全屏交互 ↗</a></figcaption></figure>
+<p>预训练阶段同步叠加动作预测、目标框与关键点接地以及深度、法线、分割稠密监督，混用互联网数据、第一视角人类视频与真实机器人数据共同塑造底层表征<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<p>围绕这颗 8B 主干，π1 同时挂上了两条“训练期全开、推理期零开销”的辅助设计。</p>
+<p>一边是 <strong>FAST 离散动作辅助目标（DCT 与 BPE）</strong>：机器人 1 秒的双臂轨迹共有 <strong>700 个连续采样点（14 维 × 50 Hz）</strong>，因为真实波形平缓光滑，先用 <strong>DCT（离散余弦变换，类似 JPEG 图像压缩的频域变换）</strong> 把能量集中到少数低频系数并抹掉微小高频抖动。</p>
+<p>随后再用 <strong>BPE（字节对编码，文本大模型合并常见词根的子词算法）</strong> 把高频出现的系数组合打包成 <strong>53 个离散动作词元</strong><sup class="cite">[<a href="#ref-2">2</a>、<a href="#ref-9">9</a>]</sup>——训练期靠它帮主干更快对齐动作语义，推理期直接停用。</p>
+<p>另一边是未来视频预测分支上的 <strong>非对称注意力掩码</strong>：让未来视频隐状态单向关注动作特征、动作却不反向依赖视频，从而在训练期吃满物理接触演化的动力学约束，在推理期整支剪除未来视频分支，实现 <strong>零视频生成开销</strong><sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<p>长程执行端，π1 引入当前帧加过去 <strong>5 秒（1 Hz）</strong> 的多视角滑窗缓存，配合文本 <strong>计划（plan）与记忆（memory）状态块</strong>，把慢速 <strong>任务级推理（每 1–2 秒）</strong> 与快速 <strong>运动级推理（约 250 毫秒）</strong> 拆开异步调度，并由 <strong>DFlash 并行预猜解码</strong> 提速——轻量预测头一次批量猜出多个候选词元，再交给主干单次并行核验，免去逐字串行等待<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<figure><img decoding="async" loading="lazy" width="720" height="270" src="media/06-dual-reasoning.gif" alt="任务级推理拉开冰箱门放苹果与运动级推理滑挪计算器真机原片并排动图"><figcaption>任务级推理拉开冰箱门放苹果与运动级推理滑挪计算器真机原片并排动图</figcaption></figure>
+<p>左侧原片是 <strong>任务级推理</strong>：右爪持苹果来到冰箱前发现门仍紧闭挡住目标层架，随即调度左爪先拉开冰箱门再把苹果放进内部。</p>
+<p>右侧原片是 <strong>运动级推理</strong>：扁平计算器紧贴桌面难以直接夹稳，右爪指尖先把它滑推到桌沿露出悬空端，再张爪捏起。</p>
+</section>
+
+<section id="detours">
+<h2>期间走过的两段弯路</h2>
+<p>回看六代技术报告，这 34 个月里 Physical Intelligence 也绕过两段实打实的弯路。</p>
+<p><strong>在现成图文大模型外挂微调上滞留了 20 个月。</strong></p>
+<p>从 2024 年 10 月的 π0（PaliGemma 3B）、π0.5、π*0.6（Gemma 3 4B）一路走到 2026 年 4 月的 π0.7，整整四代模型都在沿着“拿现成互联网图文底座事后补动作”的路径打补丁。</p>
+<p>这一惯性直接来自创设成员早期在 RT-2 上的成功经验：借现成语义红利确实能快速跑通早期原型，但同量级对照消融暴露出了代差<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<figure><img decoding="async" loading="lazy" width="1600" height="600" src="media/06b-vlm-ablation.png" alt="同量级现成图文底座微调与π1动作原生预训练消融及视觉探针对照"><figcaption>同量级现成图文底座微调与 π1 动作原生预训练消融及视觉探针对照</figcaption></figure>
+<p>只要把 π1 主干换回同量级现成 <strong>Qwen3-VL base</strong>，长程任务吞吐就会从 <strong>9.8 次/小时</strong> 暴跌至 <strong>3.4 次/小时</strong>；把视觉编码器冻结起来测手腕相机夹爪状态与场景深度，从头联合训练的 π1 ViT-g/16 同样大幅领先两款互联网图文编码器——脱离物理动作预训练的视觉特征，出厂就看不懂抓握与接触<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<p><strong>曾试图让 FAST 离散自回归接管主推理链路。</strong></p>
+<p>2025 年 1 月推出的 π0-FAST 账面收益一度极其诱人：靠前文介绍的 DCT 与 BPE 压缩把动作词元压低 <strong>13.2 倍</strong>，将 1 万小时预训练算力压低最高 <strong>5 倍</strong>，同时五项零样本任务均值几乎打平连续流匹配版 π0<sup class="cite">[<a href="#ref-9">9</a>]</sup>。</p>
+<figure class="interactive-live"><iframe class="interactive-app" title="FAST 频域离散压缩原理与单卡 RTX 4090 实时解码竞速三维交互图" data-base-src="media/07-pi-fast-vs-flow-3d.html" sandbox="allow-scripts"></iframe><figcaption><span><strong>三维交互对照图：</strong>左右视区均可拖拽旋转，分步体验 14×50 连续波形压缩为 53 词元、RTX 4090 上 750 ms 串行阻塞 vs 100 ms 并行流匹配竞速，以及 π0.6 → π1 的训练/推理分工。</span> <a class="interactive-open" data-base-src="media/07-pi-fast-vs-flow-3d.html" href="media/07-pi-fast-vs-flow-3d.html" target="_blank" rel="noopener">全屏交互 ↗</a></figcaption></figure>
+<p>但在单张 <strong>RTX 4090</strong> 上串行自回归解码 1 秒动作块耗时 <strong>约 750 毫秒</strong>（吃满 1,000 毫秒窗口 <strong>75%</strong>），而连续流匹配版 π0 仅需 <strong>约 100 毫秒（占 10%）</strong>，整条管线慢了 <strong>4 到 5 倍</strong><sup class="cite">[<a href="#ref-9">9</a>]</sup>。</p>
+<p>因此自 π0.6 起，Physical Intelligence 果断把 FAST 移出推理主路径，退回为仅在训练期使用的辅助监督目标，推理全程交还连续流匹配专家。</p>
+</section>
+
+<section id="landscape">
+<h2>PI 属于哪一派，还有哪些技术流派？</h2>
+<p>按硬件策略与核心数据来源划分，<strong>Physical Intelligence 属于“跨本体真机动作原生派”</strong>：不造单一硬件整机，死磕真实机器人轨迹与第一视角人类视频，把动作直接写进底层多模态表征并靠失败纠偏闭环滚雪球。</p>
+<p>放眼全球，押注“跨本体 / 通用具身大脑与端到端 VLA”主线的海内外代表厂商及其估值格局如下：</p>
+<figure><img decoding="async" loading="lazy" width="1600" height="830" src="media/08-peer-valuations.png" alt="跨本体与通用具身大模型流派国内外代表厂商及估值全景对比"><figcaption>跨本体与通用具身大模型流派国内外代表厂商及估值全景对比（截至 2026 年 12 月公开融资口径）</figcaption></figure>
+<p>整体看，国内同流派厂商普遍采用“自研通用大模型 + 自建整机或数采硬件”并行跑通数据闭环：全栈出货领先的智元机器人在 2026 年 12 月最新一轮融资后估值突破 <strong>600 亿元人民币（约 83 亿美元）</strong>，完成股改的它石智航跨过 <strong>240 亿元</strong>，另有银河通用、自变量、千寻智能、星海图、智平方、原力灵机六家密集站上 <strong>200 亿元</strong> 梯队，头部估值约合 Physical Intelligence 的五分之二至七分之一，竞争焦点正从算法基准转向真实场景数据密度与规模化复购交付<sup class="cite">[<a href="#ref-11">11</a>]</sup>。</p>
+<p>放眼全球技术版图，在跨本体真机动作原生之外，还并存着另外四类流派。</p>
+
+<h3 id="frontier-vlm">超大通用多模态直控派（Gemini 4 Carbon / GPT-6.2 Astra / Fable 5.2）</h3>
+<figure><img decoding="async" loading="lazy" width="1120" height="560" src="media/08a-frontier-vlm.jpg" alt="超大通用多模态直控派官方真机实拍"><figcaption>超大通用多模态直控派官方真机实拍</figcaption></figure>
+<p>这一派赢在千亿级参数带来的静态认知厚度，看图理解、广谱常识与开放词表细粒度指代都明显更强<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<p>可一旦坐进真机闭环，缺少动作原生预训练与高频纠偏的短板立刻暴露：每轮思考停顿在秒级，连续自主操作撑不到一分钟就会跑偏，复杂做菜与打包任务更是难以推进<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
+<p>需要客观说明的是，OpenAI 已于 2026 年 12 月 11 日发布新一代 GPT-6.3 Astra，该评测存在短暂的版本时间差<sup class="cite">[<a href="#ref-10">10</a>]</sup>。</p>
+
+<h3 id="sim-brain">重度物理仿真通用大脑派（Skild AI）</h3>
+<figure><img decoding="async" loading="lazy" width="1120" height="560" src="media/08b-sim-brain.jpg" alt="重度物理仿真通用大脑派官方真机实拍"><figcaption>重度物理仿真通用大脑派官方真机实拍</figcaption></figure>
+<p>Skild AI（公开报道估值约 <strong>140 亿美元</strong>）同样不造硬件本体、押注硬件无关通用大脑，重度依托大规模刚体物理仿真与视频单样本上下文学习，在四足、双足抗扰移动与低成本高噪硬件适配上推进极快。</p>
+<p>刚体行走与推拉容易在仿真器里高倍加速，但衣物褶皱、流体倾倒、蔬菜切割与剥线焊锡这类 <strong>柔性形变与复杂富接触操作</strong>，现有仿真器仍存在难以消弭的真实感断层。</p>
+
+<h3 id="vertical-humanoid">软硬一体垂直人形本体派（Figure AI / 1X Technologies）</h3>
+<figure><img decoding="async" loading="lazy" width="1120" height="560" src="media/08c-vertical-humanoid.jpg" alt="软硬一体垂直人形本体派官方真机实拍"><figcaption>软硬一体垂直人形本体派官方真机实拍</figcaption></figure>
+<p>Figure AI（公开估值 <strong>390 亿美元</strong>）与 1X Technologies（公开估值约 <strong>60 亿美元</strong>）走整机闭环路线，自研执行器与传感器协同在商业厂线叙事上最为直观。</p>
+<p>但重资产整机模式天然带来双重牵制：一边是巨额资金与核心精力被量产供应链、减速器良率与结构件维护重度分流，另一边是 <strong>所有部署采集和失败纠偏数据都被锁闭在自家单一构型里</strong>，难以靠跨本体迁移把软件平台滚成网络效应。</p>
+
+<h3 id="few-shot-video">少样本视频模仿派（Generalist AI）</h3>
+<p>同处通用操作赛道、但在技术侧重上主打少样本视频快速模仿的 <strong>Generalist AI</strong>（公开估值约 <strong>30 亿美元</strong>），起步虽轻快，但截至 2026 年底仍未公开跑通类似 Recap 的规模化真机纠偏飞轮，也尚未跨越从零联合训练动作原生骨干的门槛。</p>
+</section>
+
+<section id="outlook-2027">
+<h2>2027 年，接下来看哪三件事？</h2>
+<p>把主线、弯路和行业格局都摊开之后，接下来一年最值得盯紧下面三个可检验的走向。</p>
+<p><strong>未来视频预测分支，会不会转成执行期的过程奖励器？</strong></p>
+<p>训练期视频动力学分支转为执行期的预期偏差检测与自动化过程奖励器，结合自恢复子策略逐步拆掉人工盯梢的拐杖<sup class="cite">[<a href="#ref-2">2</a>、<a href="#ref-5">5</a>]</sup>。</p>
+<p><strong>骨干扩容和极少样本适配，能不能跑出真正的商业营收？</strong></p>
+<p>2027 年能否把外部客户工位“微调 4 天”的适配周期<sup class="cite">[<a href="#ref-7">7</a>]</sup>，压缩到“数小时少量演示即达成 90% 以上稳定完单”，将直接决定 206 亿美元估值能否跑出可自循环的经常性收入。</p>
+<p><strong>行业评测会不会收紧到完单率，开源界又会不会跟进动作原生配方？</strong></p>
+<p>2027 年开源社区与竞争实验室势必掀起动作原生复现潮，统一评测门槛也会从“50% 任务进度时长”收紧到“90% 以上完整交付率”，打破单家闭源基准的黑盒并进一步提升指标上限。</p>
+<p>34 个月估值暴涨 51 倍，资本买下的从来不是会煎烤蔬菜或叠衣服的某几段演示，而是 Physical Intelligence 沿着跨构型纯软件主线、连续剪掉旧路换来的通用物理进化飞轮；把动作放回感知与学习的核心之后，物理智能才真正站到了通往通用自主的新起点上。</p>
+<blockquote>
+<p><strong>“Encoded in the large, highly evolved sensory and motor portions of the human brain is a billion years of experience about the nature of the world and how to survive in it. The deliberate process we call reasoning is, I believe, the thinnest veneer of human thought, effective only because it is supported by this much older and much more powerful, though usually unconscious, sensorimotor knowledge.”</strong></p>
+<cite>—— Hans Moravec, <em>Mind Children</em>, 1988</cite>
+</blockquote>
+</section>
+
+<section id="references">
+<h2>参考文献</h2>
+<ol class="ref-list">
+<li id="ref-1"><a href="https://www.pi.website/" target="_blank" rel="noopener">Physical Intelligence｜2024–2026 公开融资历程与行业报道汇总（官方站点）</a> · <a href="https://www.pi.website/blog" target="_blank" rel="noopener">官方技术博客目录</a></li>
+<li id="ref-2"><a href="https://www.pi.website/download/pi1.pdf" target="_blank" rel="noopener">Physical Intelligence｜π1: Action-native pre-training for long-horizon reasoning and dexterous control（2026-12-16 技术报告 PDF）</a> · <a href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener">官方发布博客</a></li>
+<li id="ref-3"><a href="https://www.pi.website/download/pi0.pdf" target="_blank" rel="noopener">Physical Intelligence｜π0: A Vision-Language-Action Flow Model for General Robot Control（2024-10-31 PDF）</a> · <a href="https://www.pi.website/blog/pi0" target="_blank" rel="noopener">官方博客</a></li>
+<li id="ref-4"><a href="https://www.pi.website/download/pi05.pdf" target="_blank" rel="noopener">Physical Intelligence｜π0.5: a Vision-Language-Action Model with Open-World Generalization（2025-04-22 PDF）</a> · <a href="https://www.pi.website/blog/pi05" target="_blank" rel="noopener">官方博客</a></li>
+<li id="ref-5"><a href="https://arxiv.org/pdf/2511.14759v2" target="_blank" rel="noopener">Physical Intelligence｜π*0.6: a VLA That Learns From Experience（arXiv:2511.14759v2，2025-11-17）</a> · <a href="https://www.pi.website/blog/pistar06" target="_blank" rel="noopener">官方博客</a></li>
+<li id="ref-6"><a href="https://www.pi.website/download/pi07.pdf" target="_blank" rel="noopener">Physical Intelligence｜π0.7: a Steerable Model with Emergent Capabilities（2026-04-16 PDF）</a> · <a href="https://www.pi.website/blog/pi07" target="_blank" rel="noopener">官方博客</a></li>
+<li id="ref-7"><a href="https://www.pi.website/blog/api-beta" target="_blank" rel="noopener">Physical Intelligence｜Pi API beta 官方公告（Actor / Almond / Ultra 案例，2026-10-13）</a></li>
+<li id="ref-8"><a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener">Physical Intelligence｜openpi 开源仓库（Apache-2.0）</a> · <a href="https://www.pi.website/blog/openpi" target="_blank" rel="noopener">官方开源公告</a></li>
+<li id="ref-9"><a href="https://arxiv.org/pdf/2501.09747" target="_blank" rel="noopener">Physical Intelligence｜FAST: Efficient Action Tokenization for Vision-Language-Action Models（arXiv:2501.09747）</a></li>
+<li id="ref-10"><a href="https://www.humanoidsdaily.com/news/physical-intelligence-pi1-physical-task-horizon" target="_blank" rel="noopener">Humanoids Daily｜Physical Intelligence π1 与 GPT-6.3 Astra 发布时间差及行业背景（2026-12-16）</a></li>
+<li id="ref-11">同流派国内外具身大模型代表厂商官网与截至 2026 年 12 月公开融资汇总：<a href="https://www.agibot.com/" target="_blank" rel="noopener">智元机器人</a> · <a href="https://x2robot.com/" target="_blank" rel="noopener">自变量机器人</a> · <a href="https://www.spirit-ai.com/" target="_blank" rel="noopener">千寻智能</a> · <a href="https://galaxea-ai.com/" target="_blank" rel="noopener">星海图</a> · <a href="https://noematrix.ai/" target="_blank" rel="noopener">穹彻智能</a>（另含它石智航、银河通用、智平方、原力灵机、星尘智能、灵初智能及 Field AI、Genesis AI、Generalist AI、Dyna Robotics 公开报道）</li>
+</ol>
+</section>
+</article>
+    </div>
+  </main>
+  <footer class="end"><a href="../../zh.html">再拆一层</a><a href="#top">回到文章开头 ↑</a></footer>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><span id="viewer-title">查看配图</span><div class="viewer-controls"><button type="button" id="size-toggle" aria-pressed="false">原大查看</button><button type="button" id="viewer-close" autofocus>关闭</button></div></div>
+  <div class="viewer-scroll"><img alt="" id="viewer-image"></div>
+</dialog>
+<script>
+  const isPaperTheme = () => document.documentElement.dataset.theme !== 'dark';
+  const liveFrames = Array.from(document.querySelectorAll('iframe.interactive-app'));
+  const openLinks = Array.from(document.querySelectorAll('a.interactive-open'));
+
+  function buildEmbedUrl(base, embed) {
+    const u = new URL(base, location.href);
+    if (embed) u.searchParams.set('embed', '1');
+    if (isPaperTheme()) u.searchParams.set('paper', '1');
+    else u.searchParams.delete('paper');
+    return u.href;
+  }
+
+  function syncThemeToEmbeds() {
+    const paper = isPaperTheme();
+    for (const a of openLinks) {
+      if (a.dataset.baseSrc) a.href = buildEmbedUrl(a.dataset.baseSrc, false);
+    }
+    for (const fr of liveFrames) {
+      if (fr.contentWindow && fr.dataset.loaded === '1') {
+        fr.contentWindow.postMessage({ type: 'pi-theme', paper }, '*');
+      }
+    }
+  }
+
+  function mountFrame(fr) {
+    if (fr.dataset.loaded === '1') return;
+    fr.dataset.loaded = '1';
+    if (location.protocol === 'file:') fr.sandbox.add('allow-same-origin');
+    fr.src = buildEmbedUrl(fr.dataset.baseSrc, true);
+  }
+
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || ev.data.type !== 'pi-embed-resize') return;
+    const h = Number(ev.data.height);
+    if (!Number.isFinite(h) || h < 120 || h > 2400) return;
+    for (const fr of liveFrames) {
+      if (ev.source === fr.contentWindow) {
+        fr.style.height = Math.ceil(h) + 'px';
+        break;
+      }
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        mountFrame(entry.target);
+      }
+    }, { rootMargin: '650px 0px' });
+    liveFrames.forEach((fr) => io.observe(fr));
+  } else {
+    liveFrames.forEach(mountFrame);
+  }
+
+  if ('MutationObserver' in window) {
+    new MutationObserver(syncThemeToEmbeds).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+  }
+  syncThemeToEmbeds();
+
+  const dialog = document.getElementById('viewer');
+  const displayed = document.getElementById('viewer-image');
+  const pane = document.querySelector('.viewer-scroll');
+  const sizeToggle = document.getElementById('size-toggle');
+  const zoomLabels = document.documentElement.lang === 'zh-CN'
+    ? { actual: '原大查看', fit: '适合屏幕', aria: '放大图片：' }
+    : { actual: 'Actual size', fit: 'Fit screen', aria: 'Zoom image: ' };
+  function setZoom(on) {
+    pane.classList.toggle('zoomed', on);
+    sizeToggle.setAttribute('aria-pressed', String(on));
+    sizeToggle.textContent = on ? zoomLabels.fit : zoomLabels.actual;
+  }
+  if (typeof dialog.showModal === 'function') {
+    for (const figureImage of document.querySelectorAll('figure img')) {
+      if (figureImage.closest('a')) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'image-btn';
+      btn.setAttribute('aria-label', zoomLabels.aria + figureImage.alt);
+      figureImage.replaceWith(btn);
+      btn.append(figureImage);
+      btn.addEventListener('click', () => {
+        displayed.alt = figureImage.alt;
+        displayed.src = figureImage.src;
+        setZoom(false);
+        pane.scrollTo(0, 0);
+        dialog.showModal();
+      });
+    }
+    sizeToggle.addEventListener('click', () => setZoom(!pane.classList.contains('zoomed')));
+    document.getElementById('viewer-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  }
+  const mobileMenu = document.querySelector('.mobile-toc');
+  mobileMenu.querySelector('nav').addEventListener('click', e => {
+    if (e.target.closest('a')) mobileMenu.open = false;
+  });
+  if ('IntersectionObserver' in window) {
+    const links = new Map(Array.from(document.querySelectorAll('.toc a'), a => [a.hash.slice(1), a]));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links.values()) link.removeAttribute('aria-current');
+        links.get(entry.target.id)?.setAttribute('aria-current', 'location');
+      }
+    }, { rootMargin: '-4% 0px -65% 0px' });
+    document.querySelectorAll('article section').forEach(section => observer.observe(section));
+  }
+</script>
+</body>
+</html>
