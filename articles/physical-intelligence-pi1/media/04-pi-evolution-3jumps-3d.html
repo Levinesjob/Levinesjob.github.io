@@ -49,13 +49,24 @@
   
     body.is-embed, html.is-embed { height: auto !important; overflow: hidden !important; }
     body.is-embed main { height: auto !important; display: block !important; }
-    body.is-embed header, body.is-embed footer { padding: 5px 10px; gap: 4px 8px; flex-wrap: wrap; }
-    body.is-embed h1 { white-space: normal; flex-wrap: wrap; font-size: clamp(12px, 1.3vw, 15px); line-height: 1.3; }
-    body.is-embed .tag-pill { font-size: 10px; padding: 1px 6px; }
-    body.is-embed button, body.is-embed select { font-size: 11px; padding: 2px 7px; min-height: 24px; }
+    body.is-embed header, body.is-embed footer { padding: 6px 12px; gap: 5px 10px; flex-wrap: wrap; }
+    body.is-embed h1 { white-space: normal; flex-wrap: wrap; font-size: clamp(13px, 1.25vw, 16px); line-height: 1.3; }
+    body.is-embed .tag-pill { font-size: 11px; padding: 1px 7px; }
+    body.is-embed button, body.is-embed select { font-size: 12px; padding: 3px 9px; min-height: 27px; }
+    .expand-btn { border-color: var(--accent) !important; color: var(--accent) !important; font-weight: 650; }
+    @media (max-width: 640px) {
+      body.is-embed header, body.is-embed footer { padding: 5px 8px; gap: 4px 6px; }
+      body.is-embed h1 { font-size: 12.5px; }
+      body.is-embed .tag-pill { font-size: 10px; padding: 1px 6px; }
+      body.is-embed button, body.is-embed select { font-size: 11px; padding: 2px 7px; min-height: 24px; }
+    }
     body.is-embed #paper-btn, body.is-embed #paper { display: none !important; }
     body.is-embed #stage { width: 100% !important; aspect-ratio: 1440 / 660; height: auto !important; min-height: 0 !important; }
-    body.is-embed #step-text, body.is-embed .status { font-size: 11px; }
+    body.is-embed #step-text, body.is-embed .status { font-size: 12px; }
+    @media (max-width: 640px) { body.is-embed #step-text, body.is-embed .status { font-size: 11px; } }
+    html.is-embed.is-expanded, body.is-embed.is-expanded { height: 100% !important; overflow: hidden !important; }
+    body.is-embed.is-expanded main { height: 100vh !important; height: 100dvh !important; display: grid !important; grid-template-rows: auto minmax(0, 1fr) auto !important; }
+    body.is-embed.is-expanded #stage { aspect-ratio: auto !important; height: 100% !important; }
     
   </style>
 </head>
@@ -71,6 +82,7 @@
         <button data-step="2" type="button">3 π0.7 → π1 q=p90</button>
         <button id="reset-btn" type="button">复位视角</button>
         <button id="paper-btn" type="button" aria-pressed="false">浅底</button>
+        <button id="expand-btn" class="expand-btn" type="button">⛶ 放大全屏</button>
       </div>
     </header>
     <section id="stage" aria-label="经验自进化三步演进立体图解">
@@ -97,6 +109,7 @@
       // Common controls
       "暂停": "Pause", "播放": "Play", "下一步": "Next step", "下一拍": "Next beat", "下一节拍": "Next beat",
       "复位视角": "Reset view", "浅底": "Light", "深底": "Dark", "关闭": "Close",
+      "⛶ 放大全屏": "⛶ Fullscreen", "✕ 退出全屏": "✕ Exit Fullscreen",
       "训练期": "Training", "推理期": "Inference", "KV 缓存": "KV Cache",
       "梯度阻断": "Stop-grad", "知识绝缘": "Insul.", "反向截断": "Grad stop", "前向只读": "Read fwd",
       "③ 主干演进与梯度阻断": "③ Trunk & Stop-grad",
@@ -339,6 +352,11 @@
       "FAST 频域离散压缩与解码架构竞速三维原理图": "FAST compression and decoding race 3D diagram",
       "左右视区均可拖拽旋转观察": "Drag either 3D viewport to orbit",
       "50 Hz 双臂 14 × 50 = 700 · FAST 53 词元 (13.2×) · 1,000 ms": "50 Hz Bimanual 14×50 = 700 · FAST 53 tokens (13.2×) · 1,000 ms",
+      "50 Hz 双臂 14 维 × 50 步 = 700 · FAST 53 词元 (13.2×) · 1,000 ms": "50 Hz Bimanual 14×50 = 700 · FAST 53 tokens (13.2×) · 1,000 ms",
+      "50 Hz · 14 维 × 50 步 = 700": "50 Hz · 14 × 50 = 700",
+      "14 维 × 50 步轨迹": "14 × 50 trajectory",
+      "14 维 × 50 步并行去噪": "14 × 50 parallel",
+      "14 维 × 50 步": "14 × 50",
       "FAST 频域离散压缩": "FAST Compression", "50 Hz 双臂折衣": "50 Hz Folding",
       "连续轨迹 (14 × 50)": "Continuous (14×50)", "DCT + 量化 (γ = 10)": "DCT + Quant (γ=10)", "BPE 序列 (53 词元)": "BPE (53 tokens)",
       "低频非零": "Low-freq ≠0", "高频 = 0": "High-freq = 0", "按列展平 ↓": "Flatten ↓",
@@ -898,7 +916,7 @@
       beadMesh.position.copy(bPos);
       renderer.render(scene, camera);
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 2.5);
       if (hudCanvas.width !== Math.round(stageW * dpr) || hudCanvas.height !== Math.round(stageH * dpr)) {
         hudCanvas.width = Math.round(stageW * dpr); hudCanvas.height = Math.round(stageH * dpr);
       }
@@ -1116,7 +1134,7 @@
       });
 
       // Gutter conduit: Col 1 Edge Failure Buffer -> Col 2 Mixed Pool (centered inside x=698..714!)
-      drawWire([[674, 439], [706, 439], [706, 132], [726, 132]], theme.amber, (on0 || on1) ? (t * 0.55) % 1 : -1, { lw: 1.65 });
+      drawWire([[674, 439], [706, 439], [706, 129], [724, 129]], theme.amber, (on0 || on1) ? (t * 0.55) % 1 : -1, { lw: 1.65 });
 
       // ---------------- RIGHT COL 2: ② π*0.6 Recap 离线 RL (x:714..1058, w=344) ----------------
       drawBox(714, 48, 344, 536, {
@@ -1127,92 +1145,139 @@
       drawBox(980, 57, 68, 21, { fill: theme.panel, stroke: theme.amber, lw: 0.9, radius: 10.5 });
       drawText("闭源拐点", 1014, 67.5, theme.amber, 7.6, 650);
 
-      // 4-Node Clockwise Animated Flywheel (y: 88..332)
-      // Node 1 (Top-Left): Mixed Experience Pool (x:726..874, y:88..176)
-      drawBox(726, 88, 148, 88, { fill: theme.panel, stroke: theme.amber, lw: on1 ? 1.45 : 1.0, radius: 6 });
-      drawBox(732, 94, 18, 16, { fill: theme.amberFill, stroke: theme.amber, lw: 0.9, radius: 8 });
-      drawText("1", 741, 102, theme.amber, 8.0, 700);
-      drawText("混合经验池", 808, 102, theme.ink, 9.2, 700);
-      drawBox(736, 118, 128, 20, { fill: theme.roseFill, stroke: theme.rose, lw: 0.85, radius: 4 });
-      drawText("自主失误回放", 800, 128, theme.rose, 7.9, 650);
-      drawBox(736, 144, 128, 20, { fill: theme.amberFill, stroke: theme.amber, lw: 0.85, radius: 4 });
-      drawText("+ DAgger 人工纠偏", 800, 154, theme.amber, 7.9, 650);
+      // 4-Node Clockwise Animated Flywheel (y: 86..342)
+      // Node 1 (Top-Left): Mixed Experience Pool (x:724..874, y:86..172)
+      drawBox(724, 86, 150, 86, { fill: theme.panel, stroke: theme.amber, lw: on1 ? 1.45 : 1.0, radius: 6 });
+      drawBox(730, 92, 18, 16, { fill: theme.amberFill, stroke: theme.amber, lw: 0.9, radius: 8 });
+      drawText("1", 739, 100, theme.amber, 8.0, 700);
+      drawText("混合经验池", 808, 100, theme.ink, 9.2, 700);
+      drawBox(734, 115, 130, 20, { fill: theme.roseFill, stroke: theme.rose, lw: 0.85, radius: 4 });
+      drawText("自主失误回放", 799, 125, theme.rose, 7.9, 650);
+      drawBox(734, 141, 130, 20, { fill: theme.amberFill, stroke: theme.amber, lw: 0.85, radius: 4 });
+      drawText("+ DAgger 人工纠偏", 799, 151, theme.amber, 7.9, 650);
 
-      // Node 2 (Bottom-Left): External 670M Value Net (x:726..874, y:206..332)
-      drawBox(726, 206, 148, 126, { fill: theme.panel, stroke: theme.blue, lw: on1 ? 1.55 : 1.05, radius: 6 });
-      drawBox(732, 212, 18, 16, { fill: theme.blueFill, stroke: theme.blue, lw: 0.9, radius: 8 });
-      drawText("2", 741, 220, theme.blue, 8.0, 700);
-      drawText("外置 670M 价值网", 808, 220, theme.blue, 8.5, 700);
-      drawBox(738, 234, 124, 16, { fill: theme.slotOff, stroke: theme.blue, lw: 0.75, radius: 8 });
-      drawText("独立权重 · 201 分箱", 800, 242, theme.muted, 7.3, 600);
-      // 12-bar B=201 distributional histogram
-      const hist = [0.14, 0.22, 0.30, 0.44, 0.62, 0.88, 0.96, 0.72, 0.50, 0.34, 0.22, 0.14];
-      hist.forEach((hv, i) => {
-        const bx = 740 + i * 10, bh = Math.max(4, Math.round(hv * 42));
-        const col = i < 4 ? theme.rose : (i < 7 ? theme.blue : theme.teal);
-        drawBox(bx, 300 - bh, 7.5, bh, { fill: col, radius: 1.5, alpha: 0.90 });
+      // Node 2 (Bottom-Left): External 670M Value Net — Self-Explanatory 201 Bins (x:724..882, y:202..342)
+      drawBox(724, 202, 158, 140, { fill: theme.panel, stroke: theme.blue, lw: on1 ? 1.55 : 1.05, radius: 6 });
+      drawBox(730, 207, 18, 16, { fill: theme.blueFill, stroke: theme.blue, lw: 0.9, radius: 8 });
+      drawText("2", 739, 215, theme.blue, 8.0, 700);
+      drawText("外置 670M 价值网", 811, 215, theme.blue, 8.6, 700);
+      drawBox(732, 227, 142, 16, { fill: theme.slotOff, stroke: theme.blue, lw: 0.78, radius: 8 });
+      drawText("201 档概率桶（步长 0.005）", 803, 235, theme.ink, 6.9, 650);
+
+      // 15-bar B=201 bimodal probability distribution synced with u when activeStep === 1
+      const staticBins = [0.12, 0.28, 0.52, 0.44, 0.20, 0.12, 0.16, 0.28, 0.48, 0.74, 0.98, 0.82, 0.46, 0.22, 0.10];
+      const binVals = staticBins.map((sv, i) => {
+        if (!on1) return sv;
+        let ampL, cL = 3.0, ampR, cR;
+        if (u < 0.46) {
+          const s = u / 0.46;
+          ampL = 0.55 + 0.42 * s;
+          ampR = 0.72 - 0.34 * s;
+          cR = 10.2 - 0.6 * s;
+        } else {
+          const s = (u - 0.46) / 0.54;
+          ampL = 0.97 * (1 - 0.84 * s);
+          ampR = 0.38 + 0.62 * s;
+          cR = 9.6 + 2.5 * s;
+        }
+        const gL = ampL * Math.exp(-Math.pow((i - cL) / 2.1, 2));
+        const gR = ampR * Math.exp(-Math.pow((i - cR) / 2.2, 2));
+        return Math.max(0.06, Math.min(1.0, gL + gR + 0.05));
       });
-      drawPoly([[738, 300], [860, 300]], theme.line, 0.9, 0.8);
-      drawText("-1", 738, 307, theme.muted, 6.7, 500, "left");
-      drawText("R_t ∈ (-1, 0]", 800, 307, theme.muted, 6.7, 500);
-      drawText("0", 860, 307, theme.muted, 6.7, 500, "right");
-      drawText("A = r + V(o') - V(o)", 800, 321, theme.ink, 7.5, 700);
+      const yBase = 300;
+      let wSum = 0, xSum = 0;
+      binVals.forEach((hv, i) => {
+        const bx = 736 + i * 9.0, bw = 6.4;
+        const bh = Math.max(3, Math.round(hv * 33));
+        const col = i <= 4 ? theme.rose : (i <= 7 ? theme.blue : theme.teal);
+        drawBox(bx, yBase - bh, bw, bh, { fill: col, radius: 1.4, alpha: 0.92 });
+        wSum += hv;
+        xSum += hv * (bx + bw * 0.5);
+      });
+      const xExp = wSum > 0 ? xSum / wSum : 803;
 
-      // Node 3 (Bottom-Right): Binary Advantage Split (x:898..1046, y:206..332)
-      drawBox(898, 206, 148, 126, { fill: theme.panel, stroke: theme.teal, lw: on1 ? 1.55 : 1.05, radius: 6 });
-      drawBox(904, 212, 18, 16, { fill: theme.tealFill, stroke: theme.teal, lw: 0.9, radius: 8 });
-      drawText("3", 913, 220, theme.teal, 8.0, 700);
-      drawText("二值优势切分", 980, 220, theme.ink, 9.0, 700);
-      drawBox(909, 236, 126, 22, { fill: theme.panelSoft, stroke: theme.line, lw: 0.9, radius: 4 });
-      drawText("A > ε_ℓ (前 30%)", 972, 247, theme.amber, 8.1, 700);
+      // Baseline + dense bucket ticks symbolizing 201 discretized bins
+      drawPoly([[735, yBase], [871, yBase]], theme.line, 0.95, 0.88);
+      for (let i = 0; i <= 14; i++) {
+        const tx = 739.2 + i * 9.0;
+        drawPoly([[tx, yBase], [tx, yBase + 2.5]], theme.line, 0.75, 0.65);
+      }
+
+      // Weighted expectation cursor V = Σp·v
+      drawText("p(b)", 734, 252, theme.muted, 6.6, 600, "left");
+      drawPoly([[xExp, 259], [xExp, yBase]], theme.amber, 1.25, 0.95, [2.5, 2]);
+      ctx.save(); ctx.fillStyle = theme.amber;
+      ctx.beginPath();
+      ctx.moveTo(xExp, 264.5);
+      ctx.lineTo(xExp - 3.2, 259);
+      ctx.lineTo(xExp + 3.2, 259);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+      drawText("V = Σp·v", Math.max(784, Math.min(844, xExp)), 252, theme.amber, 7.0, 700);
+
+      // Physical meaning of normalized (-1, 0] endpoints
+      drawText("-1 远/败", 735, 310, theme.rose, 6.7, 700, "left");
+      drawText("剩余步数", 803, 310, theme.muted, 6.6, 550);
+      drawText("0 完单", 871, 310, theme.teal, 6.7, 700, "right");
+
+      // Bottom advantage formula bar
+      drawBox(732, 319, 142, 17, { fill: theme.panelSoft, stroke: theme.dim, lw: 0.85, radius: 4 });
+      drawText("A = r + V(o') - V(o)", 803, 327.5, theme.ink, 7.4, 700);
+
+      // Node 3 (Bottom-Right): Binary Advantage Split (x:902..1048, y:202..342)
+      drawBox(902, 202, 146, 140, { fill: theme.panel, stroke: theme.teal, lw: on1 ? 1.55 : 1.05, radius: 6 });
+      drawBox(908, 207, 18, 16, { fill: theme.tealFill, stroke: theme.teal, lw: 0.9, radius: 8 });
+      drawText("3", 917, 215, theme.teal, 8.0, 700);
+      drawText("二值优势切分", 984, 215, theme.ink, 9.0, 700);
+      drawBox(912, 233, 126, 22, { fill: theme.panelSoft, stroke: theme.line, lw: 0.9, radius: 4 });
+      drawText("A > ε_ℓ (前 30%)", 975, 244, theme.amber, 8.1, 700);
       // Split branches
-      drawBox(909, 266, 60, 32, { fill: theme.tealFill, stroke: theme.teal, lw: 1.1, radius: 4 });
-      drawText("I = 1", 939, 276, theme.teal, 8.5, 700);
-      drawText("正样本", 939, 290, theme.teal, 6.9, 600);
-      drawBox(975, 266, 60, 32, { fill: theme.roseFill, stroke: theme.rose, lw: 0.95, radius: 4 });
-      drawText("I = 0", 1005, 276, theme.rose, 8.5, 700);
-      drawText("负样本", 1005, 290, theme.rose, 6.9, 600);
-      drawBox(909, 305, 126, 19, { fill: theme.amberFill, stroke: theme.amber, lw: 0.85, radius: 9.5 });
-      drawText("人工纠偏帧 → I = 1", 972, 314.5, theme.amber, 7.6, 700);
+      drawBox(912, 263, 60, 35, { fill: theme.tealFill, stroke: theme.teal, lw: 1.1, radius: 4 });
+      drawText("I = 1", 942, 274.5, theme.teal, 8.5, 700);
+      drawText("正样本", 942, 289.5, theme.teal, 6.9, 600);
+      drawBox(978, 263, 60, 35, { fill: theme.roseFill, stroke: theme.rose, lw: 0.95, radius: 4 });
+      drawText("I = 0", 1008, 274.5, theme.rose, 8.5, 700);
+      drawText("负样本", 1008, 289.5, theme.rose, 6.9, 600);
+      drawBox(912, 307, 126, 21, { fill: theme.amberFill, stroke: theme.amber, lw: 0.85, radius: 10.5 });
+      drawText("人工纠偏帧 → I = 1", 975, 317.5, theme.amber, 7.6, 700);
 
-      // Node 4 (Top-Right): π*0.6 Policy (x:898..1046, y:88..176)
-      drawBox(898, 88, 148, 88, { fill: theme.panel, stroke: theme.teal, lw: on1 ? 1.55 : 1.0, radius: 6 });
-      drawBox(904, 94, 18, 16, { fill: theme.tealFill, stroke: theme.teal, lw: 0.9, radius: 8 });
-      drawText("4", 913, 102, theme.teal, 8.0, 700);
-      drawText("π*0.6 策略模型", 980, 102, theme.ink, 8.9, 700);
+      // Node 4 (Top-Right): π*0.6 Policy (x:902..1048, y:86..172)
+      drawBox(902, 86, 146, 86, { fill: theme.panel, stroke: theme.teal, lw: on1 ? 1.55 : 1.0, radius: 6 });
+      drawBox(908, 92, 18, 16, { fill: theme.tealFill, stroke: theme.teal, lw: 0.9, radius: 8 });
+      drawText("4", 917, 100, theme.teal, 8.0, 700);
+      drawText("π*0.6 策略模型", 984, 100, theme.ink, 8.9, 700);
       // 4B -> stop-grad -> 860M
-      drawBox(907, 118, 56, 28, { fill: theme.panelSoft, stroke: theme.blue, lw: 0.95, radius: 4 });
-      drawText("4B 主干", 935, 132, theme.blue, 7.6, 700);
-      drawPoly([[972, 114], [972, 150]], theme.rose, 1.3, 0.95, [2.5, 2]);
-      drawBox(981, 118, 56, 28, { fill: theme.tealFill, stroke: theme.teal, lw: 0.95, radius: 4 });
-      drawText("860M", 1009, 132, theme.teal, 7.6, 700);
-      drawBox(907, 151, 130, 17, { fill: theme.tealFill, stroke: theme.teal, lw: 0.9, radius: 8.5 });
-      drawText("stop-grad ｜ 推理锁 I = 1", 972, 159.5, theme.teal, 7.2, 700);
+      drawBox(911, 115, 56, 28, { fill: theme.panelSoft, stroke: theme.blue, lw: 0.95, radius: 4 });
+      drawText("4B 主干", 939, 129, theme.blue, 7.6, 700);
+      drawPoly([[975, 112], [975, 147]], theme.rose, 1.3, 0.95, [2.5, 2]);
+      drawBox(983, 115, 56, 28, { fill: theme.tealFill, stroke: theme.teal, lw: 0.95, radius: 4 });
+      drawText("860M", 1011, 129, theme.teal, 7.6, 700);
+      drawBox(911, 148, 128, 17, { fill: theme.tealFill, stroke: theme.teal, lw: 0.9, radius: 8.5 });
+      drawText("stop-grad ｜ 推理锁 I = 1", 975, 156.5, theme.teal, 7.2, 700);
 
       // Flywheel arrows (1->2->3->4->1) with rotating pulse
       const cyc = (t * 0.42) % 1;
-      drawWire([[800, 176], [800, 206]], theme.blue, on1 ? (cyc < 0.25 ? cyc * 4 : -1) : -1, { lw: 1.65 });
-      drawText("打分", 818, 191, theme.blue, 7.4, 650);
-      drawWire([[874, 269], [898, 269]], theme.teal, on1 ? (cyc >= 0.25 && cyc < 0.5 ? (cyc - 0.25) * 4 : -1) : -1, { lw: 1.65 });
-      drawWire([[972, 206], [972, 176]], theme.teal, on1 ? (cyc >= 0.5 && cyc < 0.75 ? (cyc - 0.5) * 4 : -1) : -1, { lw: 1.65 });
-      drawText("I∈{0,1}", 944, 191, theme.teal, 7.2, 650);
-      drawWire([[898, 132], [874, 132]], theme.amber, on1 ? (cyc >= 0.75 ? (cyc - 0.75) * 4 : -1) : -1, { lw: 1.65 });
-      drawText("迭代", 886, 118, theme.amber, 7.2, 650);
+      drawWire([[800, 172], [800, 202]], theme.blue, on1 ? (cyc < 0.25 ? cyc * 4 : -1) : -1, { lw: 1.65 });
+      drawText("打分", 818, 187, theme.blue, 7.4, 650);
+      drawWire([[882, 272], [902, 272]], theme.teal, on1 ? (cyc >= 0.25 && cyc < 0.5 ? (cyc - 0.25) * 4 : -1) : -1, { lw: 1.65 });
+      drawWire([[975, 202], [975, 172]], theme.teal, on1 ? (cyc >= 0.5 && cyc < 0.75 ? (cyc - 0.5) * 4 : -1) : -1, { lw: 1.65 });
+      drawText("I∈{0,1}", 947, 187, theme.teal, 7.2, 650);
+      drawWire([[902, 129], [874, 129]], theme.amber, on1 ? (cyc >= 0.75 ? (cyc - 0.75) * 4 : -1) : -1, { lw: 1.65 });
+      drawText("迭代", 888, 116, theme.amber, 7.2, 650);
 
-      // Lower evidence box (x:726..1046, y:344..570)
-      drawBox(726, 344, 320, 226, { fill: theme.panel, stroke: theme.line, lw: 0.95, radius: 6 });
+      // Lower evidence box (x:724..1048, y:352..570)
+      drawBox(724, 352, 324, 218, { fill: theme.panel, stroke: theme.line, lw: 0.95, radius: 6 });
       const rcSpecs = [
         [thumbImgs.cafe,  732, "咖啡 13h",  theme.teal],
         [thumbImgs.box,   838, "叠盒 59 个", theme.blue],
         [thumbImgs.cloth, 944, "折衣",       theme.amber],
       ];
       rcSpecs.forEach(([im, rx, lbl, col]) => {
-        drawThumb(im, rx, 353, 96, 58, col);
-        drawText(lbl, rx + 48, 423, col, 8.2, 700);
+        drawThumb(im, rx, 359, 96, 56, col);
+        drawText(lbl, rx + 48, 426, col, 8.2, 700);
       });
-      // Throughput bars (y: 440..498)
-      drawBox(734, 439, 304, 58, { fill: theme.panelSoft, stroke: theme.dim, lw: 0.85, radius: 5 });
-      drawText("单任务吞吐倍率（π*0.6 报告）", 744, 452, theme.ink, 8.2, 700, "left");
+      // Throughput bars (y: 441..498)
+      drawBox(734, 441, 304, 57, { fill: theme.panelSoft, stroke: theme.dim, lw: 0.85, radius: 5 });
+      drawText("单任务吞吐倍率（π*0.6 报告）", 744, 453, theme.ink, 8.2, 700, "left");
       drawText("纯模仿", 744, 470, theme.muted, 7.8, 600, "left");
       drawBox(788, 464, 112, 11, { fill: theme.slotOff, radius: 4 });
       drawBox(788, 464, 56, 11, { fill: theme.muted, radius: 4, alpha: 0.80 });
@@ -1377,7 +1442,7 @@
       // ---------------- BOTTOM 3-CARD STRIP (y: 596..648, w=456) ----------------
       const stripMeta = [
         ["① π0 / π0.5 · 纯模仿冷启动", "openpi 开源 · ∅ 无价值模块 · 误差累积", theme.teal],
-        ["② π*0.6 · Recap 二值离线 RL", "外置 670M · 201 分箱 · I ∈ {0, 1} · 吞吐 2×", theme.amber],
+        ["② π*0.6 · Recap 二值离线 RL", "外置 670M · 201 档剩余步数概率桶 · I ∈ {0, 1}", theme.amber],
         ["③ π0.7 蒸馏 → π1 内联 V/Q", "砍掉外置网 · 连续分位数 q = p90 · 推理休眠", theme.gold],
       ];
       stripMeta.forEach(([h, s, c], i) => {
@@ -1468,8 +1533,36 @@
     }
     allReady.then(() => { applyTheme(); renderFrame(timeAcc); window.__READY = true; requestAnimationFrame(loop); });
   
+    const _expandBtn = document.getElementById("expand-btn");
+    const _setExpandedUi = (expanded) => {
+      document.documentElement.classList.toggle("is-expanded", expanded);
+      document.body.classList.toggle("is-expanded", expanded);
+      if (_expandBtn) _expandBtn.textContent = trPi(expanded ? "✕ 退出全屏" : "⛶ 放大全屏");
+    };
+    if (_expandBtn) {
+      _expandBtn.addEventListener("click", () => {
+        if (IS_EMBED && window.parent !== window) {
+          window.parent.postMessage({ type: "pi-toggle-expand" }, "*");
+        } else if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (!IS_EMBED) _expandBtn.textContent = trPi(document.fullscreenElement ? "✕ 退出全屏" : "⛶ 放大全屏");
+      });
+    }
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return;
+      if (document.querySelector("dialog[open]")) return;
+      if (IS_EMBED && window.parent !== window && document.body.classList.contains("is-expanded")) {
+        window.parent.postMessage({ type: "pi-collapse" }, "*");
+      }
+    });
     if (IS_EMBED && window.parent !== window) {
       const _notifySize = () => {
+        if (document.body.classList.contains("is-expanded")) return;
         const h = Math.ceil(document.body.getBoundingClientRect().height);
         if (h > 40) window.parent.postMessage({ type: "pi-embed-resize", height: h }, "*");
       };
@@ -1479,11 +1572,18 @@
       setTimeout(_notifySize, 500);
     }
     window.addEventListener("message", (ev) => {
-      if (!ev.data || ev.data.type !== "pi-theme") return;
-      const wantPaper = Boolean(ev.data.paper);
-      if (wantPaper !== isPaper) {
-        setPaper(wantPaper);
-        renderFrame(timeAcc);
+      if (!ev.data) return;
+      if (ev.data.type === "pi-theme") {
+        const wantPaper = Boolean(ev.data.paper);
+        if (wantPaper !== isPaper) {
+          setPaper(wantPaper);
+          renderFrame(timeAcc);
+        }
+      } else if (ev.data.type === "pi-expanded-state") {
+        const exp = Boolean(ev.data.expanded);
+        _setExpandedUi(exp);
+        requestAnimationFrame(() => { renderFrame(timeAcc); });
+        setTimeout(() => { renderFrame(timeAcc); }, 80);
       }
     });
     })();

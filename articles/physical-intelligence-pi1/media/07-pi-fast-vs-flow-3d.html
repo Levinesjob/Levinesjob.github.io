@@ -45,13 +45,24 @@
   
     body.is-embed, html.is-embed { height: auto !important; overflow: hidden !important; }
     body.is-embed main { height: auto !important; display: block !important; }
-    body.is-embed header, body.is-embed footer { padding: 5px 10px; gap: 4px 8px; flex-wrap: wrap; }
-    body.is-embed h1 { white-space: normal; flex-wrap: wrap; font-size: clamp(12px, 1.3vw, 15px); line-height: 1.3; }
-    body.is-embed .tag-pill { font-size: 10px; padding: 1px 6px; }
-    body.is-embed button, body.is-embed select { font-size: 11px; padding: 2px 7px; min-height: 24px; }
+    body.is-embed header, body.is-embed footer { padding: 6px 12px; gap: 5px 10px; flex-wrap: wrap; }
+    body.is-embed h1 { white-space: normal; flex-wrap: wrap; font-size: clamp(13px, 1.25vw, 16px); line-height: 1.3; }
+    body.is-embed .tag-pill { font-size: 11px; padding: 1px 7px; }
+    body.is-embed button, body.is-embed select { font-size: 12px; padding: 3px 9px; min-height: 27px; }
+    .expand-btn { border-color: var(--accent) !important; color: var(--accent) !important; font-weight: 650; }
+    @media (max-width: 640px) {
+      body.is-embed header, body.is-embed footer { padding: 5px 8px; gap: 4px 6px; }
+      body.is-embed h1 { font-size: 12.5px; }
+      body.is-embed .tag-pill { font-size: 10px; padding: 1px 6px; }
+      body.is-embed button, body.is-embed select { font-size: 11px; padding: 2px 7px; min-height: 24px; }
+    }
     body.is-embed #paper-btn, body.is-embed #paper { display: none !important; }
     body.is-embed #stage { width: 100% !important; aspect-ratio: 1440 / 650; height: auto !important; min-height: 0 !important; }
-    body.is-embed #step-text, body.is-embed .status { font-size: 11px; }
+    body.is-embed #step-text, body.is-embed .status { font-size: 12px; }
+    @media (max-width: 640px) { body.is-embed #step-text, body.is-embed .status { font-size: 11px; } }
+    html.is-embed.is-expanded, body.is-embed.is-expanded { height: 100% !important; overflow: hidden !important; }
+    body.is-embed.is-expanded main { height: 100vh !important; height: 100dvh !important; display: grid !important; grid-template-rows: auto minmax(0, 1fr) auto !important; }
+    body.is-embed.is-expanded #stage { aspect-ratio: auto !important; height: 100% !important; }
     
   </style>
 </head>
@@ -67,6 +78,7 @@
         <button data-step="2" type="button">③ 训练 / 推理分工</button>
         <button id="reset-btn" type="button">复位视角</button>
         <button id="paper-btn" type="button" aria-pressed="false">浅底</button>
+        <button id="expand-btn" class="expand-btn" type="button">⛶ 放大全屏</button>
       </div>
     </header>
     <section id="stage" aria-label="FAST 频域离散压缩与解码架构竞速三维原理图">
@@ -75,7 +87,7 @@
     </section>
     <footer>
       <span id="step-text">① 频域稀疏压缩</span>
-      <span>50 Hz 双臂 14 × 50 = 700 · FAST 53 词元 (13.2×) · 1,000 ms</span>
+      <span>50 Hz 双臂 14 维 × 50 步 = 700 · FAST 53 词元 (13.2×) · 1,000 ms</span>
     </footer>
   </main>
 
@@ -93,6 +105,7 @@
       // Common controls
       "暂停": "Pause", "播放": "Play", "下一步": "Next step", "下一拍": "Next beat", "下一节拍": "Next beat",
       "复位视角": "Reset view", "浅底": "Light", "深底": "Dark", "关闭": "Close",
+      "⛶ 放大全屏": "⛶ Fullscreen", "✕ 退出全屏": "✕ Exit Fullscreen",
       "训练期": "Training", "推理期": "Inference", "KV 缓存": "KV Cache",
       "梯度阻断": "Stop-grad", "知识绝缘": "Insul.", "反向截断": "Grad stop", "前向只读": "Read fwd",
       "③ 主干演进与梯度阻断": "③ Trunk & Stop-grad",
@@ -335,6 +348,11 @@
       "FAST 频域离散压缩与解码架构竞速三维原理图": "FAST compression and decoding race 3D diagram",
       "左右视区均可拖拽旋转观察": "Drag either 3D viewport to orbit",
       "50 Hz 双臂 14 × 50 = 700 · FAST 53 词元 (13.2×) · 1,000 ms": "50 Hz Bimanual 14×50 = 700 · FAST 53 tokens (13.2×) · 1,000 ms",
+      "50 Hz 双臂 14 维 × 50 步 = 700 · FAST 53 词元 (13.2×) · 1,000 ms": "50 Hz Bimanual 14×50 = 700 · FAST 53 tokens (13.2×) · 1,000 ms",
+      "50 Hz · 14 维 × 50 步 = 700": "50 Hz · 14 × 50 = 700",
+      "14 维 × 50 步轨迹": "14 × 50 trajectory",
+      "14 维 × 50 步并行去噪": "14 × 50 parallel",
+      "14 维 × 50 步": "14 × 50",
       "FAST 频域离散压缩": "FAST Compression", "50 Hz 双臂折衣": "50 Hz Folding",
       "连续轨迹 (14 × 50)": "Continuous (14×50)", "DCT + 量化 (γ = 10)": "DCT + Quant (γ=10)", "BPE 序列 (53 词元)": "BPE (53 tokens)",
       "低频非零": "Low-freq ≠0", "高频 = 0": "High-freq = 0", "按列展平 ↓": "Flatten ↓",
@@ -451,7 +469,7 @@
     };
 
     const VW = 1440, VH = 640;
-    const LEFT_RECT = { x: 28, y: 104, width: 640, height: 326 };
+    const LEFT_RECT = { x: 28, y: 98, width: 640, height: 286 };
     const RIGHT_RECT = { x: 704, y: 104, width: 708, height: 244 };
 
     const DARK = {
@@ -528,11 +546,11 @@
     const dlL2 = new THREE.DirectionalLight(0x88b8d8, 0.45); dlL2.position.set(-4.0, 2.5, -3.5); sceneL.add(dlL2);
 
     const camL = new THREE.PerspectiveCamera(30, LEFT_RECT.width / LEFT_RECT.height, 0.1, 40);
-    let azL = 0.22, elL = 0.42, distL = 6.95;
+    let azL = 0.22, elL = 0.42, distL = 6.85;
     function updCamL() {
       const r = distL * Math.cos(elL);
-      camL.position.set(Math.sin(azL) * r, 0.10 + Math.sin(elL) * distL, Math.cos(azL) * r);
-      camL.lookAt(0.0, 0.08, 0.0);
+      camL.position.set(Math.sin(azL) * r, 0.08 + Math.sin(elL) * distL, Math.cos(azL) * r);
+      camL.lookAt(0.0, 0.04, 0.0);
     }
     updCamL();
 
@@ -545,7 +563,7 @@
 
     // 1) Left cluster: 14×50 continuous waves + moving 50 Hz sampling plane
     const waveG = new THREE.Group();
-    waveG.position.set(-2.14, 0.12, 0);
+    waveG.position.set(-1.95, 0.14, 0);
     sceneL.add(waveG);
     const waveCurves = [];
     const waveMatsTeal = [];
@@ -559,7 +577,7 @@
         const u = i / 24;
         const amp = 0.21 + (idx % 3) * 0.03;
         pts.push(new THREE.Vector3(
-          -0.62 + u * 1.24,
+          -0.56 + u * 1.12,
           yBase + Math.sin(u * Math.PI * (1.45 + (idx % 3) * 0.35) + r * 0.58) * amp,
           (idx - 3) * 0.18
         ));
@@ -583,11 +601,11 @@
     // Flow arrow 1 -> 2
     const arrMat12 = new THREE.MeshBasicMaterial({ color: C_AMBER });
     const arr12 = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 10), arrMat12);
-    arr12.rotation.z = -Math.PI / 2; arr12.position.set(-1.19, 0.02, 0); sceneL.add(arr12);
+    arr12.rotation.z = -Math.PI / 2; arr12.position.set(-1.14, 0.02, 0); sceneL.add(arr12);
 
     // 2) Center platform: REAL 14 rows × 16 cols Sparse DCT Matrix (low-freq left, zero right!)
     const dctG = new THREE.Group();
-    dctG.position.set(-0.02, -0.72, 0);
+    dctG.position.set(0.02, -0.72, 0);
     sceneL.add(dctG);
     const dctBaseMat = new THREE.MeshLambertMaterial({ color: 0x16221d });
     const dctBase = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.05, 1.72), dctBaseMat);
@@ -648,10 +666,26 @@
     scanColFill.position.copy(scanColFrame.position);
     dctG.add(scanColFill);
 
+    // 3D cosine-basis preview waves along front skirt of DCT base (matching column heights!)
+    function mkBasisWave3D(x0, x1, yBase, amp, cycles, zPos, colHex) {
+      const pts = [];
+      const n = Math.max(16, Math.round(cycles * 12));
+      for (let i = 0; i <= n; i++) {
+        const u = i / n;
+        pts.push(new THREE.Vector3(x0 + u * (x1 - x0), yBase + Math.cos(u * Math.PI * cycles) * amp, zPos));
+      }
+      const mat = new THREE.MeshBasicMaterial({ color: colHex, transparent: true, opacity: 0.92 });
+      dctG.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, 0.015, 6, false), mat));
+      return mat;
+    }
+    const dctCosLowMat = mkBasisWave3D(-0.92, -0.56, 0.16, 0.11, 1.0, 0.98, C_AMBER);
+    const dctCosMidMat = mkBasisWave3D(-0.50, -0.22, 0.12, 0.055, 3.0, 0.98, C_BLUE);
+    const dctCosHighMat = mkBasisWave3D(-0.14, 0.92, 0.075, 0.014, 14.0, 0.98, C_DIM_D);
+
     // Flow arrow 2 -> 3
     const arrMat23 = new THREE.MeshBasicMaterial({ color: C_AMBER });
     const arr23 = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 10), arrMat23);
-    arr23.rotation.z = -Math.PI / 2; arr23.position.set(1.18, 0.02, 0); sceneL.add(arr23);
+    arr23.rotation.z = -Math.PI / 2; arr23.position.set(1.20, 0.02, 0); sceneL.add(arr23);
 
     // 3) Right chain: EXACTLY 53 ordered 1D BPE token blocks in a crisp serpentine guide rail
     const bpeG = new THREE.Group();
@@ -937,7 +971,7 @@
 
       // Update LEFT 3D animations
       const scanU = comp < 0.99 ? comp : (0.15 + 0.70 * (0.5 + 0.5 * Math.sin(t * 0.9)));
-      scanPlane.position.x = -0.62 + scanU * 1.24;
+      scanPlane.position.x = -0.56 + scanU * 1.12;
       waveCurves.forEach(({ c }, i) => {
         scanDots[i].position.copy(c.getPointAt(scanU));
       });
@@ -1039,7 +1073,7 @@
       renderer.setScissorTest(false);
 
       // 2D Overlay (Minimal labels, zero explanatory sentences)
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 2.5);
       if (hudCanvas.width !== Math.round(stageW * dpr) || hudCanvas.height !== Math.round(stageH * dpr)) {
         hudCanvas.width = Math.round(stageW * dpr); hudCanvas.height = Math.round(stageH * dpr);
       }
@@ -1065,94 +1099,192 @@
 
       // ---------------- LEFT COLUMN (x: 20..676, y: 52..624) ----------------
       drawBox(20, 52, 656, 572, { stroke: activeStep === 0 ? theme.amber : theme.line, lw: activeStep === 0 ? 1.8 : 1.15, radius: 9 });
-      drawBox(32, 62, 632, 34, { fill: theme.panelSoft, stroke: theme.amber, lw: 0.95, radius: 6 });
-      drawText("FAST 频域离散压缩", 44, 79, theme.amber, 12.2, 700, "left");
-      drawThumb(thumbImgs.tshirt, 186, 66, 42, 26, theme.teal);
-      drawThumb(thumbImgs.laundry, 234, 66, 42, 26, theme.blue);
-      drawText("50 Hz 双臂折衣", 284, 79, theme.muted, 9.6, 600, "left");
-      drawPill("50 Hz · 14 × 50 = 700", 576, 79, 22, theme.teal, theme.tealFill, theme.teal, 9.6, 700, 10);
+      drawBox(32, 60, 632, 32, { fill: theme.panelSoft, stroke: theme.amber, lw: 0.95, radius: 6 });
+      drawText("FAST 频域离散压缩", 44, 76, theme.amber, 12.0, 700, "left");
+      drawThumb(thumbImgs.tshirt, 184, 63, 42, 26, theme.teal);
+      drawThumb(thumbImgs.laundry, 232, 63, 42, 26, theme.blue);
+      drawText("50 Hz 双臂折衣", 282, 76, theme.muted, 9.4, 600, "left");
+      drawPill("50 Hz · 14 维 × 50 步 = 700", 558, 76, 21, theme.teal, theme.tealFill, theme.teal, 9.2, 700, 10);
 
       // Left 3D Viewport frame & crisp non-overlapping short labels
       drawBox(LEFT_RECT.x, LEFT_RECT.y, LEFT_RECT.width, LEFT_RECT.height, { stroke: theme.grid, lw: 0.95, radius: 5 });
-      drawPill("连续轨迹 (14 × 50)", 130, 122, 21, theme.teal, theme.panel, theme.teal, 9.6, 700, 10);
-      drawPill("DCT + 量化 (γ = 10)", 344, 122, 21, theme.amber, theme.panel, theme.amber, 9.6, 700, 10);
-      drawPill("BPE 序列 (53 词元)", 560, 122, 21, theme.amber, theme.panel, theme.amber, 9.6, 700, 10);
+      drawPill("14 维 × 50 步轨迹", 142, 114, 20, theme.teal, theme.panel, theme.teal, 9.2, 700, 10);
+      drawPill("DCT 频域 + ×10 取整", 344, 114, 20, theme.amber, theme.panel, theme.amber, 9.2, 700, 10);
+      drawPill("BPE 序列 (53 词元)", 560, 114, 20, theme.amber, theme.panel, theme.amber, 9.2, 700, 10);
 
-      drawText("t: 0 → 1 s", 130, 415, theme.muted, 9.4, 600);
-      drawText("低频非零", 268, 415, theme.amber, 9.4, 700);
-      drawText("·", 310, 415, theme.muted, 10, 700);
-      drawText("高频 = 0", 352, 415, theme.muted, 9.4, 600);
-      drawText("·", 394, 415, theme.muted, 10, 700);
-      drawText("按列展平 ↓", 442, 415, theme.amber, 9.4, 700);
-      drawText(`1 → ${litBpe} / 53`, 560, 415, theme.amber, 9.4, 700);
+      // Limb dimension callouts sitting cleanly in left margin (no curve overlap)
+      drawPill("左 6轴+1爪", 72, 184, 18, theme.teal, theme.panel, theme.teal, 8.2, 700, 7);
+      drawPill("右 6轴+1爪", 72, 278, 18, theme.blue, theme.panel, theme.blue, 8.2, 700, 7);
 
-      // Left Bottom Card: BPE Coefficient Merge + True 700:53 Proportional Scale
-      drawBox(32, 440, 632, 172, { fill: theme.panelSoft, stroke: theme.dim, lw: 1.0, radius: 7 });
+      drawText("t: 0 → 1 s", 142, 371, theme.muted, 9.2, 600);
+      drawText("低频非零", 268, 371, theme.amber, 9.2, 700);
+      drawText("·", 310, 371, theme.muted, 10, 700);
+      drawText("高频 = 0", 352, 371, theme.muted, 9.2, 600);
+      drawText("·", 394, 371, theme.muted, 10, 700);
+      drawText("按列展平 ↓", 442, 371, theme.amber, 9.2, 700);
+      drawText(`1 → ${litBpe} / 53`, 560, 371, theme.amber, 9.2, 700);
 
-      // Row 1: Coefficient cells -> BPE (1024) -> Merged integer tokens
-      const coefs = [["124", theme.amber], ["-86", theme.amber], ["344", theme.blue], ["-45", theme.blue], ["178", theme.amber]];
-      let cx = 48;
-      coefs.forEach(([v, c]) => {
-        drawBox(cx, 456, 36, 26, { fill: theme.panel, stroke: c, lw: 1.0, radius: 4 });
-        drawText(v, cx + 18, 469, c, 9.6, 700);
-        cx += 40;
-      });
-      // Repeated zero string (6 dim compact tiles)
-      for (let z = 0; z < 6; z++) {
-        drawBox(cx, 456, 22, 26, { fill: theme.zeroTile, stroke: theme.dim, lw: 0.75, radius: 3 });
-        drawText("0", cx + 11, 469, theme.muted, 9.2, 600);
-        cx += 24;
+      // Left Bottom 3-Layer Card: DCT Cosine Decomposition -> Flatten/BPE -> True 700:53 Scale
+      drawBox(32, 390, 632, 224, { fill: theme.panelSoft, stroke: theme.dim, lw: 1.0, radius: 7 });
+
+      // Layer 1 (y: 398..466): Single-dim DCT cosine basis decomposition + ×10 rounding
+      const isS0 = activeStep === 0;
+      const hiSrc = isS0 && comp < 0.60;
+      const hiMid = isS0 && comp >= 0.45 && comp < 0.85;
+      const hiFlat = isS0 && comp >= 0.72;
+
+      function drawCosWave(x0, w, cy, amp, cycles, stroke, lw = 1.6, dots = false) {
+        ctx.save(); ctx.beginPath();
+        const n = Math.max(24, Math.round(cycles * 18));
+        for (let i = 0; i <= n; i++) {
+          const u = i / n;
+          const px = x0 + u * w;
+          const py = cy - Math.cos(u * Math.PI * cycles) * amp;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke();
+        if (dots) {
+          ctx.fillStyle = stroke;
+          for (let i = 0; i <= 7; i++) {
+            const u = i / 7;
+            ctx.beginPath(); ctx.arc(x0 + u * w, cy - Math.cos(u * Math.PI * cycles) * amp, 1.9, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.restore();
       }
-      drawArrow(cx + 8, 469, cx + 76, 469, theme.amber, 1.6, [], 1, 6);
-      drawText("BPE (1024)", cx + 40, 456, theme.amber, 8.6, 700);
+
+      // 1a) Single-dim 50-point smooth curve
+      const d1y = 398, d1h = 66;
+      drawBox(42, d1y, 92, d1h, { fill: theme.panel, stroke: hiSrc ? theme.teal : theme.line, lw: hiSrc ? 1.5 : 0.95, radius: 5 });
+      drawText("单维 50 点", 88, d1y + 11, theme.teal, 8.6, 700);
+      drawLine(50, d1y + 37, 126, d1y + 37, theme.grid, 0.8, [2, 2]);
+      ctx.save(); ctx.beginPath();
+      for (let i = 0; i <= 24; i++) {
+        const u = i / 24;
+        const px = 50 + u * 76;
+        const py = d1y + 37 - (Math.cos(u * Math.PI) * 11 + Math.cos(u * Math.PI * 3.0) * 3.5);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = theme.teal; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = theme.teal;
+      for (let i = 0; i <= 7; i++) {
+        const u = i / 7;
+        const px = 50 + u * 76;
+        const py = d1y + 37 - (Math.cos(u * Math.PI) * 11 + Math.cos(u * Math.PI * 3.0) * 3.5);
+        ctx.beginPath(); ctx.arc(px, py, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      drawText("[-1, 1]", 88, d1y + 56, theme.muted, 8.0, 600);
+
+      drawArrow(138, d1y + 33, 168, d1y + 33, theme.amber, 1.5, [], 1, 5.5);
+      drawText("DCT", 153, d1y + 22, theme.amber, 8.2, 700);
+
+      // 1b) Low-freq cosine basis
+      drawBox(172, d1y, 102, d1h, { fill: hiSrc ? theme.amberFill : theme.panel, stroke: theme.amber, lw: hiSrc ? 1.5 : 1.05, radius: 5 });
+      drawText("低频波", 223, d1y + 11, theme.amber, 8.6, 700);
+      drawLine(184, d1y + 34, 262, d1y + 34, theme.grid, 0.8, [2, 2]);
+      drawCosWave(184, 78, d1y + 34, 11.5, 1.0, theme.amber, 1.75);
+      drawText("12.4 ×10 ≈ 124", 223, d1y + 56, theme.amber, 8.4, 700);
+
+      drawText("+", 282, d1y + 33, theme.muted, 11.5, 700);
+
+      // 1c) Mid-freq cosine basis
+      drawBox(290, d1y, 102, d1h, { fill: hiMid ? theme.blueFill : theme.panel, stroke: theme.blue, lw: hiMid ? 1.5 : 1.0, radius: 5 });
+      drawText("中频波", 341, d1y + 11, theme.blue, 8.6, 700);
+      drawLine(302, d1y + 34, 380, d1y + 34, theme.grid, 0.8, [2, 2]);
+      drawCosWave(302, 78, d1y + 34, 9.0, 4.0, theme.blue, 1.55);
+      drawText("1.2 ×10 ≈ 12", 341, d1y + 56, theme.blue, 8.4, 700);
+
+      drawText("+", 400, d1y + 33, theme.muted, 11.5, 700);
+
+      // 1d) High-freq micro jitter -> rounded to zero inside ±0.05 deadzone band
+      drawBox(408, d1y, 112, d1h, { fill: theme.panel, stroke: hiMid ? theme.rose : theme.dim, lw: hiMid ? 1.4 : 0.95, dash: [3, 2], radius: 5 });
+      drawText("高频微抖", 464, d1y + 11, theme.muted, 8.6, 700);
+      drawBox(420, d1y + 27, 88, 14, { fill: theme.zeroTile, radius: 2 });
+      drawCosWave(420, 88, d1y + 34, 3.0, 14.0, theme.muted, 1.1);
+      drawText("0.02 ×10 ≈ 0", 464, d1y + 56, theme.muted, 8.4, 700);
+
+      drawArrow(524, d1y + 33, 550, d1y + 33, theme.amber, 1.5, [], 1, 5.5);
+
+      // 1e) Mini 14×50 column-first matrix tile (5 rows × 7 cols)
+      drawBox(554, d1y, 98, d1h, { fill: hiFlat ? theme.amberFill : theme.panel, stroke: hiFlat ? theme.amber : theme.line, lw: hiFlat ? 1.5 : 0.95, radius: 5 });
+      drawText("按列展平 ↓", 603, d1y + 11, theme.amber, 8.5, 700);
+      const mx0 = 569, my0 = d1y + 21;
+      for (let rrIdx = 0; rrIdx < 5; rrIdx++) {
+        for (let ccIdx = 0; ccIdx < 7; ccIdx++) {
+          const fillC = ccIdx <= 1 ? theme.amber : (ccIdx === 2 ? theme.blue : theme.zeroTile);
+          drawBox(mx0 + ccIdx * 10, my0 + rrIdx * 7.5, 8, 5.8, { fill: fillC, radius: 1, alpha: ccIdx <= 2 ? 0.92 : 0.85 });
+        }
+      }
+      // Highlight column-0 scan box
+      drawBox(mx0 - 1.5, my0 - 1.5, 11, 39, { stroke: theme.amber, lw: 1.25, radius: 2 });
+      drawArrow(mx0 + 4, d1y + 60, mx0 + 4, d1y + 71, theme.amber, 1.3, [], 0.95, 4.5);
+
+      // Layer 2 (y: 478..516): Flattened integers -> BPE (1024) -> Merged tokens
+      drawText("展平", 58, 496, theme.muted, 9.0, 700, "center");
+      const coefs = [["124", theme.amber], ["-86", theme.amber], ["344", theme.blue], ["-45", theme.blue], ["12", theme.blue]];
+      let cx = 76;
+      coefs.forEach(([v, c]) => {
+        drawBox(cx, 483, 34, 25, { fill: theme.panel, stroke: c, lw: 1.0, radius: 4 });
+        drawText(v, cx + 17, 495.5, c, 9.1, 700);
+        cx += 37;
+      });
+      for (let z = 0; z < 6; z++) {
+        drawBox(cx, 483, 20, 25, { fill: theme.zeroTile, stroke: theme.dim, lw: 0.75, radius: 3 });
+        drawText("0", cx + 10, 495.5, theme.muted, 8.8, 600);
+        cx += 22;
+      }
+      drawText("…", cx + 5, 496, theme.muted, 10, 700);
+      drawArrow(cx + 16, 495.5, cx + 78, 495.5, theme.amber, 1.55, [], 1, 5.8);
+      drawText("BPE (1024)", cx + 45, 483, theme.amber, 8.4, 700);
       let tx = cx + 84;
       ["978", "233", "19", "1022"].forEach((tk) => {
-        drawBox(tx, 456, 38, 26, { fill: theme.amberFill, stroke: theme.amber, lw: 1.15, radius: 4 });
-        drawText(tk, tx + 19, 469, theme.amber, 9.6, 700);
+        drawBox(tx, 483, 38, 25, { fill: theme.amberFill, stroke: theme.amber, lw: 1.15, radius: 4 });
+        drawText(tk, tx + 19, 495.5, theme.amber, 9.1, 700);
         tx += 42;
       });
 
-      drawLine(46, 498, 650, 498, theme.grid, 1.0);
+      drawLine(44, 521, 650, 521, theme.grid, 1.0);
 
-      // Row 2: True 700 : 53 proportional geometry (maxW = 452 -> fastW = 34)
-      const bx0 = 132, bwMax = 452;
+      // Layer 3 (y: 530..606): True 700 : 53 proportional geometry (maxW = 454 -> fastW = 34)
+      const bx0 = 130, bwMax = 454;
       const bwFast = Math.round(bwMax * 53 / 700); // 34 px
 
       // Naive 700 tokens bar
-      drawText("朴素分箱", 120, 528, theme.muted, 10.6, 650, "right");
-      drawBox(bx0, 515, bwMax, 26, { fill: theme.zeroTile, stroke: theme.line, lw: 1.0, radius: 3.5 });
+      drawText("朴素分箱", 118, 545, theme.muted, 10.2, 650, "right");
+      drawBox(bx0, 533, bwMax, 24, { fill: theme.zeroTile, stroke: theme.line, lw: 1.0, radius: 3.5 });
       ctx.save();
       ctx.strokeStyle = theme.paper ? "rgba(60,80,68,0.28)" : "rgba(180,205,190,0.22)";
       ctx.lineWidth = 0.8;
       for (let k = 1; k < 76; k++) {
         const px = bx0 + (k / 76) * bwMax;
-        ctx.beginPath(); ctx.moveTo(px, 517); ctx.lineTo(px, 539); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(px, 535); ctx.lineTo(px, 555); ctx.stroke();
       }
       ctx.restore();
-      drawText("700 词元", bx0 + bwMax + 10, 528, theme.ink, 10.4, 700, "left");
+      drawText("700 词元", bx0 + bwMax + 10, 545, theme.ink, 10.0, 700, "left");
 
       // FAST 53 tokens bar (exact proportional width = 34 px)
-      drawText("FAST", 120, 562, theme.amber, 10.8, 700, "right");
-      drawBox(bx0, 549, bwMax, 26, { fill: theme.bg, stroke: theme.grid, lw: 0.8, dash: [3, 3], radius: 3.5 });
-      drawBox(bx0, 549, bwFast, 26, { fill: theme.amber, stroke: theme.amber, lw: 0.9, radius: 3 });
+      drawText("FAST", 118, 575, theme.amber, 10.4, 700, "right");
+      drawBox(bx0, 563, bwMax, 24, { fill: theme.bg, stroke: theme.grid, lw: 0.8, dash: [3, 3], radius: 3.5 });
+      drawBox(bx0, 563, bwFast, 24, { fill: theme.amber, stroke: theme.amber, lw: 0.9, radius: 3 });
       ctx.save();
       ctx.strokeStyle = theme.paper ? "rgba(255,255,255,0.45)" : "rgba(20,16,10,0.35)";
       ctx.lineWidth = 0.7;
       for (let k = 1; k < 6; k++) {
         const px = bx0 + (k / 6) * bwFast;
-        ctx.beginPath(); ctx.moveTo(px, 551); ctx.lineTo(px, 573); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(px, 565); ctx.lineTo(px, 585); ctx.stroke();
       }
       ctx.restore();
-      drawText("53 词元", bx0 + bwFast + 10, 562, theme.amber, 10.6, 700, "left");
+      drawText("53 词元", bx0 + bwFast + 10, 575, theme.amber, 10.2, 700, "left");
 
-      // Dimension span arrow across remaining 418 px
+      // Dimension span arrow across remaining 420 px
       const dimX1 = bx0 + bwFast + 4, dimX2 = bx0 + bwMax;
-      drawLine(dimX1, 591, dimX2, 591, theme.amber, 1.35);
-      drawArrow(dimX1 + 20, 591, dimX1, 591, theme.amber, 1.35, [], 1, 5.5);
-      drawArrow(dimX2 - 20, 591, dimX2, 591, theme.amber, 1.35, [], 1, 5.5);
-      drawLine(dimX1, 581, dimX1, 600, theme.amber, 1.0, [], 0.75);
-      drawLine(dimX2, 581, dimX2, 600, theme.amber, 1.0, [], 0.75);
-      drawPill("13.2× 压缩  ·  训练算力 ÷5", (dimX1 + dimX2) * 0.5, 591, 20, theme.amber, theme.panelSoft, theme.amber, 9.6, 700, 12);
+      drawLine(dimX1, 600, dimX2, 600, theme.amber, 1.3);
+      drawArrow(dimX1 + 20, 600, dimX1, 600, theme.amber, 1.3, [], 1, 5.2);
+      drawArrow(dimX2 - 20, 600, dimX2, 600, theme.amber, 1.3, [], 1, 5.2);
+      drawLine(dimX1, 591, dimX1, 608, theme.amber, 1.0, [], 0.75);
+      drawLine(dimX2, 591, dimX2, 608, theme.amber, 1.0, [], 0.75);
+      drawPill("13.2× 压缩  ·  训练算力 ÷5", (dimX1 + dimX2) * 0.5, 600, 18, theme.amber, theme.panelSoft, theme.amber, 9.2, 700, 11);
 
       // ---------------- RIGHT COLUMN (x: 696..1420, y: 52..624) ----------------
       drawBox(696, 52, 724, 572, { stroke: activeStep === 1 ? theme.rose : (activeStep === 2 ? theme.teal : theme.line), lw: activeStep >= 1 ? 1.8 : 1.15, radius: 9 });
@@ -1167,7 +1299,7 @@
       drawPill("π0-FAST", 756, 119, 20, theme.amber, theme.panel, theme.amber, 9.4, 700, 10);
       drawPill("×53 串行", 870, 119, 20, theme.amber, theme.amberFill, theme.amber, 9.0, 700, 9);
       drawPill(`${fastCount} / 53 词元`, 1070, 119, 20, fastDone ? theme.amber : theme.ink, theme.panel, theme.amber, 9.0, 700, 10);
-      drawText("iBPE + iDCT", 1252, 119, fastDone ? theme.amber : theme.muted, 9.0, 700);
+      drawText("解包 + iDCT → 14×50", 1264, 119, fastDone ? theme.amber : theme.muted, 9.0, 700);
       drawText("2.6B 语言主干", 772, 211, theme.amber, 9.2, 700);
       drawPill(fastDone ? "750 ms ✓" : (raceMs > 0 ? "阻塞等待" : "就绪"), 1356, 211, 19, fastDone ? theme.amber : theme.rose, theme.panel, fastDone ? theme.amber : theme.rose, 8.8, 700, 8);
 
@@ -1178,7 +1310,7 @@
       drawPill("×10 并行", 1126, 243, 20, theme.teal, theme.panel, theme.teal, 9.0, 700, 9);
       drawPill(flowDone ? "100 ms ✓" : (raceMs > 0 ? "去噪中" : "就绪"), 1356, 243, 19, flowDone ? theme.teal : theme.muted, flowDone ? theme.tealFill : theme.panel, flowDone ? theme.teal : theme.dim, 8.8, 700, 9);
       drawText("2.6B 主干 (×1)", 772, 333, theme.teal, 9.2, 700);
-      drawText("14 × 50 并行去噪", 1214, 333, theme.teal, 9.0, 650);
+      drawText("14 维 × 50 步并行去噪", 1214, 333, theme.teal, 9.0, 650);
 
       // Quantitative Millisecond Timing Axis (x: 704..1412, y: 356..466)
       const ax0 = 848, axW = 536, ayTop = 356, ayH = 110;
@@ -1252,39 +1384,39 @@
       drawArrow(832, 536, fx, 515, isTrain ? theme.amber : theme.dim, 1.4, isTrain ? [] : [3, 3], isTrain ? 0.95 : 0.45, 5.5);
       // Reverse gradient arrow FAST -> trunk (NO stop-grad!)
       if (isTrain) {
-        drawArrow(fx, 530, 832, 549, theme.amber, 1.65, [], 1.0, 6);
-        drawText("交叉熵直传", 865, 550, theme.amber, 7.8, 700);
+        drawArrow(fx, 526, 832, 543, theme.amber, 1.65, [], 1.0, 6);
+        drawText("交叉熵直传", 868, 553, theme.amber, 7.6, 700);
       }
 
-      // Vertical stop-grad isolation wall (x = 1098)
-      drawLine(1098, 502, 1098, 602, theme.rose, 1.85, [5, 4], 0.92);
-      drawPill("stop-grad", 1098, 513, 16, theme.rose, theme.panelSoft, theme.rose, 8.0, 700, 6);
+      // Vertical stop-grad isolation wall (x = 1096)
+      drawLine(1096, 502, 1096, 602, theme.rose, 1.85, [5, 4], 0.92);
+      drawPill("stop-grad", 1096, 513, 16, theme.rose, theme.panelSoft, theme.rose, 8.0, 700, 6);
 
       // Lower main horizontal KV cache bridge (forward teal)
-      drawArrow(832, 569, 1130, 569, theme.teal, 1.8, [], 1.0, 6);
+      drawArrow(832, 569, 1124, 569, theme.teal, 1.8, [], 1.0, 6);
       drawPill("KV 缓存", 982, 569, 17, theme.teal, theme.panelSoft, theme.teal, 8.6, 700, 8);
 
-      // Reverse blocked gradient arrow (stopped sharply at wall x = 1100!)
-      drawArrow(1130, 586, 1102, 586, theme.rose, 1.6, [3, 2], isTrain ? 1.0 : 0.5, 5.5);
-      drawText("✕", 1098, 586, theme.rose, 12.5, 800);
-      drawText(isTrain ? "梯度阻断" : "无回传", 1054, 597, theme.rose, 8.0, 700);
+      // Reverse blocked gradient arrow (stopped sharply at wall x = 1098!)
+      drawArrow(1124, 586, 1100, 586, theme.rose, 1.6, [3, 2], isTrain ? 1.0 : 0.5, 5.5);
+      drawText("✕", 1096, 586, theme.rose, 12.5, 800);
+      drawText(isTrain ? "梯度阻断" : "无回传", 1052, 597, theme.rose, 8.0, 700);
 
       // Continuous Flow Matching Expert box
-      drawBox(1130, 532, 146, 62, {
+      drawBox(1124, 532, 144, 62, {
         fill: !isTrain ? theme.tealFill : theme.panel,
         stroke: theme.teal,
         lw: !isTrain ? 1.6 : 1.2,
         radius: 6,
       });
-      drawText("连续流匹配专家", 1203, 556, theme.teal, 10.2, 700);
-      drawText("300M · ×10", 1203, 574, theme.muted, 8.8, 600);
-      drawPill(!isTrain ? "推理 ✓ 主控" : "训练共训", 1203, 519, 16, theme.teal, theme.panelSoft, theme.teal, 8.2, 700, 7);
+      drawText("连续流匹配专家", 1196, 556, theme.teal, 10.2, 700);
+      drawText("300M · ×10", 1196, 574, theme.muted, 8.8, 600);
+      drawPill(!isTrain ? "推理 ✓ 主控" : "训练共训", 1196, 519, 16, theme.teal, theme.panelSoft, theme.teal, 8.2, 700, 7);
 
       // Output chunk box
-      drawArrow(1276, 563, 1308, 563, theme.teal, 1.8, [], 1.0, 6);
-      drawBox(1308, 536, 90, 54, { fill: theme.tealFill, stroke: theme.teal, lw: 1.25, radius: 6 });
-      drawText("14 × 50", 1353, 555, theme.teal, 10.2, 700);
-      drawText("100 ms", 1353, 574, theme.ink, 9.2, 700);
+      drawArrow(1268, 563, 1296, 563, theme.teal, 1.8, [], 1.0, 6);
+      drawBox(1296, 536, 104, 54, { fill: theme.tealFill, stroke: theme.teal, lw: 1.25, radius: 6 });
+      drawText("14 维 × 50 步", 1348, 555, theme.teal, 9.8, 700);
+      drawText("100 ms", 1348, 574, theme.ink, 9.2, 700);
 
       ctx.restore();
       document.getElementById("step-text").textContent = trPi(STEP_NAMES[activeStep]);
@@ -1319,6 +1451,9 @@
       dctAmberMats.forEach(m => m.color.setHex(aHex));
       dctBlueMats.forEach(m => m.color.setHex(bHex));
       dctZeroMats.forEach(m => m.color.setHex(dHex));
+      dctCosLowMat.color.setHex(aHex);
+      dctCosMidMat.color.setHex(bHex);
+      dctCosHighMat.color.setHex(dHex);
       scanColMat.color.setHex(aHex);
       scanColFillMat.color.setHex(aHex);
       bpeRailMat.color.setHex(theme.paper ? 0x8aa092 : 0x3b5246);
@@ -1377,7 +1512,7 @@
       renderFrame(timeAcc);
     });
     document.getElementById("reset-btn").addEventListener("click", () => {
-      azL = 0.22; elL = 0.42; distL = 6.95; azR = 0.08; elR = 0.13; distR = 7.35;
+      azL = 0.22; elL = 0.42; distL = 6.85; azR = 0.08; elR = 0.13; distR = 7.35;
       updCamL(); updCamR(); renderFrame(timeAcc);
     });
     document.querySelectorAll("button[data-step]").forEach(btn => btn.addEventListener("click", () => {
@@ -1412,8 +1547,36 @@
     }
     allReady.then(() => { applyTheme(); renderFrame(timeAcc); window.__READY = true; requestAnimationFrame(loop); });
   
+    const _expandBtn = document.getElementById("expand-btn");
+    const _setExpandedUi = (expanded) => {
+      document.documentElement.classList.toggle("is-expanded", expanded);
+      document.body.classList.toggle("is-expanded", expanded);
+      if (_expandBtn) _expandBtn.textContent = trPi(expanded ? "✕ 退出全屏" : "⛶ 放大全屏");
+    };
+    if (_expandBtn) {
+      _expandBtn.addEventListener("click", () => {
+        if (IS_EMBED && window.parent !== window) {
+          window.parent.postMessage({ type: "pi-toggle-expand" }, "*");
+        } else if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (!IS_EMBED) _expandBtn.textContent = trPi(document.fullscreenElement ? "✕ 退出全屏" : "⛶ 放大全屏");
+      });
+    }
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return;
+      if (document.querySelector("dialog[open]")) return;
+      if (IS_EMBED && window.parent !== window && document.body.classList.contains("is-expanded")) {
+        window.parent.postMessage({ type: "pi-collapse" }, "*");
+      }
+    });
     if (IS_EMBED && window.parent !== window) {
       const _notifySize = () => {
+        if (document.body.classList.contains("is-expanded")) return;
         const h = Math.ceil(document.body.getBoundingClientRect().height);
         if (h > 40) window.parent.postMessage({ type: "pi-embed-resize", height: h }, "*");
       };
@@ -1423,11 +1586,18 @@
       setTimeout(_notifySize, 500);
     }
     window.addEventListener("message", (ev) => {
-      if (!ev.data || ev.data.type !== "pi-theme") return;
-      const wantPaper = Boolean(ev.data.paper);
-      if (wantPaper !== isPaper) {
-        setPaper(wantPaper);
-        renderFrame(timeAcc);
+      if (!ev.data) return;
+      if (ev.data.type === "pi-theme") {
+        const wantPaper = Boolean(ev.data.paper);
+        if (wantPaper !== isPaper) {
+          setPaper(wantPaper);
+          renderFrame(timeAcc);
+        }
+      } else if (ev.data.type === "pi-expanded-state") {
+        const exp = Boolean(ev.data.expanded);
+        _setExpandedUi(exp);
+        requestAnimationFrame(() => { renderFrame(timeAcc); });
+        setTimeout(() => { renderFrame(timeAcc); }, 80);
       }
     });
     })();

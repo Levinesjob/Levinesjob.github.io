@@ -38,7 +38,7 @@
     .byline{margin:12px 0 0;color:var(--muted);font-size:14px}
     time{font-family:var(--mono);font-size:.95em}
     .body-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:40px 0 60px;align-items:start}
-    .toc{position:sticky;top:26px;padding:4px 3px 18px 0;max-height:calc(100vh - 52px);overflow-y:auto}
+    .toc{position:sticky;top:26px;padding:4px 3px 18px 0;max-height:calc(100vh - 52px);overflow-y:auto;z-index:1}
     .toc ul,.mobile-toc ul{list-style:none;padding:0;margin:0}
     .toc li+li{margin-top:14px}
     .mobile-toc li+li{margin-top:11px}
@@ -62,13 +62,26 @@
     figure img{display:block;width:100%;height:auto;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:4px}
     .image-btn{display:block;cursor:zoom-in;border:0;background:transparent;padding:0;width:100%;color:inherit}
     figcaption{margin:8px 0 0;font:14px/1.65 var(--sans);color:var(--muted)}
-    .interactive-live{margin:24px 0}
-    .interactive-live iframe{display:block;width:100%;height:420px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:6px;background:var(--paper)}
-    .interactive-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+    .interactive-live{position:relative;z-index:6;background:var(--paper);padding:12px 0;margin:28px 0}
+    .interactive-frame-wrap{width:100%;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:6px;background:var(--paper);overflow:hidden}
+    .interactive-frame-wrap.is-pan{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .interactive-live iframe{display:block;width:100%;height:420px;border:0;background:var(--paper)}
+    .interactive-frame-wrap.is-pan iframe{width:1360px !important;max-width:none !important}
+    .interactive-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-top:9px}
     .interactive-live figcaption span{flex:1 1 24em}
-    .interactive-open{white-space:nowrap;font-weight:600}
-    @media(min-width:1160px){
-      .interactive-live{width:min(840px,calc(100vw - 440px));margin-left:0;margin-right:0}
+    .interactive-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;white-space:nowrap}
+    .interactive-pan-btn,.interactive-expand-btn{font:600 13px/1.3 var(--sans);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:5px;padding:4px 10px;cursor:pointer}
+    .interactive-pan-btn:hover,.interactive-expand-btn:hover{background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
+    .interactive-pan-btn[hidden]{display:none}
+    .interactive-open{white-space:nowrap;font-weight:600;font-size:13px}
+    .interactive-backdrop{position:fixed;inset:0;background:rgb(8 14 13 / .76);z-index:998}
+    .interactive-backdrop[hidden]{display:none}
+    .interactive-live.is-expanded{position:fixed !important;inset:12px !important;width:auto !important;height:calc(100dvh - 24px) !important;margin:0 !important;padding:12px 16px !important;z-index:1000 !important;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 80px rgb(0 0 0 / .5);display:flex;flex-direction:column;gap:8px}
+    .interactive-live.is-expanded .interactive-frame-wrap{flex:1 1 auto;min-height:0;overflow:hidden !important}
+    .interactive-live.is-expanded iframe{width:100% !important;height:100% !important}
+    .interactive-live.is-expanded figcaption{margin-top:0;flex:0 0 auto}
+    @media(max-width:580px){
+      .interactive-live.is-expanded{inset:6px !important;height:calc(100dvh - 12px) !important;padding:8px !important}
     }
     sup.cite{font-size:.78em;line-height:0;margin-left:.15em;font-family:var(--mono)}
     sup.cite a{text-decoration:none}
@@ -170,7 +183,7 @@
 <section id="architecture">
 <h2>PI 的技术主线：贯穿 34 个月的演进架构</h2>
 <p>支撑这三项能力持续演进的，是 Physical Intelligence 从 π0 到 π1 一脉相承的主线架构。</p>
-<figure class="interactive-live"><iframe class="interactive-app" title="PI 34 个月技术演进主线架构三维交互图" data-base-src="media/03-pi-five-pillars-3d.html" sandbox="allow-scripts"></iframe><figcaption><span><strong>三维交互架构图：</strong>可拖拽旋转左侧多构型舞台，点击步骤切换数据金字塔、统一投影、梯度阻断与流匹配矩阵，或切换 7D / 14D / 18D 构型观察激活通道。</span> <a class="interactive-open" data-base-src="media/03-pi-five-pillars-3d.html" href="media/03-pi-five-pillars-3d.html" target="_blank" rel="noopener">全屏交互 ↗</a></figcaption></figure>
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="PI 34 个月技术演进主线架构三维交互图" data-base-src="media/03-pi-five-pillars-3d.html" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>三维交互架构图：</strong>可拖拽旋转左侧多构型舞台，点击步骤切换数据金字塔、统一投影、梯度阻断与流匹配矩阵，或切换 7D / 14D / 18D 构型观察激活通道。</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 原大横滑</button><button type="button" class="interactive-expand-btn">⛶ 页内全屏</button><a class="interactive-open" data-base-src="media/03-pi-five-pillars-3d.html" href="media/03-pi-five-pillars-3d.html" target="_blank" rel="noopener">新窗口打开 ↗</a></span></figcaption></figure>
 <p>它把真机遥操作、第一视角人类视频与互联网图文放进同一套 <strong>跨构型统一预训练</strong> 底座，让单臂、桌面双臂与移动双臂共用一套动作投影，训练主干不依赖仿真器合成轨迹<sup class="cite">[<a href="#ref-2">2</a>、<a href="#ref-3">3</a>、<a href="#ref-4">4</a>]</sup>。</p>
 <p>模型内部，共享多模态语义主干只向连续动作专家单向输出 KV 缓存，用 <strong>梯度绝缘（KI）</strong> 挡住高频动作回归梯度反向冲垮语义表征；外环按秒级做高层规划，内环经 10 步去噪做 <strong>50 Hz</strong> 连续动作块流匹配，两条回路各自按自身频率异步运转<sup class="cite">[<a href="#ref-2">2</a>、<a href="#ref-5">5</a>]</sup>。</p>
 <p>顺着这套架构往下拆，前面提到的三项能力是怎么一步步落地的，脉络就很清晰了。</p>
@@ -190,7 +203,7 @@
 <section id="self-improvement">
 <h2>失败纠偏和经验自进化</h2>
 <p>从纯模仿学习走到自我纠偏，Physical Intelligence 的经验自进化分三步走完：</p>
-<figure class="interactive-live"><iframe class="interactive-app" title="经验自进化三步演进三维交互图" data-base-src="media/04-pi-evolution-3jumps-3d.html" sandbox="allow-scripts"></iframe><figcaption><span><strong>三维交互推演图：</strong>可拖拽旋转左侧双臂折衣台，分步切换 π0/π0.5 纯模仿、π*0.6 Recap 二值离线 RL 与 π0.7 → π1 内联 V/Q 连续分位数 q = p90。</span> <a class="interactive-open" data-base-src="media/04-pi-evolution-3jumps-3d.html" href="media/04-pi-evolution-3jumps-3d.html" target="_blank" rel="noopener">全屏交互 ↗</a></figcaption></figure>
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="经验自进化三步演进三维交互图" data-base-src="media/04-pi-evolution-3jumps-3d.html" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>三维交互推演图：</strong>可拖拽旋转左侧双臂折衣台，分步切换 π0/π0.5 纯模仿、π*0.6 Recap 二值离线 RL 与 π0.7 → π1 内联 V/Q 连续分位数 q = p90。</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 原大横滑</button><button type="button" class="interactive-expand-btn">⛶ 页内全屏</button><a class="interactive-open" data-base-src="media/04-pi-evolution-3jumps-3d.html" href="media/04-pi-evolution-3jumps-3d.html" target="_blank" rel="noopener">新窗口打开 ↗</a></span></figcaption></figure>
 <p><strong>先靠模仿学习在真机上攒出边缘失误分布。</strong></p>
 <p>早期 π0 与 π0.5 跑通纯行为克隆后，真正铺路的是在真机上攒出海量“差一点就成功”却带着抖动与掉落的回放轨迹——只有覆盖了这些边缘失误，后续的价值网络才学得出哪些动作在挽救、哪些在走偏<sup class="cite">[<a href="#ref-3">3</a>、<a href="#ref-4">4</a>]</sup>。</p>
 <p><strong>接着用独立价值网把失败与人工纠偏转成强化学习信号。</strong></p>
@@ -204,7 +217,7 @@
 <section id="action-native">
 <h2>动作原生表征和长程记忆</h2>
 <p>理顺数据与纠偏闭环后，π1 又对底层表征动了大手术：弃用现成预训练图文大模型微调，改用 <strong>纯文本 Qwen3 8B 初始化</strong> 加上 <strong>从零开始联合训练的 ViT-g/16</strong><sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
-<figure class="interactive-live"><iframe class="interactive-app" title="π1 动作原生三维网络流交互原型" data-base-src="media/05-pi1-network-flow-3d.html" sandbox="allow-scripts"></iframe><figcaption><span><strong>三维交互原型：</strong>烤菜台面还原与 18 维全身控制耦合。可拖拽环绕机械臂、点击顶部按钮实时对比“推理期（零视频开销）”与“训练期（四路视频 + 内联 V/Q + ViT 监督头）”，或打开四路机位对照官方实拍。</span> <a class="interactive-open" data-base-src="media/05-pi1-network-flow-3d.html" href="media/05-pi1-network-flow-3d.html" target="_blank" rel="noopener">全屏交互 ↗</a></figcaption></figure>
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="π1 动作原生三维网络流交互原型" data-base-src="media/05-pi1-network-flow-3d.html" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>三维交互原型：</strong>烤菜台面还原与 18 维全身控制耦合。可拖拽环绕机械臂、点击顶部按钮实时对比“推理期（零视频开销）”与“训练期（四路视频 + 内联 V/Q + ViT 监督头）”，或打开四路机位对照官方实拍。</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 原大横滑</button><button type="button" class="interactive-expand-btn">⛶ 页内全屏</button><a class="interactive-open" data-base-src="media/05-pi1-network-flow-3d.html" href="media/05-pi1-network-flow-3d.html" target="_blank" rel="noopener">新窗口打开 ↗</a></span></figcaption></figure>
 <p>预训练阶段同步叠加动作预测、目标框与关键点接地以及深度、法线、分割稠密监督，混用互联网数据、第一视角人类视频与真实机器人数据共同塑造底层表征<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
 <p>围绕这颗 8B 主干，π1 同时挂上了两条“训练期全开、推理期零开销”的辅助设计。</p>
 <p>一边是 <strong>FAST 离散动作辅助目标（DCT 与 BPE）</strong>：机器人 1 秒的双臂轨迹共有 <strong>700 个连续采样点（14 维 × 50 Hz）</strong>，因为真实波形平缓光滑，先用 <strong>DCT（离散余弦变换，类似 JPEG 图像压缩的频域变换）</strong> 把能量集中到少数低频系数并抹掉微小高频抖动。</p>
@@ -226,7 +239,7 @@
 <p>只要把 π1 主干换回同量级现成 <strong>Qwen3-VL base</strong>，长程任务吞吐就会从 <strong>9.8 次/小时</strong> 暴跌至 <strong>3.4 次/小时</strong>；把视觉编码器冻结起来测手腕相机夹爪状态与场景深度，从头联合训练的 π1 ViT-g/16 同样大幅领先两款互联网图文编码器——脱离物理动作预训练的视觉特征，出厂就看不懂抓握与接触<sup class="cite">[<a href="#ref-2">2</a>]</sup>。</p>
 <p><strong>曾试图让 FAST 离散自回归接管主推理链路。</strong></p>
 <p>2025 年 1 月推出的 π0-FAST 账面收益一度极其诱人：靠前文介绍的 DCT 与 BPE 压缩把动作词元压低 <strong>13.2 倍</strong>，将 1 万小时预训练算力压低最高 <strong>5 倍</strong>，同时五项零样本任务均值几乎打平连续流匹配版 π0<sup class="cite">[<a href="#ref-9">9</a>]</sup>。</p>
-<figure class="interactive-live"><iframe class="interactive-app" title="FAST 频域离散压缩原理与单卡 RTX 4090 实时解码竞速三维交互图" data-base-src="media/07-pi-fast-vs-flow-3d.html" sandbox="allow-scripts"></iframe><figcaption><span><strong>三维交互对照图：</strong>左右视区均可拖拽旋转，分步体验 14×50 连续波形压缩为 53 词元、RTX 4090 上 750 ms 串行阻塞 vs 100 ms 并行流匹配竞速，以及 π0.6 → π1 的训练/推理分工。</span> <a class="interactive-open" data-base-src="media/07-pi-fast-vs-flow-3d.html" href="media/07-pi-fast-vs-flow-3d.html" target="_blank" rel="noopener">全屏交互 ↗</a></figcaption></figure>
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="FAST 频域离散压缩原理与单卡 RTX 4090 实时解码竞速三维交互图" data-base-src="media/07-pi-fast-vs-flow-3d.html" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>三维交互对照图：</strong>左右视区均可拖拽旋转，分步体验 14×50 连续波形压缩为 53 词元、RTX 4090 上 750 ms 串行阻塞 vs 100 ms 并行流匹配竞速，以及 π0.6 → π1 的训练/推理分工。</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 原大横滑</button><button type="button" class="interactive-expand-btn">⛶ 页内全屏</button><a class="interactive-open" data-base-src="media/07-pi-fast-vs-flow-3d.html" href="media/07-pi-fast-vs-flow-3d.html" target="_blank" rel="noopener">新窗口打开 ↗</a></span></figcaption></figure>
 <p>但在单张 <strong>RTX 4090</strong> 上串行自回归解码 1 秒动作块耗时 <strong>约 750 毫秒</strong>（吃满 1,000 毫秒窗口 <strong>75%</strong>），而连续流匹配版 π0 仅需 <strong>约 100 毫秒（占 10%）</strong>，整条管线慢了 <strong>4 到 5 倍</strong><sup class="cite">[<a href="#ref-9">9</a>]</sup>。</p>
 <p>因此自 π0.6 起，Physical Intelligence 果断把 FAST 移出推理主路径，退回为仅在训练期使用的辅助监督目标，推理全程交还连续流匹配专家。</p>
 </section>
@@ -296,14 +309,23 @@
   </main>
   <footer class="end"><a href="../../zh.html">再拆一层</a><a href="#top">回到文章开头 ↑</a></footer>
 </div>
+<div class="interactive-backdrop" id="interactive-backdrop" hidden></div>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="viewer-bar"><span id="viewer-title">查看配图</span><div class="viewer-controls"><button type="button" id="size-toggle" aria-pressed="false">原大查看</button><button type="button" id="viewer-close" autofocus>关闭</button></div></div>
   <div class="viewer-scroll"><img alt="" id="viewer-image"></div>
 </dialog>
 <script>
   const isPaperTheme = () => document.documentElement.dataset.theme !== 'dark';
+  const isZh = document.documentElement.lang === 'zh-CN';
+  const uiTxt = isZh
+    ? { expand: '⛶ 页内全屏', collapse: '✕ 退出全屏', panOn: '🔍 原大横滑', panOff: '↔ 适应宽度' }
+    : { expand: '⛶ Fullscreen', collapse: '✕ Exit Fullscreen', panOn: '🔍 1:1 Pan', panOff: '↔ Fit Width' };
+  const articleEl = document.querySelector('article');
+  const liveFigures = Array.from(document.querySelectorAll('figure.interactive-live'));
   const liveFrames = Array.from(document.querySelectorAll('iframe.interactive-app'));
   const openLinks = Array.from(document.querySelectorAll('a.interactive-open'));
+  const backdrop = document.getElementById('interactive-backdrop');
+  let expandedFig = null;
 
   function buildEmbedUrl(base, embed) {
     const u = new URL(base, location.href);
@@ -312,6 +334,92 @@
     else u.searchParams.delete('paper');
     return u.href;
   }
+
+  function layoutWideFigures() {
+    const clientW = document.documentElement.clientWidth || window.innerWidth;
+    const artLeft = articleEl ? Math.round(articleEl.getBoundingClientRect().left) : 0;
+    const hidePan = clientW >= 1400;
+    for (const fig of liveFigures) {
+      const panBtn = fig.querySelector('.interactive-pan-btn');
+      const wrap = fig.querySelector('.interactive-frame-wrap');
+      if (panBtn) {
+        panBtn.hidden = hidePan || fig.classList.contains('is-expanded');
+        if (hidePan && wrap && wrap.classList.contains('is-pan')) {
+          wrap.classList.remove('is-pan');
+          panBtn.textContent = uiTxt.panOn;
+        }
+      }
+      if (fig.classList.contains('is-expanded')) {
+        fig.style.width = '';
+        fig.style.marginLeft = '';
+        continue;
+      }
+      if (clientW > 820) {
+        const w = Math.min(1420, clientW - 40);
+        fig.style.width = w + 'px';
+        fig.style.marginLeft = (Math.round((clientW - w) / 2) - artLeft) + 'px';
+      } else {
+        fig.style.width = '';
+        fig.style.marginLeft = '';
+      }
+    }
+  }
+
+  function toggleExpandFigure(fig, forceState) {
+    if (!fig) return;
+    const willExpand = typeof forceState === 'boolean' ? forceState : !fig.classList.contains('is-expanded');
+    if (willExpand && expandedFig && expandedFig !== fig) toggleExpandFigure(expandedFig, false);
+    fig.classList.toggle('is-expanded', willExpand);
+    const wrap = fig.querySelector('.interactive-frame-wrap');
+    const fr = fig.querySelector('iframe.interactive-app');
+    const expBtn = fig.querySelector('.interactive-expand-btn');
+    const panBtn = fig.querySelector('.interactive-pan-btn');
+    if (willExpand) {
+      expandedFig = fig;
+      if (wrap && wrap.classList.contains('is-pan')) {
+        wrap.classList.remove('is-pan');
+        if (panBtn) panBtn.textContent = uiTxt.panOn;
+      }
+      if (backdrop) backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (expBtn) expBtn.textContent = uiTxt.collapse;
+      if (panBtn) panBtn.hidden = true;
+      fig.style.width = '';
+      fig.style.marginLeft = '';
+      if (fr) {
+        mountFrame(fr);
+        fr.style.height = '';
+        fr.contentWindow?.postMessage({ type: 'pi-expanded-state', expanded: true }, '*');
+      }
+    } else {
+      if (expandedFig === fig) expandedFig = null;
+      if (backdrop) backdrop.hidden = true;
+      document.body.style.overflow = '';
+      if (expBtn) expBtn.textContent = uiTxt.expand;
+      if (fr) {
+        if (fr.dataset.inlineHeight) fr.style.height = fr.dataset.inlineHeight + 'px';
+        fr.contentWindow?.postMessage({ type: 'pi-expanded-state', expanded: false }, '*');
+      }
+      layoutWideFigures();
+    }
+  }
+
+  for (const fig of liveFigures) {
+    const expBtn = fig.querySelector('.interactive-expand-btn');
+    const panBtn = fig.querySelector('.interactive-pan-btn');
+    const wrap = fig.querySelector('.interactive-frame-wrap');
+    if (expBtn) expBtn.addEventListener('click', () => toggleExpandFigure(fig));
+    if (panBtn && wrap) {
+      panBtn.addEventListener('click', () => {
+        const on = wrap.classList.toggle('is-pan');
+        panBtn.textContent = on ? uiTxt.panOff : uiTxt.panOn;
+      });
+    }
+  }
+  if (backdrop) backdrop.addEventListener('click', () => { if (expandedFig) toggleExpandFigure(expandedFig, false); });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && expandedFig) toggleExpandFigure(expandedFig, false);
+  });
 
   function syncThemeToEmbeds() {
     const paper = isPaperTheme();
@@ -333,16 +441,28 @@
   }
 
   window.addEventListener('message', (ev) => {
-    if (!ev.data || ev.data.type !== 'pi-embed-resize') return;
-    const h = Number(ev.data.height);
-    if (!Number.isFinite(h) || h < 120 || h > 2400) return;
-    for (const fr of liveFrames) {
-      if (ev.source === fr.contentWindow) {
+    if (!ev.data || typeof ev.data !== 'object') return;
+    const fr = liveFrames.find((f) => ev.source === f.contentWindow);
+    if (!fr) return;
+    const fig = fr.closest('figure.interactive-live');
+    if (ev.data.type === 'pi-embed-resize') {
+      const h = Number(ev.data.height);
+      if (!Number.isFinite(h) || h < 120 || h > 2400) return;
+      fr.dataset.inlineHeight = String(Math.ceil(h));
+      if (fig && !fig.classList.contains('is-expanded')) {
         fr.style.height = Math.ceil(h) + 'px';
-        break;
       }
+    } else if (ev.data.type === 'pi-toggle-expand' && fig) {
+      toggleExpandFigure(fig);
+    } else if (ev.data.type === 'pi-collapse' && fig) {
+      toggleExpandFigure(fig, false);
     }
   });
+
+  if ('ResizeObserver' in window) new ResizeObserver(layoutWideFigures).observe(document.documentElement);
+  window.addEventListener('resize', layoutWideFigures);
+  window.addEventListener('load', layoutWideFigures);
+  layoutWideFigures();
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {

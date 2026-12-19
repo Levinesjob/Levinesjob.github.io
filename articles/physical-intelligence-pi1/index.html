@@ -38,7 +38,7 @@
     .byline{margin:12px 0 0;color:var(--muted);font-size:14px}
     time{font-family:var(--mono);font-size:.95em}
     .body-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:40px 0 60px;align-items:start}
-    .toc{position:sticky;top:26px;padding:4px 3px 18px 0;max-height:calc(100vh - 52px);overflow-y:auto}
+    .toc{position:sticky;top:26px;padding:4px 3px 18px 0;max-height:calc(100vh - 52px);overflow-y:auto;z-index:1}
     .toc ul,.mobile-toc ul{list-style:none;padding:0;margin:0}
     .toc li+li{margin-top:14px}
     .mobile-toc li+li{margin-top:11px}
@@ -62,13 +62,26 @@
     figure img{display:block;width:100%;height:auto;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:4px}
     .image-btn{display:block;cursor:zoom-in;border:0;background:transparent;padding:0;width:100%;color:inherit}
     figcaption{margin:8px 0 0;font:14px/1.65 var(--sans);color:var(--muted)}
-    .interactive-live{margin:24px 0}
-    .interactive-live iframe{display:block;width:100%;height:420px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:6px;background:var(--paper)}
-    .interactive-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+    .interactive-live{position:relative;z-index:6;background:var(--paper);padding:12px 0;margin:28px 0}
+    .interactive-frame-wrap{width:100%;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:6px;background:var(--paper);overflow:hidden}
+    .interactive-frame-wrap.is-pan{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .interactive-live iframe{display:block;width:100%;height:420px;border:0;background:var(--paper)}
+    .interactive-frame-wrap.is-pan iframe{width:1360px !important;max-width:none !important}
+    .interactive-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-top:9px}
     .interactive-live figcaption span{flex:1 1 24em}
-    .interactive-open{white-space:nowrap;font-weight:600}
-    @media(min-width:1160px){
-      .interactive-live{width:min(840px,calc(100vw - 440px));margin-left:0;margin-right:0}
+    .interactive-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;white-space:nowrap}
+    .interactive-pan-btn,.interactive-expand-btn{font:600 13px/1.3 var(--sans);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:5px;padding:4px 10px;cursor:pointer}
+    .interactive-pan-btn:hover,.interactive-expand-btn:hover{background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
+    .interactive-pan-btn[hidden]{display:none}
+    .interactive-open{white-space:nowrap;font-weight:600;font-size:13px}
+    .interactive-backdrop{position:fixed;inset:0;background:rgb(8 14 13 / .76);z-index:998}
+    .interactive-backdrop[hidden]{display:none}
+    .interactive-live.is-expanded{position:fixed !important;inset:12px !important;width:auto !important;height:calc(100dvh - 24px) !important;margin:0 !important;padding:12px 16px !important;z-index:1000 !important;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 80px rgb(0 0 0 / .5);display:flex;flex-direction:column;gap:8px}
+    .interactive-live.is-expanded .interactive-frame-wrap{flex:1 1 auto;min-height:0;overflow:hidden !important}
+    .interactive-live.is-expanded iframe{width:100% !important;height:100% !important}
+    .interactive-live.is-expanded figcaption{margin-top:0;flex:0 0 auto}
+    @media(max-width:580px){
+      .interactive-live.is-expanded{inset:6px !important;height:calc(100dvh - 12px) !important;padding:8px !important}
     }
     sup.cite{font-size:.78em;line-height:0;margin-left:.15em;font-family:var(--mono)}
     sup.cite a{text-decoration:none}
@@ -170,7 +183,7 @@
 <section id="architecture">
 <h2>PI’s Core Architecture Across 34 Months</h2>
 <p>Backing all three capabilities is a single architectural spine that Physical Intelligence carried from π0 all the way through π1.</p>
-<figure class="interactive-live"><iframe class="interactive-app" title="Interactive 3D overview of PI's 34-month core architecture" data-base-src="media/03-pi-five-pillars-3d.html?lang=en" sandbox="allow-scripts"></iframe><figcaption><span><strong>Interactive 3D diagram:</strong> Drag to orbit the multi-robot stage, step through the data pyramid, unified 18D projection, stop-grad wall, and flow-matching matrix, or switch between 7D, 14D, and 18D robots.</span> <a class="interactive-open" data-base-src="media/03-pi-five-pillars-3d.html?lang=en" href="media/03-pi-five-pillars-3d.html?lang=en" target="_blank" rel="noopener">Fullscreen ↗</a></figcaption></figure>
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="Interactive 3D overview of PI's 34-month core architecture" data-base-src="media/03-pi-five-pillars-3d.html?lang=en" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>Interactive 3D diagram:</strong> Drag to orbit the multi-robot stage, step through the data pyramid, unified 18D projection, stop-grad wall, and flow-matching matrix, or switch between 7D, 14D, and 18D robots.</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 1:1 Pan</button><button type="button" class="interactive-expand-btn">⛶ Fullscreen</button><a class="interactive-open" data-base-src="media/03-pi-five-pillars-3d.html?lang=en" href="media/03-pi-five-pillars-3d.html?lang=en" target="_blank" rel="noopener">New tab ↗</a></span></figcaption></figure>
 <p>It merges real robot teleoperation, egocentric human video, and web multimodal data into one <strong>cross-embodiment pre-training</strong> base, sharing a unified action projection across single-arm, bimanual tabletop, and mobile bimanual platforms—with zero simulated trajectories inside training<sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-3">3</a>, <a href="#ref-4">4</a>]</sup>.</p>
 <p>Inside the model, the shared multimodal trunk exports read-only KV cache to a continuous action expert while <strong>knowledge insulation (stop-grad)</strong> blocks high-frequency motor gradients from corrupting semantic representations. An outer task-planning loop ticks every second or two while a 10-step flow-matching inner loop outputs <strong>50 Hz</strong> continuous chunks asynchronously<sup class="cite">[<a href="#ref-2">2</a>, <a href="#ref-5">5</a>]</sup>.</p>
 <p>Following this blueprint layer by layer makes clear how each of the three capabilities came together.</p>
@@ -190,7 +203,7 @@
 <section id="self-improvement">
 <h2>Failure Recovery &amp; Self-Improvement</h2>
 <p>Moving from pure imitation to self-correction unfolded in three distinct steps:</p>
-<figure class="interactive-live"><iframe class="interactive-app" title="Interactive 3D topology of three-step self-improvement from failure" data-base-src="media/04-pi-evolution-3jumps-3d.html?lang=en" sandbox="allow-scripts"></iframe><figcaption><span><strong>Interactive 3D walkthrough:</strong> Drag the bimanual folding table to orbit and step across π0/π0.5 imitation, π*0.6 Recap binary offline RL, and π0.7 → π1 inline V/Q with quantile q = p90.</span> <a class="interactive-open" data-base-src="media/04-pi-evolution-3jumps-3d.html?lang=en" href="media/04-pi-evolution-3jumps-3d.html?lang=en" target="_blank" rel="noopener">Fullscreen ↗</a></figcaption></figure>
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="Interactive 3D topology of three-step self-improvement from failure" data-base-src="media/04-pi-evolution-3jumps-3d.html?lang=en" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>Interactive 3D walkthrough:</strong> Drag the bimanual folding table to orbit and step across π0/π0.5 imitation, π*0.6 Recap binary offline RL, and π0.7 → π1 inline V/Q with quantile q = p90.</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 1:1 Pan</button><button type="button" class="interactive-expand-btn">⛶ Fullscreen</button><a class="interactive-open" data-base-src="media/04-pi-evolution-3jumps-3d.html?lang=en" href="media/04-pi-evolution-3jumps-3d.html?lang=en" target="_blank" rel="noopener">New tab ↗</a></span></figcaption></figure>
 <p><strong>First, build near-miss failure coverage on real robots through imitation learning.</strong></p>
 <p>After π0 and π0.5 proved out behavior cloning, their real contribution was generating massive real-world rollouts full of “almost worked” jitters, slips, and recoveries—without those near-misses, a value network cannot learn which actions rescue a trajectory and which drift off course<sup class="cite">[<a href="#ref-3">3</a>, <a href="#ref-4">4</a>]</sup>.</p>
 <p><strong>Second, turn failures and human interventions into offline RL signal using a separate value network.</strong></p>
@@ -204,7 +217,7 @@
 <section id="action-native">
 <h2>Action-Native Pre-training &amp; Long-Horizon Memory</h2>
 <p>Once data and recovery loops clicked, π1 performed open-heart surgery on its representations: abandoning off-the-shelf pretrained VLM fine-tuning in favor of a <strong>text-only Qwen3 8B initialization</strong> paired with a <strong>ViT-g/16 visual encoder trained jointly from scratch</strong><sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
-<figure class="interactive-live"><iframe class="interactive-app" title="Interactive 3D prototype of π1 action-native network and whole-body 18D control" data-base-src="media/05-pi1-network-flow-3d.html?lang=en" sandbox="allow-scripts"></iframe><figcaption><span><strong>Interactive 3D prototype:</strong> Bimanual roasting scene coupled 1:1 to 18D whole-body control. Drag to orbit, toggle Inference (zero video cost) vs. Training (video VAE + inline V/Q + ViT supervision heads), or inspect all 4 live camera feeds against official footage.</span> <a class="interactive-open" data-base-src="media/05-pi1-network-flow-3d.html?lang=en" href="media/05-pi1-network-flow-3d.html?lang=en" target="_blank" rel="noopener">Fullscreen ↗</a></figcaption></figure>
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="Interactive 3D prototype of π1 action-native network and whole-body 18D control" data-base-src="media/05-pi1-network-flow-3d.html?lang=en" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>Interactive 3D prototype:</strong> Bimanual roasting scene coupled 1:1 to 18D whole-body control. Drag to orbit, toggle Inference (zero video cost) vs. Training (video VAE + inline V/Q + ViT supervision heads), or inspect all 4 live camera feeds against official footage.</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 1:1 Pan</button><button type="button" class="interactive-expand-btn">⛶ Fullscreen</button><a class="interactive-open" data-base-src="media/05-pi1-network-flow-3d.html?lang=en" href="media/05-pi1-network-flow-3d.html?lang=en" target="_blank" rel="noopener">New tab ↗</a></span></figcaption></figure>
 <p>During pre-training, action prediction runs alongside bounding-box/keypoint grounding and dense depth, normal, and segmentation targets—mixing web data, egocentric human video, and real robot trajectories to shape the base representations<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
 <p>Around that 8B trunk, π1 attaches two “full-on in training, zero-cost at inference” auxiliary designs.</p>
 <p>One is the <strong>FAST discrete action auxiliary loss (DCT + BPE)</strong>: a 1-second bimanual chunk holds <strong>700 continuous samples (14 dimensions × 50 Hz)</strong>. Because real trajectories are smooth, <strong>DCT (Discrete Cosine Transform, akin to JPEG compression)</strong> concentrates energy in a few low-frequency coefficients while discarding tiny jitter.</p>
@@ -226,7 +239,7 @@
 <p>Swapping π1’s backbone back to matched-scale <strong>Qwen3-VL base</strong> collapses long-horizon throughput from <strong>9.8 tasks/hour</strong> down to <strong>3.4 tasks/hour</strong>. Freezing visual encoders to probe wrist-camera gripper state and scene depth shows the jointly trained ViT-g/16 far ahead of web-pretrained encoders—visual features trained without physical action never learn grasp and contact out of the box<sup class="cite">[<a href="#ref-2">2</a>]</sup>.</p>
 <p><strong>Trying to put FAST autoregressive decoding on the live inference path.</strong></p>
 <p>On paper, January 2025’s π0-FAST looked irresistible: DCT + BPE compression cut action tokens by <strong>13.2×</strong>, slashing 10,000-hour pre-training compute by up to <strong>5×</strong> while nearly tying continuous flow matching on five zero-shot tasks<sup class="cite">[<a href="#ref-9">9</a>]</sup>.</p>
-<figure class="interactive-live"><iframe class="interactive-app" title="Interactive 3D comparison of FAST frequency compression and RTX 4090 decoding race" data-base-src="media/07-pi-fast-vs-flow-3d.html?lang=en" sandbox="allow-scripts"></iframe><figcaption><span><strong>Interactive 3D lab:</strong> Drag either viewport to orbit, walk through 14×50 waveform compression to 53 tokens, compare 750 ms serial blocking vs. 100 ms parallel flow matching on an RTX 4090, and see the π0.6 → π1 train/infer split.</span> <a class="interactive-open" data-base-src="media/07-pi-fast-vs-flow-3d.html?lang=en" href="media/07-pi-fast-vs-flow-3d.html?lang=en" target="_blank" rel="noopener">Fullscreen ↗</a></figcaption></figure>
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="Interactive 3D comparison of FAST frequency compression and RTX 4090 decoding race" data-base-src="media/07-pi-fast-vs-flow-3d.html?lang=en" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>Interactive 3D lab:</strong> Drag either viewport to orbit, walk through 14×50 waveform compression to 53 tokens, compare 750 ms serial blocking vs. 100 ms parallel flow matching on an RTX 4090, and see the π0.6 → π1 train/infer split.</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 1:1 Pan</button><button type="button" class="interactive-expand-btn">⛶ Fullscreen</button><a class="interactive-open" data-base-src="media/07-pi-fast-vs-flow-3d.html?lang=en" href="media/07-pi-fast-vs-flow-3d.html?lang=en" target="_blank" rel="noopener">New tab ↗</a></span></figcaption></figure>
 <p>Yet on a single <strong>RTX 4090</strong>, serially decoding one 1-second chunk takes roughly <strong>750 ms</strong> (consuming <strong>75%</strong> of the 1,000 ms real-time window), versus just <strong>~100 ms (10%)</strong> for continuous flow matching—making the full pipeline <strong>4–5× slower</strong><sup class="cite">[<a href="#ref-9">9</a>]</sup>.</p>
 <p>Starting with π0.6, Physical Intelligence pulled FAST out of the inference path and demoted it strictly to a training-time auxiliary loss, handing live execution entirely back to continuous flow matching.</p>
 </section>
@@ -296,14 +309,23 @@
   </main>
   <footer class="end"><a href="../../index.html">One Layer Deeper</a><a href="#top">Back to top ↑</a></footer>
 </div>
+<div class="interactive-backdrop" id="interactive-backdrop" hidden></div>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="viewer-bar"><span id="viewer-title">View illustration</span><div class="viewer-controls"><button type="button" id="size-toggle" aria-pressed="false">Actual size</button><button type="button" id="viewer-close" autofocus>Close</button></div></div>
   <div class="viewer-scroll"><img alt="" id="viewer-image"></div>
 </dialog>
 <script>
   const isPaperTheme = () => document.documentElement.dataset.theme !== 'dark';
+  const isZh = document.documentElement.lang === 'zh-CN';
+  const uiTxt = isZh
+    ? { expand: '⛶ 页内全屏', collapse: '✕ 退出全屏', panOn: '🔍 原大横滑', panOff: '↔ 适应宽度' }
+    : { expand: '⛶ Fullscreen', collapse: '✕ Exit Fullscreen', panOn: '🔍 1:1 Pan', panOff: '↔ Fit Width' };
+  const articleEl = document.querySelector('article');
+  const liveFigures = Array.from(document.querySelectorAll('figure.interactive-live'));
   const liveFrames = Array.from(document.querySelectorAll('iframe.interactive-app'));
   const openLinks = Array.from(document.querySelectorAll('a.interactive-open'));
+  const backdrop = document.getElementById('interactive-backdrop');
+  let expandedFig = null;
 
   function buildEmbedUrl(base, embed) {
     const u = new URL(base, location.href);
@@ -312,6 +334,92 @@
     else u.searchParams.delete('paper');
     return u.href;
   }
+
+  function layoutWideFigures() {
+    const clientW = document.documentElement.clientWidth || window.innerWidth;
+    const artLeft = articleEl ? Math.round(articleEl.getBoundingClientRect().left) : 0;
+    const hidePan = clientW >= 1400;
+    for (const fig of liveFigures) {
+      const panBtn = fig.querySelector('.interactive-pan-btn');
+      const wrap = fig.querySelector('.interactive-frame-wrap');
+      if (panBtn) {
+        panBtn.hidden = hidePan || fig.classList.contains('is-expanded');
+        if (hidePan && wrap && wrap.classList.contains('is-pan')) {
+          wrap.classList.remove('is-pan');
+          panBtn.textContent = uiTxt.panOn;
+        }
+      }
+      if (fig.classList.contains('is-expanded')) {
+        fig.style.width = '';
+        fig.style.marginLeft = '';
+        continue;
+      }
+      if (clientW > 820) {
+        const w = Math.min(1420, clientW - 40);
+        fig.style.width = w + 'px';
+        fig.style.marginLeft = (Math.round((clientW - w) / 2) - artLeft) + 'px';
+      } else {
+        fig.style.width = '';
+        fig.style.marginLeft = '';
+      }
+    }
+  }
+
+  function toggleExpandFigure(fig, forceState) {
+    if (!fig) return;
+    const willExpand = typeof forceState === 'boolean' ? forceState : !fig.classList.contains('is-expanded');
+    if (willExpand && expandedFig && expandedFig !== fig) toggleExpandFigure(expandedFig, false);
+    fig.classList.toggle('is-expanded', willExpand);
+    const wrap = fig.querySelector('.interactive-frame-wrap');
+    const fr = fig.querySelector('iframe.interactive-app');
+    const expBtn = fig.querySelector('.interactive-expand-btn');
+    const panBtn = fig.querySelector('.interactive-pan-btn');
+    if (willExpand) {
+      expandedFig = fig;
+      if (wrap && wrap.classList.contains('is-pan')) {
+        wrap.classList.remove('is-pan');
+        if (panBtn) panBtn.textContent = uiTxt.panOn;
+      }
+      if (backdrop) backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (expBtn) expBtn.textContent = uiTxt.collapse;
+      if (panBtn) panBtn.hidden = true;
+      fig.style.width = '';
+      fig.style.marginLeft = '';
+      if (fr) {
+        mountFrame(fr);
+        fr.style.height = '';
+        fr.contentWindow?.postMessage({ type: 'pi-expanded-state', expanded: true }, '*');
+      }
+    } else {
+      if (expandedFig === fig) expandedFig = null;
+      if (backdrop) backdrop.hidden = true;
+      document.body.style.overflow = '';
+      if (expBtn) expBtn.textContent = uiTxt.expand;
+      if (fr) {
+        if (fr.dataset.inlineHeight) fr.style.height = fr.dataset.inlineHeight + 'px';
+        fr.contentWindow?.postMessage({ type: 'pi-expanded-state', expanded: false }, '*');
+      }
+      layoutWideFigures();
+    }
+  }
+
+  for (const fig of liveFigures) {
+    const expBtn = fig.querySelector('.interactive-expand-btn');
+    const panBtn = fig.querySelector('.interactive-pan-btn');
+    const wrap = fig.querySelector('.interactive-frame-wrap');
+    if (expBtn) expBtn.addEventListener('click', () => toggleExpandFigure(fig));
+    if (panBtn && wrap) {
+      panBtn.addEventListener('click', () => {
+        const on = wrap.classList.toggle('is-pan');
+        panBtn.textContent = on ? uiTxt.panOff : uiTxt.panOn;
+      });
+    }
+  }
+  if (backdrop) backdrop.addEventListener('click', () => { if (expandedFig) toggleExpandFigure(expandedFig, false); });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && expandedFig) toggleExpandFigure(expandedFig, false);
+  });
 
   function syncThemeToEmbeds() {
     const paper = isPaperTheme();
@@ -333,16 +441,28 @@
   }
 
   window.addEventListener('message', (ev) => {
-    if (!ev.data || ev.data.type !== 'pi-embed-resize') return;
-    const h = Number(ev.data.height);
-    if (!Number.isFinite(h) || h < 120 || h > 2400) return;
-    for (const fr of liveFrames) {
-      if (ev.source === fr.contentWindow) {
+    if (!ev.data || typeof ev.data !== 'object') return;
+    const fr = liveFrames.find((f) => ev.source === f.contentWindow);
+    if (!fr) return;
+    const fig = fr.closest('figure.interactive-live');
+    if (ev.data.type === 'pi-embed-resize') {
+      const h = Number(ev.data.height);
+      if (!Number.isFinite(h) || h < 120 || h > 2400) return;
+      fr.dataset.inlineHeight = String(Math.ceil(h));
+      if (fig && !fig.classList.contains('is-expanded')) {
         fr.style.height = Math.ceil(h) + 'px';
-        break;
       }
+    } else if (ev.data.type === 'pi-toggle-expand' && fig) {
+      toggleExpandFigure(fig);
+    } else if (ev.data.type === 'pi-collapse' && fig) {
+      toggleExpandFigure(fig, false);
     }
   });
+
+  if ('ResizeObserver' in window) new ResizeObserver(layoutWideFigures).observe(document.documentElement);
+  window.addEventListener('resize', layoutWideFigures);
+  window.addEventListener('load', layoutWideFigures);
+  layoutWideFigures();
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
