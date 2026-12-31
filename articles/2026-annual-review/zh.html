@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../../favicon.ico?v=fold" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../../assets/appearance.js"></script>
+  <meta name="author" content="再拆一层">
+  <meta name="description" content="站在 2026 年的最后一天回头看，有人抽干整年利润把摩天大楼推向云端，有人在潮水漫过城墙前断臂求生，而身处浪潮里的每一个人，都在打磨脚下那朵能带自己穿云破浪的“筋斗云”。">
+  <meta property="og:title" content="AGI 浪潮里的 2026 与 2027">
+  <meta property="og:description" content="巨头扩地基、城墙迎潮水、个体打磨穿云破浪的筋斗云，内置可拖拽旋转的三维全景时代图景。">
+  <meta property="og:image" content="https://levinesjob.github.io/assets/annual-2026-cover.webp">
+  <meta property="og:image:alt" content="“AGI 浪潮里的 2026 与 2027”封面，暮色海堤与巨浪之上耸立玻璃幕墙高楼，暖金云团升向夜空单星。">
+  <link rel="alternate" hreflang="zh-CN" href="https://levinesjob.github.io/articles/2026-annual-review/zh.html">
+  <link rel="alternate" hreflang="en" href="https://levinesjob.github.io/articles/2026-annual-review/">
+  <title>AGI 浪潮里的 2026 与 2027 · 再拆一层</title>
+  <style>
+    :root{--paper:#faf9f6;--ink:#17252b;--sub:#46575c;--muted:#516367;--line:#cbd0cd;--accent:#155b53;--serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--sans:"Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:1.3rem;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 var(--sans);overflow-wrap:break-word}
+    a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:3px solid #0f796c;outline-offset:4px}
+    .skip{position:absolute;top:-5rem;left:1rem;background:white;padding:.6rem 1rem;z-index:3}
+    .skip:focus{top:.5rem}
+    .wrap{max-width:1160px;margin:auto;padding:0 44px}
+    .mast{display:flex;align-items:center;justify-content:space-between;padding:18px 0 15px;border-bottom:2px solid var(--ink)}
+    .brand{display:inline-flex;align-items:center;gap:10px;font:700 22px/1.2 var(--serif);color:var(--ink);letter-spacing:.06em;text-decoration:none}
+    .brand img{width:36px;height:36px;border-radius:50%}
+    .mast-actions{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font:14px/1.3 var(--sans)}
+    .hero{display:block;padding:34px 0 24px;border-bottom:1px solid var(--line)}
+    .cover-intro{display:block}
+    .kicker{font:600 13px/1.6 var(--mono);letter-spacing:.11em;color:var(--accent);margin:0 0 12px}
+    h1,h2,h3{font-family:var(--serif);text-wrap:pretty}
+    h1{font-size:clamp(35px,3.7vw,52px);line-height:1.25;letter-spacing:-.035em;margin:0}
+    .byline{margin:12px 0 0;color:var(--muted);font-size:14px}
+    time{font-family:var(--mono);font-size:.95em}
+    .body-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:40px 0 60px;align-items:start}
+    .toc{position:sticky;top:26px;padding:4px 3px 18px 0;max-height:calc(100vh - 52px);overflow-y:auto;z-index:1}
+    .toc ul,.mobile-toc ul{list-style:none;padding:0;margin:0}
+    .toc li+li{margin-top:14px}
+    .mobile-toc li+li{margin-top:11px}
+    .toc a,.mobile-toc a{display:block;color:var(--sub);font:14px/1.55 var(--sans);text-decoration:none}
+    .toc a:hover,.mobile-toc a:hover{text-decoration:underline}
+    .toc a[aria-current="location"]{color:var(--accent);font-weight:700}
+    .mobile-toc{display:none}
+    .mobile-toc summary{font:700 15px/1.5 var(--sans);margin:0;cursor:pointer;color:var(--accent);width:fit-content}
+    article{min-width:0;max-width:790px}
+    article section{padding:0 0 34px;scroll-margin-top:18px}
+    article section+section{padding-top:34px;border-top:1px solid var(--line)}
+    .lead-block{padding-bottom:26px}
+    .lead-block p{font-size:1.1em;line-height:1.8}
+    h2{font-size:clamp(25px,2.5vw,35px);line-height:1.45;letter-spacing:-.025em;margin:0 0 20px}
+    article p{margin:14px 0;max-width:39em}
+    strong{font-weight:700;color:#152d30}
+    .focus-word{font-family:var(--serif);font-size:1.25em;font-weight:700;color:var(--accent);margin:18px 0}
+    figure{margin:23px 0}
+    figure img{display:block;width:100%;height:auto;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:4px}
+    .image-btn{display:block;cursor:zoom-in;border:0;background:transparent;padding:0;width:100%;color:inherit}
+    figcaption{margin:8px 0 0;font:14px/1.65 var(--sans);color:var(--muted)}
+    .interactive-live{position:relative;z-index:6;background:var(--paper);padding:12px 0;margin:28px 0}
+    .interactive-frame-wrap{width:100%;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:6px;background:var(--paper);overflow:hidden}
+    .interactive-frame-wrap.is-pan{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .interactive-live iframe{display:block;width:100%;height:560px;border:0;background:var(--paper)}
+    .interactive-frame-wrap.is-pan iframe{width:1360px !important;max-width:none !important}
+    .interactive-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-top:9px}
+    .interactive-live figcaption span{flex:1 1 24em}
+    .interactive-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;white-space:nowrap}
+    .interactive-pan-btn,.interactive-expand-btn{font:600 13px/1.3 var(--sans);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:5px;padding:4px 10px;cursor:pointer}
+    .interactive-pan-btn:hover,.interactive-expand-btn:hover{background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
+    .interactive-pan-btn[hidden]{display:none}
+    .interactive-open{white-space:nowrap;font-weight:600;font-size:13px}
+    .interactive-backdrop{position:fixed;inset:0;background:rgb(8 14 13 / .76);z-index:998}
+    .interactive-backdrop[hidden]{display:none}
+    .interactive-live.is-expanded{position:fixed !important;inset:12px !important;width:auto !important;height:calc(100dvh - 24px) !important;margin:0 !important;padding:12px 16px !important;z-index:1000 !important;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 80px rgb(0 0 0 / .5);display:flex;flex-direction:column;gap:8px}
+    .interactive-live.is-expanded .interactive-frame-wrap{flex:1 1 auto;min-height:0;overflow:hidden !important}
+    .interactive-live.is-expanded iframe{width:100% !important;height:100% !important}
+    .interactive-live.is-expanded figcaption{margin-top:0;flex:0 0 auto}
+    @media(max-width:580px){
+      .interactive-live.is-expanded{inset:6px !important;height:calc(100dvh - 12px) !important;padding:8px !important}
+    }
+    blockquote{margin:28px 0 20px;padding:10px 0 10px 22px;border-left:3px solid var(--accent);font:20px/1.75 var(--serif)}
+    blockquote p{margin:0;font-weight:700}
+    blockquote cite{display:block;font:14px/1.6 var(--sans);color:var(--muted);margin-top:10px;font-style:normal}
+    .end{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:2px solid var(--ink);padding:20px 0 32px;font-size:14px}
+    dialog{max-width:96vw;max-height:94vh;border:1px solid #a1aba9;padding:0;background:var(--paper);color:var(--ink)}
+    dialog::backdrop{background:rgb(9 20 24 / .8)}
+    .viewer-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:12px;font-size:14px;border-bottom:1px solid var(--line)}
+    .viewer-bar button{font:inherit;padding:4px 10px;background:var(--paper);color:var(--accent);border:1px solid var(--line);cursor:pointer}
+    .viewer-controls{display:flex;flex-shrink:0;gap:6px}
+    .viewer-scroll{overflow:auto;max-width:92vw;max-height:77vh}
+    .viewer-scroll img{display:block;max-width:100%;max-height:75vh;width:auto;height:auto;margin:auto}
+    .viewer-scroll.zoomed img{max-width:none;max-height:none}
+    @media(max-width:820px){
+      .wrap{padding:0 24px}.body-grid{display:block;padding:22px 0 38px}
+      .toc{display:none}.mobile-toc{display:block;border-bottom:1px solid var(--line);margin-bottom:26px;padding:0 0 15px}
+      .mobile-toc ul{margin-top:14px}
+      .interactive-live{width:100%;margin-inline:0}
+      .interactive-live iframe{height:430px}
+    }
+    @media(max-width:580px){
+      body{font-size:17px;line-height:1.85}.wrap{padding:0 17px}.mast{padding:12px 0}
+      .brand{font-size:20px}.brand img{width:31px;height:31px}.hero{padding:25px 0 18px}
+      h1{font-size:clamp(28px,7.6vw,42px)}.kicker{font-size:12px;margin-bottom:9px}.byline{font-size:13px}
+      h2{font-size:24px}figcaption{font-size:13px}
+      article section{padding-bottom:24px}article section+section{padding-top:25px}
+      blockquote{font-size:17px;padding-left:15px}.end{padding-bottom:24px}
+    }
+    @media(max-width:400px){.mast{gap:8px;flex-wrap:wrap}.mast-actions{margin-left:auto}}
+    @media print{
+      .wrap{max-width:none;padding:0}.toc,.mobile-toc,.skip,.end>a,dialog{display:none}
+      .body-grid{display:block}body{background:white;font-size:11pt}article{max-width:none}article p{max-width:none}
+      figure,blockquote{break-inside:avoid}h2{break-after:avoid}
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/article-reading.css">
+  <style>@media(max-width:680px){.hero .cover-intro>div{display:block}.hero .byline{max-inline-size:none;text-align:left;margin-top:10px}}</style>
+  <link rel="stylesheet" href="../../assets/appearance.css">
+</head>
+<body id="top">
+<a class="skip" href="#feeling-2026">跳到正文</a>
+<div class="wrap">
+  <header class="mast">
+    <a href="../../zh.html" class="brand" aria-label="再拆一层"><img src="../../assets/mark.webp" width="36" height="36" alt="">再拆一层</a>
+    <div class="mast-actions">
+      <div class="page-tools">
+        <a href="index.html" hreflang="en" lang="en" title="Switch to English"><img src="../../assets/language.svg" alt="Switch to English" width="18" height="18"></a>
+        <button type="button" data-theme-switch data-light="切换到浅色主题" data-dark="切换到深色主题" hidden></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <header class="hero">
+      <div class="cover-intro">
+        <div>
+          <p class="kicker" lang="en">2026 REFLECTIONS &nbsp;/&nbsp; 2027 OUTLOOK</p>
+          <h1>AGI 浪潮里的 2026 与 2027</h1>
+          <p class="byline"><time datetime="2026-12-31">2026.12.31</time> · 全文约 2,100 字 · 预计阅读 5 分钟</p>
+        </div>
+      </div>
+    </header>
+    <div class="body-grid" id="contents">
+      <nav class="toc" aria-label="文章目录"><ul><li><a href="#feeling-2026">2026 的感受</a></li><li><a href="#looking-2027">我眼中的 2027</a></li></ul></nav>
+      <details class="mobile-toc"><summary aria-label="文章目录" title="文章目录"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg></summary><nav aria-label="文章目录"><ul><li><a href="#feeling-2026">2026 的感受</a></li><li><a href="#looking-2027">我眼中的 2027</a></li></ul></nav></details>
+      <article aria-label="AGI 浪潮里的 2026 与 2027">
+<div class="lead-block">
+<p>站在 2026 年的最后一天回头看，这一年的 AI 圈早已过了光靠发布会刷分就能赢得掌声的阶段，变成了一场拼地基、拼现金流、拼真实闭环的生存排位赛。</p>
+<p>有人抽干整年利润把摩天大楼推向云端，有人在潮水漫过城墙前断臂求生，而身处浪潮里的每一个人，都在打磨脚下那朵能带自己穿云破浪的“筋斗云”。</p>
+</div>
+
+<section id="feeling-2026">
+<h2>2026 的感受</h2>
+<p>这一年最直观的感受，是各大巨头依然像春笋一样拼命向上拔节，把各自的大楼建得更高，争相去摘名为 AGI 的那颗明星。能力边界从百万上下文、代码推理与自主智能体，一路向上生长到物理机器人、生命科学与太空算力；伴随着年中 SpaceX 与年底 Anthropic 先后创下八百多亿与上千亿美元的史诗级上市纪录，每一座摩天大楼都在把塔尖推向新的高度。</p>
+<p>每一方巨头都占据着各自的势力版图，有的跨界包揽，有的单点起家。但楼要建得更高，底下就需要更庞大的地基——2026 年，北美四大云厂（亚马逊、谷歌、Meta、微软）几乎抽干了整年的自由现金流，把数千亿美元资本开支、吉瓦级电力与上万亿美元的长期算力租约全部砸进地基里。地基越扩越宽，不可避免地撞上了彼此的边界：造火箭与星链的 SpaceX 先并入马斯克旗下的 xAI（Grok 大模型），随后又以 600 亿美元买下代码编辑器 Cursor；卖算力芯片的英伟达反手签下约 119 亿美元现金协议，拟将全球最大开源社区 Hugging Face 收入囊中——做云的、造车的、写软件的与卖芯片的领地，在这一年彻底短兵相接。</p>
+<p>当然，边界扩张之处既会撞成红海，也会推开一片尚未定型的蓝海。在这片蓝海中，星星点点冒出许多新鲜的公司，各自向上生长。单看最火热的具身智能与人形机器人赛道，截至 2026 年国内相关整机与大脑企业就已突破 400 家，仅上半年便涌入 300 多笔融资、吸金超 900 亿元，智元、银河通用、千寻智能、自变量以及新创立的它石智航、原力灵机等轮番登场；海外同样有估值冲上 206 亿美元的 Physical Intelligence、390 亿美元的 Figure AI 与 140 亿美元的 Skild AI 同台竞逐。</p>
+<p>但经历过 2026 年的全面去泡沫——大批热门评测基准（如代码权威榜 SWE-bench Verified、机器人众包盲测榜 RoboArena）相继因题目漏洞或刷榜争议被迫弃用重修，连曾经惊艳世界的视频生成模型 Sora 也在这一年关停谢幕——光靠刷静态榜单或放炫酷演示视频已经立不住了。真正凭顽强地基站稳脚跟的公司，全靠经得起检验的真实闭环：比如不靠地方“数采中心”凑流水、凭工业三维视觉稳拿 64.8% 毛利的梅卡曼德，用 2.2 亿英里实测让瑞士再保险核出人身伤害理赔骤降 95.2% 的 Waymo，仅靠 30 亿激活参数就在桌面操作上挑落大模型的法国初创 H Company，以及把 AI 新药推进三期临床与新药获批的生物计算公司。相反，随着 Anthropic 的 Claude Code、OpenAI 的 Codex 与谷歌 Gemini 把编程、深度研究与界面操作直接收进官方底座，那些只套一层提示词界面的薄套壳应用（如曾估值上亿美元的自然语言建站明星 Anything 关停核心产品），或堆砌臃肿外置脚手架却只徒增数倍调用成本的新玩家，瞬间遭到大厂外溢能量的吞没；就连曾红极一时的独立 AI 编程编辑器 Windsurf，也在巨头夹击与并购波折后告别独立品牌，并入 Cognition 改名为 Devin Desktop。</p>
+<p>与此同时，老牌巨头凭借着昔日筑起的城墙优势，抵御着外来的一轮轮侵袭洪水。在生成成本趋近于零、智能体自主攻防与供应链风险陡增的 2026 年，只要潮水还没有漫过台积电的 2 纳米先进制程、微软与苹果的操作系统及企业终端生态、或是谷歌与头部云厂的分发及合规城墙高度，墙内的员工便依然安稳。可有些公司的城墙并非足够牢固——不管是靠信息差吃饭的传统软件，还是高杠杆举债的算力二房东与纯流量陪聊应用——这股浪潮正一波一波侵蚀掉它们的造血能力，不断撕开伤口，迫使它们转型。转型速度快的，及时收紧边界、砍掉失血业务，或借巨头联姻断臂求生：比如 Meta、月之暗面、智谱、阿里与 Mistral 纷纷在旗舰开放权重上增设商业转售门槛或安全审查红线以堵住云端套利，苹果在新帅交接之际果断联手谷歌引入 Gemini 重塑端侧 Siri，李飞飞创立的 World Labs 也在高算力消耗周期里以 82 亿美元换股并入 AMD，借芯片巨头的算力底座站稳身位；而转型速度慢、现金流又难以为继的，城墙被直接冲破——曾估值数十亿美元的陪聊独角兽 Character.AI 在今年 10 月申请破产保护、最终仅以两千多万美元现金被拍卖清算，背负百亿扩张计划的欧洲算力新贵 Nscale 也因半年巨亏超 10 亿美元、项目融资未能闭环，在年底被迫暂停核心算力园区施工。</p>
+
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="高楼地基、城墙洪水与个体筋斗云的三维时代图景" data-base-src="media/01-agi-tide-landscape-3d.html" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>三维交互时代图景：</strong>可拖拽旋转场景，点击顶部按钮在「全景总览」「高楼扩地基」「城墙与潮水」「筋斗云破浪」四个视角之间切换，并随页面自动切换深浅主题。</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 原大横滑</button><button type="button" class="interactive-expand-btn">⛶ 页内全屏</button><a class="interactive-open" data-base-src="media/01-agi-tide-landscape-3d.html" href="media/01-agi-tide-landscape-3d.html" target="_blank" rel="noopener">新窗口打开 ↗</a></span></figcaption></figure>
+
+<p>而在高楼、城墙与洪水之间，每个从业者脚下都有一朵自己的“筋斗云”。</p>
+<p>当 AI 生成的代码与方案在 2026 年开始成倍淤积、人工审查与真实验证反倒成了最紧俏的瓶颈，一个人脚下的筋斗云，早已不再是重复搬砖的手速，而是定义真问题、兜底验证闭环与驾驭极简工具的硬本事。高墙深处无忧无虑的筋斗云，久不迎风，不太需要锻炼；水深火热旁的筋斗云，一个浪头打来就有可能被冲落下去，亟待修复；处在侵蚀边缘的人，则在奋力打磨着自己的筋斗云。有的人筋斗云足够厉害，乘风直上大厂核心高层，实现自己的华丽转身；也有人凭借扎实的筋斗云，踩着趁手的极简智能体工具飞向远处的滩涂，亲手打桩筑基、开枝散叶，建立起自己的商业帝国。</p>
+<p>大厂顶尖楼层上的那群人，也在夜以继日地追逐着 AGI 的星辰。这个时代是奔向 AGI 的时代，也是顶尖科研人员燃烧自身、强大 AGI 的时代。在这一年，受限的自我进化第一次跨过了零点，侵入式脑机接口与基因细胞大模型也让硅基算力与碳基生命贴得更近——每一次突破都在加速下一次突破的到来，更紧密地连接起碳基智能与硅基智能，为 2045 的奇点时刻献祭出自己的心血与力量；他们也通过自身的影响力，不断刷新身边人乃至世界范围内对 AGI 能力的认知，加速吸引着更多人为此投入、乐此不疲。</p>
+<p>也许 AI 真是那个美丽的愿景，是人类社会、资本社会或科学探索所追逐的最终目的；也许人生的目的，本就是在漫长的历史长河中，让自己或长或短地——</p>
+<p class="focus-word">绚烂</p>
+<p>一回。</p>
+</section>
+
+<section id="looking-2027">
+<h2>我眼中的 2027</h2>
+<p>红海的竞争，总会迫使领先的一方埋头加速构筑算力、电力、生态与合规的高墙壁垒；也会逼着掉队的一方断臂求生，告别纯数字业务的同质化消耗，去真实物理世界的实时闭环与尚未定型的深水区开拓蓝海、弯道超车。</p>
+<p>当万亿级资本账单的折旧大考、算力地缘新规与真实世界一倍速时钟的检验在 2027 年同时压下来，这个洗牌速度只会越来越快，每一轮浪潮与节拍都会随着 AGI 的齿轮加速转动。</p>
+<p>新的一年，依然会有星星点点的人从大厂纵身跃入那片蓝色大海，开始描绘独属自己一方的宏伟蓝图；也依然会受着巨头余波与周遭潮汐的影响，被加速冲刷，或乘浪崛起。</p>
+<p>希望大家都能驾着自己心仪的筋斗云，享受独属于自己的绚烂人生。</p>
+<blockquote>
+<p>“We can only see a short distance ahead, but we can see plenty there that needs to be done.”</p>
+<cite>-- Alan M. Turing, <em>Computing Machinery and Intelligence</em>, 1950</cite>
+</blockquote>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="end"><a href="../../zh.html">再拆一层</a><a href="#top">回到文章开头 ↑</a></footer>
+</div>
+<div class="interactive-backdrop" id="interactive-backdrop" hidden></div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><span id="viewer-title">查看配图</span><div class="viewer-controls"><button type="button" id="size-toggle" aria-pressed="false">原大查看</button><button type="button" id="viewer-close" autofocus>关闭</button></div></div>
+  <div class="viewer-scroll"><img alt="" id="viewer-image"></div>
+</dialog>
+<script>
+  const isPaperTheme = () => document.documentElement.dataset.theme !== 'dark';
+  const uiTxt = { expand: '⛶ 页内全屏', collapse: '✕ 退出全屏', panOn: '🔍 原大横滑', panOff: '↔ 适应宽度' };
+  const articleEl = document.querySelector('article');
+  const liveFigures = Array.from(document.querySelectorAll('figure.interactive-live'));
+  const liveFrames = Array.from(document.querySelectorAll('iframe.interactive-app'));
+  const openLinks = Array.from(document.querySelectorAll('a.interactive-open'));
+  const backdrop = document.getElementById('interactive-backdrop');
+  let expandedFig = null;
+
+  function buildEmbedUrl(base, embed) {
+    const u = new URL(base, location.href);
+    if (embed) u.searchParams.set('embed', '1');
+    if (isPaperTheme()) {
+      u.searchParams.set('paper', '1');
+      u.searchParams.set('theme', 'light');
+    } else {
+      u.searchParams.delete('paper');
+      u.searchParams.delete('theme');
+    }
+    return u.href;
+  }
+
+  function layoutWideFigures() {
+    const clientW = document.documentElement.clientWidth || window.innerWidth;
+    const artLeft = articleEl ? Math.round(articleEl.getBoundingClientRect().left) : 0;
+    const hidePan = clientW >= 1400;
+    for (const fig of liveFigures) {
+      const panBtn = fig.querySelector('.interactive-pan-btn');
+      const wrap = fig.querySelector('.interactive-frame-wrap');
+      if (panBtn) {
+        panBtn.hidden = hidePan || fig.classList.contains('is-expanded');
+        if (hidePan && wrap && wrap.classList.contains('is-pan')) {
+          wrap.classList.remove('is-pan');
+          panBtn.textContent = uiTxt.panOn;
+        }
+      }
+      if (fig.classList.contains('is-expanded')) {
+        fig.style.width = '';
+        fig.style.marginLeft = '';
+        continue;
+      }
+      if (clientW > 820) {
+        const w = Math.min(1180, clientW - 48);
+        fig.style.width = w + 'px';
+        fig.style.marginLeft = (Math.round((clientW - w) / 2) - artLeft) + 'px';
+      } else {
+        fig.style.width = '';
+        fig.style.marginLeft = '';
+      }
+    }
+  }
+
+  function toggleExpandFigure(fig, forceState) {
+    if (!fig) return;
+    const willExpand = typeof forceState === 'boolean' ? forceState : !fig.classList.contains('is-expanded');
+    if (willExpand && expandedFig && expandedFig !== fig) toggleExpandFigure(expandedFig, false);
+    fig.classList.toggle('is-expanded', willExpand);
+    const wrap = fig.querySelector('.interactive-frame-wrap');
+    const fr = fig.querySelector('iframe.interactive-app');
+    const expBtn = fig.querySelector('.interactive-expand-btn');
+    const panBtn = fig.querySelector('.interactive-pan-btn');
+    if (willExpand) {
+      expandedFig = fig;
+      if (wrap && wrap.classList.contains('is-pan')) {
+        wrap.classList.remove('is-pan');
+        if (panBtn) panBtn.textContent = uiTxt.panOn;
+      }
+      if (backdrop) backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (expBtn) expBtn.textContent = uiTxt.collapse;
+      if (panBtn) panBtn.hidden = true;
+      fig.style.width = '';
+      fig.style.marginLeft = '';
+      if (fr) {
+        mountFrame(fr);
+        fr.style.height = '';
+      }
+    } else {
+      if (expandedFig === fig) expandedFig = null;
+      if (backdrop) backdrop.hidden = true;
+      document.body.style.overflow = '';
+      if (expBtn) expBtn.textContent = uiTxt.expand;
+      if (fr && fr.dataset.inlineHeight) fr.style.height = fr.dataset.inlineHeight + 'px';
+      layoutWideFigures();
+    }
+  }
+
+  for (const fig of liveFigures) {
+    const expBtn = fig.querySelector('.interactive-expand-btn');
+    const panBtn = fig.querySelector('.interactive-pan-btn');
+    const wrap = fig.querySelector('.interactive-frame-wrap');
+    if (expBtn) expBtn.addEventListener('click', () => toggleExpandFigure(fig));
+    if (panBtn && wrap) {
+      panBtn.addEventListener('click', () => {
+        const on = wrap.classList.toggle('is-pan');
+        panBtn.textContent = on ? uiTxt.panOff : uiTxt.panOn;
+      });
+    }
+  }
+  if (backdrop) backdrop.addEventListener('click', () => { if (expandedFig) toggleExpandFigure(expandedFig, false); });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && expandedFig) toggleExpandFigure(expandedFig, false);
+  });
+
+  function syncThemeToEmbeds() {
+    const paper = isPaperTheme();
+    for (const a of openLinks) {
+      if (a.dataset.baseSrc) a.href = buildEmbedUrl(a.dataset.baseSrc, false);
+    }
+    for (const fr of liveFrames) {
+      if (fr.contentWindow && fr.dataset.loaded === '1') {
+        fr.contentWindow.postMessage({ type: 'pi-theme', paper }, '*');
+      }
+    }
+  }
+
+  function mountFrame(fr) {
+    if (fr.dataset.loaded === '1') return;
+    fr.dataset.loaded = '1';
+    if (location.protocol === 'file:') fr.sandbox.add('allow-same-origin');
+    fr.src = buildEmbedUrl(fr.dataset.baseSrc, true);
+  }
+
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || typeof ev.data !== 'object') return;
+    const fr = liveFrames.find((f) => ev.source === f.contentWindow);
+    if (!fr) return;
+    const fig = fr.closest('figure.interactive-live');
+    if (ev.data.type === 'pi-embed-resize') {
+      const h = Number(ev.data.height);
+      if (!Number.isFinite(h) || h < 120 || h > 2400) return;
+      fr.dataset.inlineHeight = String(Math.ceil(h));
+      if (fig && !fig.classList.contains('is-expanded')) {
+        fr.style.height = Math.ceil(h) + 'px';
+      }
+    }
+  });
+
+  if ('ResizeObserver' in window) new ResizeObserver(layoutWideFigures).observe(document.documentElement);
+  window.addEventListener('resize', layoutWideFigures);
+  window.addEventListener('load', layoutWideFigures);
+  layoutWideFigures();
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        mountFrame(entry.target);
+      }
+    }, { rootMargin: '650px 0px' });
+    liveFrames.forEach((fr) => io.observe(fr));
+  } else {
+    liveFrames.forEach(mountFrame);
+  }
+
+  if ('MutationObserver' in window) {
+    new MutationObserver(syncThemeToEmbeds).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+  }
+  syncThemeToEmbeds();
+
+  const mobileMenu = document.querySelector('.mobile-toc');
+  mobileMenu.querySelector('nav').addEventListener('click', e => {
+    if (e.target.closest('a')) mobileMenu.open = false;
+  });
+  if ('IntersectionObserver' in window) {
+    const links = new Map(Array.from(document.querySelectorAll('.toc a'), a => [a.hash.slice(1), a]));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links.values()) link.removeAttribute('aria-current');
+        links.get(entry.target.id)?.setAttribute('aria-current', 'location');
+      }
+    }, { rootMargin: '-4% 0px -65% 0px' });
+    document.querySelectorAll('article section').forEach(section => observer.observe(section));
+  }
+</script>
+</body>
+</html>

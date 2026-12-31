@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>高楼、洪水与筋斗云：2026–2027 时代图景</title>
+  <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/viz3d_core.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  "use strict";
+
+  const qs = new URLSearchParams(location.search || "");
+  const isEn = qs.get("lang") === "en";
+  if (isEn) document.documentElement.lang = "en";
+  document.title = isEn
+    ? "Towers, Floods & Somersault Clouds: 2026–2027 Landscape"
+    : "高楼、洪水与筋斗云：2026–2027 时代图景";
+
+  const STEPS = isEn
+    ? [
+        { label: "Panorama" },
+        { label: "Towers & Base" },
+        { label: "Walls & Tide" },
+        { label: "Cloud Trajectories" },
+      ]
+    : [
+        { label: "全景总览" },
+        { label: "高楼扩地基" },
+        { label: "城墙与潮水" },
+        { label: "筋斗云破浪" },
+      ];
+
+  const POSES = [
+    { azim: -0.28, elev: 0.34, dist: 11.4, tx: 0.45, ty: 1.55, tz: 0.0 },
+    { azim: -0.50, elev: 0.30, dist: 9.4,  tx: -1.95, ty: 2.05, tz: -0.1 },
+    { azim: -0.14, elev: 0.38, dist: 7.9,  tx: 0.55,  ty: 0.95, tz: 0.35 },
+    { azim: 0.28,  elev: 0.32, dist: 8.1,  tx: 2.20,  ty: 1.45, tz: 0.15 },
+  ];
+
+  const STEP_LABELS = [
+    isEn
+      ? [
+          { pos: [-2.2, 4.30, -0.6], text: "AGI Star · 2045 Horizon", tone: "amber", ox: 128, oy: -8 },
+          { pos: [-2.85, 1.35, 0.45], text: "Big-Tech Towers · Compute Base", tone: "blue", ox: -36, oy: 48 },
+          { pos: [0.35, 1.65, -0.65], text: "Moats vs. Rising Flood", tone: "accent", ox: 10, oy: -42 },
+          { pos: [3.65, 1.65, 0.3], text: "Somersault Clouds · New Shores", tone: "amber", ox: 28, oy: -52 },
+        ]
+      : [
+          { pos: [-2.2, 4.30, -0.6], text: "AGI 星辰 · 2045 奇点", tone: "amber", ox: 124, oy: -8 },
+          { pos: [-2.85, 1.35, 0.45], text: "巨头摩天楼 · 算力电力地基", tone: "blue", ox: -32, oy: 48 },
+          { pos: [0.35, 1.65, -0.65], text: "护城墙 · 涨潮洪水", tone: "accent", ox: 8, oy: -42 },
+          { pos: [3.65, 1.65, 0.3], text: "个体筋斗云 · 滩涂筑基", tone: "amber", ox: 24, oy: -52 },
+        ],
+    isEn
+      ? [
+          { pos: [-2.2, 4.20, -0.55], text: "SpaceX & Anthropic IPO Peaks", tone: "amber", ox: 145, oy: 2 },
+          { pos: [-2.95, 0.42, 0.95], text: "Hyperscaler Cash Flow → Compute", tone: "accent", ox: -16, oy: 40 },
+          { pos: [-1.15, 0.72, 0.55], text: "Cross-Domain M&A Collision", tone: "red", ox: 118, oy: 6 },
+        ]
+      : [
+          { pos: [-2.2, 4.20, -0.55], text: "SpaceX · Anthropic 上市冲顶", tone: "amber", ox: 140, oy: 2 },
+          { pos: [-2.95, 0.42, 0.95], text: "四大云厂现金流砸入地基", tone: "accent", ox: -16, oy: 40 },
+          { pos: [-1.15, 0.72, 0.55], text: "跨界并购 · 领地短兵相接", tone: "red", ox: 118, oy: 6 },
+        ],
+    isEn
+      ? [
+          { pos: [0.05, 1.65, -0.85], text: "2nm Silicon & OS Fortress", tone: "blue", ox: -28, oy: -38 },
+          { pos: [1.35, 1.48, 1.15], text: "Verified Closed-Loop Survivors", tone: "accent", ox: 116, oy: -12 },
+          { pos: [0.22, 0.38, 1.35], text: "Thin Wrappers & Debt Casualties", tone: "red", ox: -42, oy: 52 },
+        ]
+      : [
+          { pos: [0.05, 1.65, -0.85], text: "2nm 制程 · 系统生态高墙", tone: "blue", ox: -24, oy: -38 },
+          { pos: [1.35, 1.48, 1.15], text: "真实验证闭环扎稳深桩", tone: "accent", ox: 112, oy: -12 },
+          { pos: [0.22, 0.38, 1.35], text: "薄套壳淹没 · 高杠杆断链", tone: "red", ox: -42, oy: 52 },
+        ],
+    isEn
+      ? [
+          { pos: [2.25, 2.02, 0.08], text: "Problem Framing & Verification", tone: "amber", ox: 0, oy: -48 },
+          { pos: [0.32, 2.92, -0.45], text: "Ascend to Core Leadership", tone: "blue", ox: 0, oy: -42 },
+          { pos: [3.85, 0.72, 0.48], text: "Minimal Tools · Build on New Shores", tone: "accent", ox: -16, oy: 50 },
+        ]
+      : [
+          { pos: [2.25, 2.02, 0.08], text: "定义真问题 · 兜底验证", tone: "amber", ox: 0, oy: -48 },
+          { pos: [0.32, 2.92, -0.45], text: "乘风直上核心高层", tone: "blue", ox: 0, oy: -42 },
+          { pos: [3.85, 0.72, 0.48], text: "极简工具 · 滩涂建商业版图", tone: "accent", ox: -16, oy: 50 },
+        ],
+  ];
+
+  const api = window.Viz3DCore.mountShell({
+    title: isEn ? "2026–2027 · Towers, Floods & Clouds" : "2026–2027 · 高楼、洪水与筋斗云",
+    steps: STEPS,
+    onStep(idx) {
+      activeStep = idx;
+      orbit.setPose(POSES[idx]);
+      updateVisualState(idx);
+      renderAll();
+    },
+    onTheme(th) {
+      applySceneTheme(th);
+      renderAll();
+    },
+    onReset() {
+      orbit.setPose(POSES[activeStep]);
+      renderAll();
+    },
+  });
+
+  if (isEn) {
+    const btns = Array.from(document.querySelectorAll(".vz-actions .vz-btn"));
+    if (btns[0]) btns[0].textContent = api.getTheme().name === "dark" ? "Light Paper" : "Dark View";
+    if (btns[1]) btns[1].textContent = "Reset View";
+  }
+
+  let activeStep = api.getStep();
+  let animPhase = 0;
+
+  // Setup Three scene
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 100);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.domElement.style.display = "block";
+  renderer.domElement.style.width = "100%";
+  renderer.domElement.style.height = "100%";
+  api.stage.insertBefore(renderer.domElement, api.overlay);
+
+  // Lights
+  const hemiLight = new THREE.HemisphereLight(0xdff5ee, 0x0e181b, 0.92);
+  scene.add(hemiLight);
+  const dirLight = new THREE.DirectionalLight(0xfff1dc, 1.08);
+  dirLight.position.set(5.5, 9.0, 6.2);
+  scene.add(dirLight);
+  const rimLight = new THREE.DirectionalLight(0x5dc59e, 0.58);
+  rimLight.position.set(-7.0, 4.5, -5.0);
+  scene.add(rimLight);
+  const starPoint = new THREE.PointLight(0xf0c070, 1.4, 14);
+  starPoint.position.set(-2.2, 4.3, -0.6);
+  scene.add(starPoint);
+
+  // Base ground grid + subtle water plane
+  const gridGroup = new THREE.Group();
+  let gridHelper = new THREE.GridHelper(16, 32, 0x26383e, 0x162428);
+  gridHelper.position.y = -0.02;
+  gridGroup.add(gridHelper);
+  scene.add(gridGroup);
+
+  const floorGeo = new THREE.PlaneGeometry(18, 12);
+  const floorMat = new THREE.MeshStandardMaterial({
+    color: 0x0e181b, roughness: 0.92, metalness: 0.08, transparent: true, opacity: 0.95,
+  });
+  const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+  floorMesh.rotation.x = -Math.PI / 2;
+  floorMesh.position.y = -0.03;
+  scene.add(floorMesh);
+
+  // Materials bucket for step/theme highlighting
+  const mats = {
+    towerMain: new THREE.MeshStandardMaterial({ color: 0x1f4f59, emissive: 0x0c2c33, roughness: 0.32, metalness: 0.55 }),
+    towerTall: new THREE.MeshStandardMaterial({ color: 0x1a685b, emissive: 0x0d3c34, roughness: 0.28, metalness: 0.52 }),
+    towerSide: new THREE.MeshStandardMaterial({ color: 0x2a4557, emissive: 0x102230, roughness: 0.38, metalness: 0.5 }),
+    towerEdge: new THREE.LineBasicMaterial({ color: 0x6dd6b3, transparent: true, opacity: 0.72 }),
+    basePadA: new THREE.MeshStandardMaterial({ color: 0x165b4c, emissive: 0x0a3028, roughness: 0.42, metalness: 0.35, transparent: true, opacity: 0.9 }),
+    basePadB: new THREE.MeshStandardMaterial({ color: 0x2a4f6e, emissive: 0x122638, roughness: 0.42, metalness: 0.35, transparent: true, opacity: 0.88 }),
+    collisionRing: new THREE.MeshBasicMaterial({ color: 0xe8806d, transparent: true, opacity: 0.85, side: THREE.DoubleSide }),
+    starCore: new THREE.MeshStandardMaterial({ color: 0xf6cf7c, emissive: 0xe5a43b, emissiveIntensity: 0.95, roughness: 0.18, metalness: 0.35 }),
+    starHalo: new THREE.MeshBasicMaterial({ color: 0xe5b673, transparent: true, opacity: 0.48 }),
+    beamMat: new THREE.MeshBasicMaterial({ color: 0xf0c070, transparent: true, opacity: 0.24, depthWrite: false }),
+    wallStrong: new THREE.MeshStandardMaterial({ color: 0x3b5863, emissive: 0x11252b, roughness: 0.46, metalness: 0.32 }),
+    wallInner: new THREE.MeshStandardMaterial({ color: 0x4b7785, emissive: 0x18323a, roughness: 0.36, metalness: 0.42 }),
+    wallBroken: new THREE.MeshStandardMaterial({ color: 0x4c403e, emissive: 0x241210, roughness: 0.7, metalness: 0.12 }),
+    casualty: new THREE.MeshStandardMaterial({ color: 0x5c3631, emissive: 0x2e130f, roughness: 0.65, metalness: 0.16 }),
+    water: new THREE.MeshStandardMaterial({ color: 0x12666e, emissive: 0x062d33, roughness: 0.24, metalness: 0.32, transparent: true, opacity: 0.56, side: THREE.DoubleSide }),
+    waterWire: new THREE.MeshBasicMaterial({ color: 0x5dc59e, wireframe: true, transparent: true, opacity: 0.18 }),
+    pilePillar: new THREE.MeshStandardMaterial({ color: 0x159a77, emissive: 0x0b4c3b, roughness: 0.28, metalness: 0.45 }),
+    pileDeck: new THREE.MeshStandardMaterial({ color: 0x4dd0a5, emissive: 0x176951, roughness: 0.26, metalness: 0.36 }),
+    cloudMat: new THREE.MeshStandardMaterial({ color: 0xf4cd86, emissive: 0xc9821e, emissiveIntensity: 0.52, roughness: 0.32, metalness: 0.12 }),
+    trailUp: new THREE.MeshBasicMaterial({ color: 0x7cb4ea, transparent: true, opacity: 0.85 }),
+    trailShore: new THREE.MeshBasicMaterial({ color: 0xe5b673, transparent: true, opacity: 0.9 }),
+    shoreSand: new THREE.MeshStandardMaterial({ color: 0x214a44, emissive: 0x0c2420, roughness: 0.72, metalness: 0.12 }),
+    shoreGrowth: new THREE.MeshStandardMaterial({ color: 0x3ec296, emissive: 0x135941, roughness: 0.3, metalness: 0.32 }),
+  };
+
+  function addEdges(mesh, mat) {
+    const eg = new THREE.EdgesGeometry(mesh.geometry);
+    mesh.add(new THREE.LineSegments(eg, mat || mats.towerEdge));
+  }
+
+  // 1) AGI STAR & BEAM
+  const starGroup = new THREE.Group();
+  starGroup.position.set(-2.2, 4.3, -0.6);
+  const oct1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), mats.starCore);
+  const oct2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), mats.starCore);
+  oct2.rotation.set(Math.PI / 4, Math.PI / 4, 0);
+  starGroup.add(oct1, oct2);
+  const orbitRing1 = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.016, 12, 48), mats.starHalo);
+  orbitRing1.rotation.x = Math.PI * 0.36;
+  const orbitRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.01, 10, 48), mats.starHalo);
+  orbitRing2.rotation.set(Math.PI * 0.58, Math.PI * 0.25, 0);
+  starGroup.add(orbitRing1, orbitRing2);
+  scene.add(starGroup);
+
+  const beamGeo = new THREE.CylinderGeometry(0.06, 0.38, 1.35, 16, 1, true);
+  const beamMesh = new THREE.Mesh(beamGeo, mats.beamMat);
+  beamMesh.position.set(-2.2, 3.65, -0.6);
+  scene.add(beamMesh);
+
+  // 2) LEFT: BIG-TECH TOWERS + EXPANDING FOUNDATIONS
+  const towersGroup = new THREE.Group();
+  // Expanding overlapping foundation pads
+  const padA = new THREE.Mesh(new THREE.CylinderGeometry(1.38, 1.56, 0.24, 6), mats.basePadA);
+  padA.position.set(-2.55, 0.12, 0.15);
+  padA.rotation.y = 0.26;
+  addEdges(padA);
+  const padB = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.38, 0.22, 6), mats.basePadB);
+  padB.position.set(-1.55, 0.11, -0.18);
+  padB.rotation.y = 0.72;
+  addEdges(padB);
+  const padLayer = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.08, 1.9), mats.basePadA);
+  padLayer.position.set(-2.15, 0.26, -0.05);
+  addEdges(padLayer);
+  towersGroup.add(padA, padB, padLayer);
+
+  // Collision zone glowing arc between overlapping pads
+  const colRing = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.44, 32), mats.collisionRing);
+  colRing.rotation.x = -Math.PI / 2;
+  colRing.position.set(-1.45, 0.315, 0.25);
+  towersGroup.add(colRing);
+
+  // 3 stepped skyscraper towers
+  function makeTower(x, z, w, d, h, mat) {
+    const g = new THREE.Group();
+    const base = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    base.position.set(x, 0.28 + h / 2, z);
+    addEdges(base);
+    g.add(base);
+    // Floor ribs
+    const ribs = Math.max(3, Math.floor(h / 0.42));
+    for (let i = 1; i < ribs; i++) {
+      const y = 0.28 + (h * i) / ribs;
+      const rib = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.04, 0.028, d + 0.04),
+        new THREE.MeshBasicMaterial({ color: 0x67d3ae, transparent: true, opacity: 0.42 })
+      );
+      rib.position.set(x, y, z);
+      g.add(rib);
+    }
+    // Crown spire
+    const crown = new THREE.Mesh(new THREE.BoxGeometry(w * 0.62, 0.22, d * 0.62), mat);
+    crown.position.set(x, 0.28 + h + 0.11, z);
+    addEdges(crown);
+    g.add(crown);
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.032, 0.42, 8), mats.starHalo);
+    spire.position.set(x, 0.28 + h + 0.42, z);
+    g.add(spire);
+    return g;
+  }
+
+  towersGroup.add(makeTower(-2.22, -0.58, 0.72, 0.72, 2.72, mats.towerTall));
+  towersGroup.add(makeTower(-2.98, 0.24, 0.62, 0.58, 1.98, mats.towerMain));
+  towersGroup.add(makeTower(-1.42, 0.18, 0.58, 0.62, 1.62, mats.towerSide));
+  scene.add(towersGroup);
+
+  // 3) MIDDLE: FORTRESS WALL, BREACHED WALL, RISING FLOOD & VERIFIED DEEP-PILE TOWER
+  const moatGroup = new THREE.Group();
+  // Strong back fortress wall (curved via 5 segments)
+  for (let i = 0; i < 5; i++) {
+    const seg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.65, 0.26), mats.wallStrong);
+    seg.position.set(-0.72 + i * 0.4, 0.82, -0.82 - Math.sin((i / 4) * Math.PI) * 0.18);
+    addEdges(seg);
+    moatGroup.add(seg);
+  }
+  // Safe inner building behind strong wall
+  const safeKeep1 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.48, 0.52), mats.wallInner);
+  safeKeep1.position.set(-0.18, 0.74, -1.45);
+  addEdges(safeKeep1);
+  const safeKeep2 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.12, 0.44), mats.wallInner);
+  safeKeep2.position.set(0.45, 0.56, -1.48);
+  addEdges(safeKeep2);
+  moatGroup.add(safeKeep1, safeKeep2);
+
+  // Low cracked/breached front wall submerged by flood
+  const casualtyEdge = new THREE.LineBasicMaterial({ color: 0xe8806d, transparent: true, opacity: 0.72 });
+  const brokenA = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.58, 0.24), mats.wallBroken);
+  brokenA.position.set(-0.18, 0.30, 0.85);
+  brokenA.rotation.z = -0.06;
+  addEdges(brokenA, casualtyEdge);
+  const brokenB = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.42, 0.24), mats.wallBroken);
+  brokenB.position.set(0.44, 0.24, 0.92);
+  brokenB.rotation.z = 0.18;
+  addEdges(brokenB, casualtyEdge);
+  moatGroup.add(brokenA, brokenB);
+
+  // Fallen/submerged blocks (thin wrappers & debt casualties)
+  const casCoords = [
+    [-0.08, 0.28, 1.38, 0.30, 0.24, 0.26, 0.25],
+    [0.32, 0.24, 1.54, 0.36, 0.18, 0.24, -0.32],
+    [0.68, 0.26, 1.24, 0.26, 0.22, 0.24, 0.48],
+    [-0.45, 0.25, 1.18, 0.24, 0.20, 0.24, -0.18],
+  ];
+  casCoords.forEach(([x, y, z, w, h, d, ry]) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats.casualty);
+    b.position.set(x, y, z);
+    b.rotation.set(0.14, ry, -0.12);
+    addEdges(b, casualtyEdge);
+    moatGroup.add(b);
+  });
+
+  // Rising flood plane (animated wave vertices)
+  const waterGeo = new THREE.PlaneGeometry(5.8, 3.8, 36, 20);
+  waterGeo.rotateX(-Math.PI / 2);
+  const waterBasePos = Float32Array.from(waterGeo.attributes.position.array);
+  const waterMesh = new THREE.Mesh(waterGeo, mats.water);
+  waterMesh.position.set(1.45, 0.48, 0.95);
+  const waterWire = new THREE.Mesh(waterGeo, mats.waterWire);
+  waterWire.position.copy(waterMesh.position);
+  waterWire.position.y += 0.012;
+  moatGroup.add(waterMesh, waterWire);
+
+  // Deep-pile verified closed-loop survivor rising securely above waves
+  const pileGroup = new THREE.Group();
+  pileGroup.position.set(1.35, 0, 1.12);
+  [[-0.24, -0.24], [0.24, -0.24], [-0.24, 0.24], [0.24, 0.24]].forEach(([px, pz]) => {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 1.25, 10), mats.pilePillar);
+    p.position.set(px, 0.56, pz);
+    pileGroup.add(p);
+  });
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.44, 0.14, 6), mats.pileDeck);
+  deck.position.y = 1.18;
+  addEdges(deck);
+  const core = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.42, 0.38), mats.pileDeck);
+  core.position.y = 1.46;
+  addEdges(core);
+  pileGroup.add(deck, core);
+  moatGroup.add(pileGroup);
+  scene.add(moatGroup);
+
+  // 4) RIGHT: SOMERSAULT CLOUDS, DUAL TRAJECTORIES & NEW BLUE-OCEAN SHORE
+  const cloudGroup = new THREE.Group();
+  // Blue-ocean new shore sandbar / platform
+  const shoreBase = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.45, 0.36, 7), mats.shoreSand);
+  shoreBase.position.set(3.85, 0.18, 0.38);
+  shoreBase.rotation.y = 0.4;
+  addEdges(shoreBase);
+  cloudGroup.add(shoreBase);
+
+  // Growing foundation & branching nodes on new shore
+  const sTile = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.74, 0.12, 6), mats.shoreGrowth);
+  sTile.position.set(3.85, 0.42, 0.38);
+  addEdges(sTile);
+  cloudGroup.add(sTile);
+  const nodeOffsets = [[0, 0.85, 0, 0.26], [-0.36, 0.64, 0.22, 0.16], [0.34, 0.68, -0.2, 0.18], [0.06, 1.12, -0.05, 0.13]];
+  nodeOffsets.forEach(([ox, oy, oz, r]) => {
+    const nb = new THREE.Mesh(new THREE.OctahedronGeometry(r, 0), mats.shoreGrowth);
+    nb.position.set(3.85 + ox, oy, 0.38 + oz);
+    addEdges(nb);
+    cloudGroup.add(nb);
+  });
+
+  function makeCloud(x, y, z, scale) {
+    const g = new THREE.Group();
+    const puffs = [
+      [0, 0, 0, 0.26],
+      [-0.24, -0.04, 0.04, 0.19],
+      [0.24, -0.03, -0.03, 0.2],
+      [-0.1, 0.12, -0.05, 0.17],
+      [0.12, 0.11, 0.06, 0.16],
+    ];
+    puffs.forEach(([px, py, pz, r]) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mats.cloudMat);
+      m.position.set(px, py, pz);
+      m.scale.set(1.25, 0.72, 0.92);
+      g.add(m);
+    });
+    g.position.set(x, y, z);
+    g.scale.setScalar(scale || 1);
+    return g;
+  }
+
+  const cloudHero = makeCloud(2.25, 1.92, 0.08, 1.08);
+  const cloudUp = makeCloud(0.32, 2.86, -0.45, 0.78);
+  const cloudShore = makeCloud(3.52, 1.24, 0.35, 0.86);
+  cloudGroup.add(cloudHero, cloudUp, cloudShore);
+
+  // Trajectory 1: ascending to top floor of core tower
+  const curveUp = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.15, 1.22, -0.22),
+    new THREE.Vector3(0.75, 2.35, -0.48),
+    new THREE.Vector3(-0.35, 2.95, -0.52),
+    new THREE.Vector3(-1.78, 2.86, -0.55),
+  ]);
+  const tubeUp = new THREE.Mesh(new THREE.TubeGeometry(curveUp, 40, 0.032, 10, false), mats.trailUp);
+  // Trajectory 2: leaping across flood to build on new shore
+  const curveShore = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.35, 1.48, 0.32),
+    new THREE.Vector3(2.25, 1.92, 0.08),
+    new THREE.Vector3(3.15, 1.62, 0.25),
+    new THREE.Vector3(3.75, 0.92, 0.38),
+  ]);
+  const tubeShore = new THREE.Mesh(new THREE.TubeGeometry(curveShore, 40, 0.034, 10, false), mats.trailShore);
+  cloudGroup.add(tubeUp, tubeShore);
+  scene.add(cloudGroup);
+
+  function updateWaves(phase) {
+    const pos = waterGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const bx = waterBasePos[i * 3];
+      const bz = waterBasePos[i * 3 + 2];
+      const y = Math.sin(bx * 1.45 + phase) * 0.065 + Math.cos(bz * 1.9 - phase * 0.8) * 0.05;
+      pos.setY(i, y);
+    }
+    pos.needsUpdate = true;
+    waterGeo.computeVertexNormals();
+  }
+
+  function applySceneTheme(th) {
+    const light = th.name === "light";
+    scene.background = new THREE.Color(th.sceneBg);
+    floorMat.color.setHex(light ? 0xeef2ef : 0x0d171a);
+    gridGroup.remove(gridHelper);
+    gridHelper = new THREE.GridHelper(16, 32, th.gridMain, th.gridSub);
+    gridHelper.position.y = -0.02;
+    gridGroup.add(gridHelper);
+    hemiLight.intensity = light ? 1.15 : 0.92;
+    hemiLight.color.setHex(light ? 0xffffff : 0xdff5ee);
+    hemiLight.groundColor.setHex(light ? 0xd9e3de : 0x0e181b);
+    dirLight.intensity = light ? 0.92 : 1.08;
+    mats.towerEdge.color.setHex(light ? 0x117a60 : 0x6dd6b3);
+    mats.towerEdge.opacity = light ? 0.42 : 0.72;
+    mats.water.color.setHex(light ? 0x2f9b95 : 0x12666e);
+    mats.water.opacity = light ? 0.44 : 0.56;
+    mats.waterWire.color.setHex(light ? 0x117a60 : 0x5dc59e);
+    mats.waterWire.opacity = light ? 0.14 : 0.18;
+    mats.beamMat.color.setHex(light ? 0xc88224 : 0xf0c070);
+    mats.beamMat.opacity = light ? 0.22 : 0.24;
+    mats.starHalo.color.setHex(light ? 0xb57214 : 0xe5b673);
+    mats.trailUp.color.setHex(light ? 0x28588e : 0x7cb4ea);
+    mats.trailShore.color.setHex(light ? 0xc88224 : 0xe5b673);
+    mats.shoreSand.color.setHex(light ? 0x9ec0b4 : 0x214a44);
+    mats.shoreSand.emissive.setHex(light ? 0x000000 : 0x0c2420);
+    mats.wallStrong.color.setHex(light ? 0x5a737d : 0x3b5863);
+    mats.wallInner.color.setHex(light ? 0x70939f : 0x4b7785);
+    mats.wallBroken.color.setHex(light ? 0x8f6b64 : 0x4c403e);
+    mats.casualty.color.setHex(light ? 0xa35f52 : 0x5c3631);
+  }
+
+  function updateVisualState(step) {
+    // Emphasize active region gently via emissive/scale cues
+    const s = step;
+    animPhase = s * 1.15;
+    updateWaves(animPhase);
+    mats.collisionRing.opacity = s === 1 ? 0.96 : 0.52;
+    mats.beamMat.opacity = s === 1 ? 0.36 : 0.22;
+    mats.trailUp.opacity = s === 3 || s === 0 ? 0.92 : 0.42;
+    mats.trailShore.opacity = s === 3 || s === 0 ? 0.96 : 0.45;
+    cloudHero.position.y = 1.92 + (s === 3 ? 0.08 : 0);
+    cloudUp.position.y = 2.86 + (s === 3 ? 0.1 : 0);
+    cloudShore.position.y = 1.24 + (s === 3 ? 0.08 : 0);
+    starGroup.rotation.y = s * 0.45;
+  }
+
+  function getToneColors(tone, th) {
+    const light = th.name === "light";
+    if (tone === "amber") return { border: th.amber, color: light ? "#7d4a08" : "#f4cd86", bg: light ? "rgba(255,252,244,0.96)" : "rgba(18,16,12,0.90)" };
+    if (tone === "blue") return { border: th.blue, color: light ? "#1b4470" : "#a8cff5", bg: light ? "rgba(248,251,255,0.96)" : "rgba(11,17,24,0.90)" };
+    if (tone === "red") return { border: th.red, color: light ? "#8f2c1c" : "#f2a497", bg: light ? "rgba(255,248,246,0.96)" : "rgba(24,13,12,0.90)" };
+    return { border: th.accent, color: light ? "#0b5c48" : "#8be2c0", bg: light ? "rgba(244,250,248,0.96)" : "rgba(10,19,17,0.90)" };
+  }
+
+  function drawLabels(w, h) {
+    const ctx = api.ctx;
+    ctx.clearRect(0, 0, w, h);
+    api.registry.reset();
+    const th = api.getTheme();
+    const list = STEP_LABELS[activeStep] || [];
+    const padX = 18;
+    const padY = 18;
+    const placed = [];
+
+    // Precompute screen positions
+    const items = list.map((it) => {
+      const p = window.Viz3DCore.projectToScreen(THREE, new THREE.Vector3(...it.pos), camera, w, h);
+      return { ...it, ax: p.x, ay: p.y, lx: p.x + (it.ox || 0), ly: p.y + (it.oy || 0), vis: p.visible };
+    });
+
+    const font = w < 620
+      ? '700 11.5px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif'
+      : '700 13.5px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+
+    ctx.save();
+    ctx.font = font;
+    for (const it of items) {
+      if (!it.vis) continue;
+      const tw = ctx.measureText(it.text).width + 22;
+      const thPx = (w < 620 ? 11.5 : 13.5) + 12;
+      let cx = Math.max(padX + tw / 2, Math.min(w - padX - tw / 2, it.lx));
+      let cy = Math.max(padY + thPx / 2, Math.min(h - padY - thPx / 2, it.ly));
+
+      // Simple deterministic nudge to ensure zero overlap even on narrow screens
+      for (let tries = 0; tries < 10; tries++) {
+        const hit = placed.some((b) =>
+          Math.max(cx - tw / 2, b.x0) < Math.min(cx + tw / 2, b.x1) + 6 &&
+          Math.max(cy - thPx / 2, b.y0) < Math.min(cy + thPx / 2, b.y1) + 6
+        );
+        if (!hit) break;
+        cy = Math.min(h - padY - thPx / 2, cy + thPx + 10);
+      }
+
+      const tc = getToneColors(it.tone, th);
+      // Leader line from 3D anchor to pill center
+      ctx.save();
+      ctx.strokeStyle = tc.border;
+      ctx.globalAlpha = 0.72;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(it.ax, it.ay);
+      ctx.lineTo(cx, cy);
+      ctx.stroke();
+      ctx.fillStyle = tc.border;
+      ctx.beginPath();
+      ctx.arc(it.ax, it.ay, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const box = api.painter.drawPill(cx, cy, it.text, {
+        font,
+        padX: 11,
+        padY: 6,
+        bg: tc.bg,
+        border: tc.border,
+        color: tc.color,
+        lineWidth: 1.35,
+      });
+      placed.push(box);
+    }
+    ctx.restore();
+  }
+
+  let dims = { width: 1280, height: 600 };
+  function resize() {
+    dims = api.resizeOverlay();
+    camera.aspect = dims.width / Math.max(1, dims.height);
+    camera.updateProjectionMatrix();
+    renderer.setSize(dims.width, dims.height, false);
+    renderAll();
+  }
+
+  function renderAll() {
+    renderer.render(scene, camera);
+    drawLabels(dims.width, dims.height);
+  }
+
+  const orbit = window.Viz3DCore.createOrbitController(
+    renderer.domElement,
+    camera,
+    new THREE.Vector3(POSES[activeStep].tx, POSES[activeStep].ty, POSES[activeStep].tz),
+    POSES[activeStep],
+    () => renderAll()
+  );
+
+  // Respect ?paper=1 or parent theme message
+  if (qs.get("paper") === "1" || qs.get("theme") === "light") {
+    api.setTheme("light");
+  } else {
+    applySceneTheme(api.getTheme());
+  }
+  updateVisualState(activeStep);
+  resize();
+
+  // Also expose deterministic setState for GIF export script
+  window.setState = (payload) => {
+    if (payload && typeof payload.step === "number") {
+      api.setStep(payload.step);
+    } else {
+      renderAll();
+    }
+  };
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("message", (ev) => {
+    if (!ev.data || typeof ev.data !== "object") return;
+    if (ev.data.type === "pi-theme") {
+      api.setTheme(ev.data.paper ? "light" : "dark");
+      const btns = Array.from(document.querySelectorAll(".vz-actions .vz-btn"));
+      if (isEn && btns[0]) btns[0].textContent = ev.data.paper ? "Dark View" : "Light Paper";
+    }
+  });
+
+  // Notify parent blog iframe of comfortable aspect height when embedded
+  if (qs.get("embed") === "1" && window.parent && window.parent !== window) {
+    const notifyH = () => {
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      const targetH = w < 600 ? 430 : 580;
+      window.parent.postMessage({ type: "pi-embed-resize", height: targetH }, "*");
+    };
+    notifyH();
+    window.addEventListener("resize", notifyH);
+  }
+
+  api.markReady();
+})();
+</script>
+</body>
+</html>

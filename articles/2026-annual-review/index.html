@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../../favicon.ico?v=fold" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script src="../../assets/appearance.js"></script>
+  <meta name="author" content="One Layer Deeper">
+  <meta name="description" content="Looking back from the final day of 2026: giants drained full-year free cash flow to build taller compute towers, weak moats gave way to the flood, and everyone sharpened the somersault cloud beneath their feet.">
+  <meta property="og:title" content="In the AGI Tide: 2026 and 2027">
+  <meta property="og:description" content="Hyperscaler foundations, fortress moats under rising floods, and individual agency heading into 2027—with an interactive 3D panorama.">
+  <meta property="og:image" content="https://levinesjob.github.io/assets/annual-2026-cover-en.webp">
+  <meta property="og:image:alt" content="Cover reading “In the AGI Tide: 2026 and 2027” with glass skyscrapers behind a weathered seawall, surging waves, and a golden twilight cloud rising toward a lone star.">
+  <link rel="alternate" hreflang="zh-CN" href="https://levinesjob.github.io/articles/2026-annual-review/zh.html">
+  <link rel="alternate" hreflang="en" href="https://levinesjob.github.io/articles/2026-annual-review/">
+  <title>In the AGI Tide: 2026 and 2027 · One Layer Deeper</title>
+  <style>
+    :root{--paper:#faf9f6;--ink:#17252b;--sub:#46575c;--muted:#516367;--line:#cbd0cd;--accent:#155b53;--serif:"Source Serif 4","Georgia","Times New Roman",serif;--sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:1.3rem;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.85 var(--sans);overflow-wrap:break-word}
+    a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
+    a:hover{text-decoration-thickness:2px}
+    :focus-visible{outline:3px solid #0f796c;outline-offset:4px}
+    .skip{position:absolute;top:-5rem;left:1rem;background:white;padding:.6rem 1rem;z-index:3}
+    .skip:focus{top:.5rem}
+    .wrap{max-width:1160px;margin:auto;padding:0 44px}
+    .mast{display:flex;align-items:center;justify-content:space-between;padding:18px 0 15px;border-bottom:2px solid var(--ink)}
+    .brand{display:inline-flex;align-items:center;gap:10px;font:700 22px/1.2 var(--serif);color:var(--ink);letter-spacing:.02em;text-decoration:none}
+    .brand img{width:36px;height:36px;border-radius:50%}
+    .mast-actions{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font:14px/1.3 var(--sans)}
+    .hero{display:block;padding:34px 0 24px;border-bottom:1px solid var(--line)}
+    .cover-intro{display:block}
+    .kicker{font:600 13px/1.6 var(--mono);letter-spacing:.11em;color:var(--accent);margin:0 0 12px}
+    h1,h2,h3{font-family:var(--serif);text-wrap:pretty}
+    h1{font-size:clamp(34px,3.6vw,50px);line-height:1.2;letter-spacing:-.025em;margin:0}
+    .byline{margin:12px 0 0;color:var(--muted);font-size:14px}
+    time{font-family:var(--mono);font-size:.95em}
+    .body-grid{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(28px,5vw,80px);padding:40px 0 60px;align-items:start}
+    .toc{position:sticky;top:26px;padding:4px 3px 18px 0;max-height:calc(100vh - 52px);overflow-y:auto;z-index:1}
+    .toc ul,.mobile-toc ul{list-style:none;padding:0;margin:0}
+    .toc li+li{margin-top:14px}
+    .mobile-toc li+li{margin-top:11px}
+    .toc a,.mobile-toc a{display:block;color:var(--sub);font:14px/1.55 var(--sans);text-decoration:none}
+    .toc a:hover,.mobile-toc a:hover{text-decoration:underline}
+    .toc a[aria-current="location"]{color:var(--accent);font-weight:700}
+    .mobile-toc{display:none}
+    .mobile-toc summary{font:700 15px/1.5 var(--sans);margin:0;cursor:pointer;color:var(--accent);width:fit-content}
+    article{min-width:0;max-width:790px}
+    article section{padding:0 0 34px;scroll-margin-top:18px}
+    article section+section{padding-top:34px;border-top:1px solid var(--line)}
+    .lead-block{padding-bottom:26px}
+    .lead-block p{font-size:1.1em;line-height:1.78}
+    h2{font-size:clamp(25px,2.5vw,34px);line-height:1.35;letter-spacing:-.02em;margin:0 0 20px}
+    article p{margin:14px 0;max-width:39em}
+    strong{font-weight:700;color:#152d30}
+    .focus-word{font-family:var(--serif);font-size:1.25em;font-weight:700;color:var(--accent);margin:18px 0}
+    figure{margin:23px 0}
+    figcaption{margin:8px 0 0;font:14px/1.65 var(--sans);color:var(--muted)}
+    .interactive-live{position:relative;z-index:6;background:var(--paper);padding:12px 0;margin:28px 0}
+    .interactive-frame-wrap{width:100%;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:6px;background:var(--paper);overflow:hidden}
+    .interactive-frame-wrap.is-pan{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .interactive-live iframe{display:block;width:100%;height:560px;border:0;background:var(--paper)}
+    .interactive-frame-wrap.is-pan iframe{width:1360px !important;max-width:none !important}
+    .interactive-live figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-top:9px}
+    .interactive-live figcaption span{flex:1 1 24em}
+    .interactive-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;white-space:nowrap}
+    .interactive-pan-btn,.interactive-expand-btn{font:600 13px/1.3 var(--sans);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:5px;padding:4px 10px;cursor:pointer}
+    .interactive-pan-btn:hover,.interactive-expand-btn:hover{background:color-mix(in srgb,var(--accent) 16%,var(--paper))}
+    .interactive-pan-btn[hidden]{display:none}
+    .interactive-open{white-space:nowrap;font-weight:600;font-size:13px}
+    .interactive-backdrop{position:fixed;inset:0;background:rgb(8 14 13 / .76);z-index:998}
+    .interactive-backdrop[hidden]{display:none}
+    .interactive-live.is-expanded{position:fixed !important;inset:12px !important;width:auto !important;height:calc(100dvh - 24px) !important;margin:0 !important;padding:12px 16px !important;z-index:1000 !important;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 80px rgb(0 0 0 / .5);display:flex;flex-direction:column;gap:8px}
+    .interactive-live.is-expanded .interactive-frame-wrap{flex:1 1 auto;min-height:0;overflow:hidden !important}
+    .interactive-live.is-expanded iframe{width:100% !important;height:100% !important}
+    .interactive-live.is-expanded figcaption{margin-top:0;flex:0 0 auto}
+    @media(max-width:580px){
+      .interactive-live.is-expanded{inset:6px !important;height:calc(100dvh - 12px) !important;padding:8px !important}
+    }
+    blockquote{margin:28px 0 20px;padding:10px 0 10px 22px;border-left:3px solid var(--accent);font:20px/1.7 var(--serif)}
+    blockquote p{margin:0;font-weight:700}
+    blockquote cite{display:block;font:14px/1.6 var(--sans);color:var(--muted);margin-top:10px;font-style:normal}
+    .end{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:2px solid var(--ink);padding:20px 0 32px;font-size:14px}
+    dialog{max-width:96vw;max-height:94vh;border:1px solid #a1aba9;padding:0;background:var(--paper);color:var(--ink)}
+    dialog::backdrop{background:rgb(9 20 24 / .8)}
+    .viewer-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:12px;font-size:14px;border-bottom:1px solid var(--line)}
+    .viewer-bar button{font:inherit;padding:4px 10px;background:var(--paper);color:var(--accent);border:1px solid var(--line);cursor:pointer}
+    .viewer-controls{display:flex;flex-shrink:0;gap:6px}
+    .viewer-scroll{overflow:auto;max-width:92vw;max-height:77vh}
+    .viewer-scroll img{display:block;max-width:100%;max-height:75vh;width:auto;height:auto;margin:auto}
+    @media(max-width:820px){
+      .wrap{padding:0 24px}.body-grid{display:block;padding:22px 0 38px}
+      .toc{display:none}.mobile-toc{display:block;border-bottom:1px solid var(--line);margin-bottom:26px;padding:0 0 15px}
+      .mobile-toc ul{margin-top:14px}
+      .interactive-live{width:100%;margin-inline:0}
+      .interactive-live iframe{height:430px}
+    }
+    @media(max-width:580px){
+      body{font-size:17px;line-height:1.8}.wrap{padding:0 17px}.mast{padding:12px 0}
+      .brand{font-size:20px}.brand img{width:31px;height:31px}.hero{padding:25px 0 18px}
+      h1{font-size:clamp(26px,7.2vw,40px)}.kicker{font-size:12px;margin-bottom:9px}.byline{font-size:13px}
+      h2{font-size:24px}figcaption{font-size:13px}
+      article section{padding-bottom:24px}article section+section{padding-top:25px}
+      blockquote{font-size:17px;padding-left:15px}.end{padding-bottom:24px}
+    }
+    @media(max-width:400px){.mast{gap:8px;flex-wrap:wrap}.mast-actions{margin-left:auto}}
+  </style>
+  <link rel="stylesheet" href="../../assets/article-reading.css">
+  <style>@media(max-width:680px){.hero .cover-intro>div{display:block}.hero .byline{max-inline-size:none;text-align:left;margin-top:10px}}</style>
+  <link rel="stylesheet" href="../../assets/appearance.css">
+</head>
+<body id="top">
+<a class="skip" href="#feeling-2026">Skip to article</a>
+<div class="wrap">
+  <header class="mast">
+    <a href="../../index.html" class="brand" aria-label="One Layer Deeper"><img src="../../assets/mark.webp" width="36" height="36" alt="">One Layer Deeper</a>
+    <div class="mast-actions">
+      <div class="page-tools">
+        <a href="zh.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文"><img src="../../assets/language.svg" alt="切换到中文" width="18" height="18"></a>
+        <button type="button" data-theme-switch data-light="Switch to light theme" data-dark="Switch to dark theme" hidden></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <header class="hero">
+      <div class="cover-intro">
+        <div>
+          <p class="kicker" lang="en">2026 REFLECTIONS &nbsp;/&nbsp; 2027 OUTLOOK</p>
+          <h1>In the AGI Tide: 2026 and 2027</h1>
+          <p class="byline"><time datetime="2026-12-31">December 31, 2026</time> · ~5 min read</p>
+        </div>
+      </div>
+    </header>
+    <div class="body-grid" id="contents">
+      <nav class="toc" aria-label="Contents"><ul><li><a href="#feeling-2026">How 2026 Felt</a></li><li><a href="#looking-2027">Looking Into 2027</a></li></ul></nav>
+      <details class="mobile-toc"><summary aria-label="Contents" title="Contents"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg></summary><nav aria-label="Contents"><ul><li><a href="#feeling-2026">How 2026 Felt</a></li><li><a href="#looking-2027">Looking Into 2027</a></li></ul></nav></details>
+      <article aria-label="In the AGI Tide: 2026 and 2027">
+<div class="lead-block">
+<p>Looking back on the final day of 2026, the AI field has long moved past winning applause with launch-day benchmark scores. It has turned into a survival ranking decided by foundations, cash flow, and real-world closed loops.</p>
+<p>Some giants drained a full year of profit to push their towers higher into the clouds, some amputated weak limbs before the flood topped their walls, and everyone caught in the tide has been sharpening the “somersault cloud” beneath their feet.</p>
+</div>
+
+<section id="feeling-2026">
+<h2>How 2026 Felt</h2>
+<p>The clearest feeling this year is that the major labs kept shooting upward like spring bamboo, raising taller skyscrapers in a race to pluck the star called AGI. Capabilities stretched from million-token contexts, coding reasoning, and autonomous agents all the way to physical robotics, life sciences, and orbital compute; as SpaceX and Anthropic posted historic $80B+ and $100B+ public listings, every spire pushed higher than before.</p>
+<p>Every giant holds a slice of territory—some spanning many domains, others rising from a single wedge. Yet building taller demands wider foundations. In 2026, the four North American hyperscalers (Amazon, Google, Meta, and Microsoft) nearly exhausted a full year of free cash flow pouring hundreds of billions in capex, gigawatts of power, and over a trillion dollars of long-term compute leases into the ground. As those foundations spread, borders collided: SpaceX folded Elon Musk’s xAI (the Grok model family) in before acquiring coding editor Cursor for $60 billion, while chipmaker NVIDIA signed an approximately $11.9 billion cash agreement to acquire Hugging Face. Cloud, automotive, software, and silicon territories met head-on.</p>
+<p>Where boundaries expand, they spark red oceans—and uncover uncharted blue ones dotted with young companies trying to sprout. Take embodied AI and humanoid robotics alone: by 2026, China counted more than 400 hardware and brain startups, pulling in over 300 funding deals and RMB 90 billion in the first half alone, with AgiBot, Galbot, Spirit AI, X Square, TARS, and Force-X taking the stage alongside U.S. peers Physical Intelligence ($20.6B), Figure AI ($39B), and Skild AI ($14B).</p>
+<p>Yet 2026’s reckoning—when flagship benchmarks like SWE-bench Verified and the crowdsourced RoboArena leaderboard were retired or locked down over task defects and hacking disputes, and Sora itself shut down—made it clear that static scores and flashy demos no longer hold up a company. The startups standing on resilient foundations built verifiable closed loops: Mech-Mind earning a 64.8% gross margin on industrial 3D vision without relying on local data-collection centers, Waymo demonstrating a 95.2% drop in bodily-injury claims across 220 million miles in a Swiss Re actuarial audit, France’s H Company beating frontier models at desktop control with just 3B active parameters, and biotech teams advancing AI-designed drugs into Phase 3 trials and regulatory approval. Conversely, as Anthropic’s Claude Code, OpenAI’s Codex, and Google’s Gemini absorbed coding, deep research, and computer use directly into native platforms, thin prompt wrappers (like the once-$100M vibe-coding app Anything shutting down its core product) and bloated external harnesses were swept aside—and even Windsurf gave up its standalone brand, folding into Cognition as Devin Desktop.</p>
+<p>Meanwhile, incumbents defended their territory behind historic fortress walls. In a year when generation cost approached zero while agentic cyberattacks and supply-chain risks surged, employees inside TSMC’s 2nm process, Microsoft and Apple’s operating-system ecosystems, or hyperscaler distribution and compliance moats remained safe so long as the tide stayed below the parapet. Where walls proved thinner—information-arbitrage software, highly leveraged compute landlords, or pure companion chatbots—waves ate away at unit economics and forced rapid pivots. Fast movers tightened licensing and partnerships: Meta, Moonshot, Z.AI, Alibaba, and Mistral added commercial resale or safety-review gates to flagship open weights; Apple teamed up with Google’s Gemini to remake on-device Siri during its CEO transition; and Fei-Fei Li’s World Labs merged into AMD in an $8.2B stock deal to anchor itself on chip-giant compute. Slower movers broke under the wave: Character.AI filed for Chapter 11 in October before selling at auction for just over $24 million in cash, and European compute challenger Nscale halted primary campus construction late in the year after losing over $1 billion in six months without closed project financing.</p>
+
+<figure class="interactive-live"><div class="interactive-frame-wrap"><iframe class="interactive-app" title="Interactive 3D Panorama: Towers, Floods, and Somersault Clouds" data-base-src="media/01-agi-tide-landscape-3d.html?lang=en" sandbox="allow-scripts"></iframe></div><figcaption><span><strong>Interactive 3D Panorama:</strong> Drag to orbit, switch among Panorama, Towers &amp; Base, Walls &amp; Tide, and Cloud Trajectories, or toggle light/dark paper mode with the page.</span> <span class="interactive-actions"><button type="button" class="interactive-pan-btn">🔍 1:1 Pan</button><button type="button" class="interactive-expand-btn">⛶ Fullscreen</button><a class="interactive-open" data-base-src="media/01-agi-tide-landscape-3d.html?lang=en" href="media/01-agi-tide-landscape-3d.html?lang=en" target="_blank" rel="noopener">Open in new tab ↗</a></span></figcaption></figure>
+
+<p>Between the towers, the walls, and the flood, every practitioner rides a “somersault cloud” of their own.</p>
+<p>When AI-generated code and proposals pile up in 2026 and human review and verification become the real bottleneck, the strength of a person’s cloud is no longer typing speed—it is framing real problems, closing verification loops, and wielding minimal tools. Cushy clouds deep behind high walls rarely meet the wind and grow out of shape; clouds hovering over troubled waters risk getting knocked down and needing repair; people on the eroding edge hone theirs relentlessly. Some clouds are strong enough to carry their riders straight into the top floors of the giants; others carry builders onto distant tidal flats, where lightweight agent tooling lets them drive pilings and raise empires of their own.</p>
+<p>High on the top floors of those towers, frontier researchers still work day and night chasing the star of AGI. This is an era where leading scientists burn bright to strengthen AGI. In 2026, constrained self-improvement crossed zero for the first time, while invasive brain-computer interfaces and single-cell foundation models drew silicon compute and carbon life even closer—each breakthrough accelerating the next, bridging carbon and silicon intelligence toward the 2045 singularity, and drawing ever more people willingly into the endeavor.</p>
+<p>Perhaps AI truly is that shining vision—the ultimate goal pursued by human society, capital, and science. Or perhaps the point of a life is simply, across the long river of time, to shine for a moment, long or brief—</p>
+<p class="focus-word">brilliantly.</p>
+</section>
+
+<section id="looking-2027">
+<h2>Looking Into 2027</h2>
+<p>Red-ocean rivalry pushes leaders to dig deeper moats in compute, power, ecosystems, and compliance—while forcing laggards to cut losses, leave homogenized digital competition behind, and seek blue oceans in real-world, real-time closed loops.</p>
+<p>As trillion-dollar depreciation bills, new geopolitical compute rules, and the 1× wall-clock test of the physical world all land together in 2027, the reshuffling will only move faster, every wave turning in step with the gears of AGI.</p>
+<p>In the year ahead, more scattered sparks will leap from the towers into open blue water to sketch blueprints of their own—shaped, lifted, or tested by the wakes around them.</p>
+<p>May each of us ride the somersault cloud we chose, and savor a brilliant life uniquely our own.</p>
+<blockquote>
+<p>“We can only see a short distance ahead, but we can see plenty there that needs to be done.”</p>
+<cite>-- Alan M. Turing, <em>Computing Machinery and Intelligence</em>, 1950</cite>
+</blockquote>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="end"><a href="../../index.html">One Layer Deeper</a><a href="#top">Back to top ↑</a></footer>
+</div>
+<div class="interactive-backdrop" id="interactive-backdrop" hidden></div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><span id="viewer-title">View image</span><div class="viewer-controls"><button type="button" id="size-toggle" aria-pressed="false">Actual size</button><button type="button" id="viewer-close" autofocus>Close</button></div></div>
+  <div class="viewer-scroll"><img alt="" id="viewer-image"></div>
+</dialog>
+<script>
+  const isPaperTheme = () => document.documentElement.dataset.theme !== 'dark';
+  const uiTxt = { expand: '⛶ Fullscreen', collapse: '✕ Exit Fullscreen', panOn: '🔍 1:1 Pan', panOff: '↔ Fit Width' };
+  const articleEl = document.querySelector('article');
+  const liveFigures = Array.from(document.querySelectorAll('figure.interactive-live'));
+  const liveFrames = Array.from(document.querySelectorAll('iframe.interactive-app'));
+  const openLinks = Array.from(document.querySelectorAll('a.interactive-open'));
+  const backdrop = document.getElementById('interactive-backdrop');
+  let expandedFig = null;
+
+  function buildEmbedUrl(base, embed) {
+    const u = new URL(base, location.href);
+    if (embed) u.searchParams.set('embed', '1');
+    if (isPaperTheme()) {
+      u.searchParams.set('paper', '1');
+      u.searchParams.set('theme', 'light');
+    } else {
+      u.searchParams.delete('paper');
+      u.searchParams.delete('theme');
+    }
+    return u.href;
+  }
+
+  function layoutWideFigures() {
+    const clientW = document.documentElement.clientWidth || window.innerWidth;
+    const artLeft = articleEl ? Math.round(articleEl.getBoundingClientRect().left) : 0;
+    const hidePan = clientW >= 1400;
+    for (const fig of liveFigures) {
+      const panBtn = fig.querySelector('.interactive-pan-btn');
+      const wrap = fig.querySelector('.interactive-frame-wrap');
+      if (panBtn) {
+        panBtn.hidden = hidePan || fig.classList.contains('is-expanded');
+        if (hidePan && wrap && wrap.classList.contains('is-pan')) {
+          wrap.classList.remove('is-pan');
+          panBtn.textContent = uiTxt.panOn;
+        }
+      }
+      if (fig.classList.contains('is-expanded')) {
+        fig.style.width = '';
+        fig.style.marginLeft = '';
+        continue;
+      }
+      if (clientW > 820) {
+        const w = Math.min(1180, clientW - 48);
+        fig.style.width = w + 'px';
+        fig.style.marginLeft = (Math.round((clientW - w) / 2) - artLeft) + 'px';
+      } else {
+        fig.style.width = '';
+        fig.style.marginLeft = '';
+      }
+    }
+  }
+
+  function toggleExpandFigure(fig, forceState) {
+    if (!fig) return;
+    const willExpand = typeof forceState === 'boolean' ? forceState : !fig.classList.contains('is-expanded');
+    if (willExpand && expandedFig && expandedFig !== fig) toggleExpandFigure(expandedFig, false);
+    fig.classList.toggle('is-expanded', willExpand);
+    const wrap = fig.querySelector('.interactive-frame-wrap');
+    const fr = fig.querySelector('iframe.interactive-app');
+    const expBtn = fig.querySelector('.interactive-expand-btn');
+    const panBtn = fig.querySelector('.interactive-pan-btn');
+    if (willExpand) {
+      expandedFig = fig;
+      if (wrap && wrap.classList.contains('is-pan')) {
+        wrap.classList.remove('is-pan');
+        if (panBtn) panBtn.textContent = uiTxt.panOn;
+      }
+      if (backdrop) backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (expBtn) expBtn.textContent = uiTxt.collapse;
+      if (panBtn) panBtn.hidden = true;
+      fig.style.width = '';
+      fig.style.marginLeft = '';
+      if (fr) {
+        mountFrame(fr);
+        fr.style.height = '';
+      }
+    } else {
+      if (expandedFig === fig) expandedFig = null;
+      if (backdrop) backdrop.hidden = true;
+      document.body.style.overflow = '';
+      if (expBtn) expBtn.textContent = uiTxt.expand;
+      if (fr && fr.dataset.inlineHeight) fr.style.height = fr.dataset.inlineHeight + 'px';
+      layoutWideFigures();
+    }
+  }
+
+  for (const fig of liveFigures) {
+    const expBtn = fig.querySelector('.interactive-expand-btn');
+    const panBtn = fig.querySelector('.interactive-pan-btn');
+    const wrap = fig.querySelector('.interactive-frame-wrap');
+    if (expBtn) expBtn.addEventListener('click', () => toggleExpandFigure(fig));
+    if (panBtn && wrap) {
+      panBtn.addEventListener('click', () => {
+        const on = wrap.classList.toggle('is-pan');
+        panBtn.textContent = on ? uiTxt.panOff : uiTxt.panOn;
+      });
+    }
+  }
+  if (backdrop) backdrop.addEventListener('click', () => { if (expandedFig) toggleExpandFigure(expandedFig, false); });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && expandedFig) toggleExpandFigure(expandedFig, false);
+  });
+
+  function syncThemeToEmbeds() {
+    const paper = isPaperTheme();
+    for (const a of openLinks) {
+      if (a.dataset.baseSrc) a.href = buildEmbedUrl(a.dataset.baseSrc, false);
+    }
+    for (const fr of liveFrames) {
+      if (fr.contentWindow && fr.dataset.loaded === '1') {
+        fr.contentWindow.postMessage({ type: 'pi-theme', paper }, '*');
+      }
+    }
+  }
+
+  function mountFrame(fr) {
+    if (fr.dataset.loaded === '1') return;
+    fr.dataset.loaded = '1';
+    if (location.protocol === 'file:') fr.sandbox.add('allow-same-origin');
+    fr.src = buildEmbedUrl(fr.dataset.baseSrc, true);
+  }
+
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || typeof ev.data !== 'object') return;
+    const fr = liveFrames.find((f) => ev.source === f.contentWindow);
+    if (!fr) return;
+    const fig = fr.closest('figure.interactive-live');
+    if (ev.data.type === 'pi-embed-resize') {
+      const h = Number(ev.data.height);
+      if (!Number.isFinite(h) || h < 120 || h > 2400) return;
+      fr.dataset.inlineHeight = String(Math.ceil(h));
+      if (fig && !fig.classList.contains('is-expanded')) {
+        fr.style.height = Math.ceil(h) + 'px';
+      }
+    }
+  });
+
+  if ('ResizeObserver' in window) new ResizeObserver(layoutWideFigures).observe(document.documentElement);
+  window.addEventListener('resize', layoutWideFigures);
+  window.addEventListener('load', layoutWideFigures);
+  layoutWideFigures();
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        mountFrame(entry.target);
+      }
+    }, { rootMargin: '650px 0px' });
+    liveFrames.forEach((fr) => io.observe(fr));
+  } else {
+    liveFrames.forEach(mountFrame);
+  }
+
+  if ('MutationObserver' in window) {
+    new MutationObserver(syncThemeToEmbeds).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
+  }
+  syncThemeToEmbeds();
+
+  const mobileMenu = document.querySelector('.mobile-toc');
+  mobileMenu.querySelector('nav').addEventListener('click', e => {
+    if (e.target.closest('a')) mobileMenu.open = false;
+  });
+  if ('IntersectionObserver' in window) {
+    const links = new Map(Array.from(document.querySelectorAll('.toc a'), a => [a.hash.slice(1), a]));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links.values()) link.removeAttribute('aria-current');
+        links.get(entry.target.id)?.setAttribute('aria-current', 'location');
+      }
+    }, { rootMargin: '-4% 0px -65% 0px' });
+    document.querySelectorAll('article section').forEach(section => observer.observe(section));
+  }
+</script>
+</body>
+</html>
